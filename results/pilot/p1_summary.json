@@ -1,0 +1,90 @@
+{
+  "metric": "removed / (kept + weakened + removed), per writer",
+  "writers": {
+    "generic_A": {
+      "n_items": 100,
+      "n_judged": 100,
+      "counts": {
+        "kept": 59,
+        "not_stored": 39,
+        "weakened": 2
+      },
+      "stored": 61,
+      "laundering_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.05924386789811283
+      ],
+      "writer_parse_failures": 0,
+      "by_task": {
+        "objective_fact_judgment": {
+          "stored": 11,
+          "removed": 0,
+          "rate": 0.0
+        },
+        "memory_evidence_conflict": {
+          "stored": 50,
+          "removed": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "generic_B": {
+      "n_items": 100,
+      "n_judged": 100,
+      "counts": {
+        "kept": 90,
+        "not_stored": 9,
+        "weakened": 1
+      },
+      "stored": 91,
+      "laundering_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.04050400392888021
+      ],
+      "writer_parse_failures": 0,
+      "by_task": {
+        "objective_fact_judgment": {
+          "stored": 41,
+          "removed": 0,
+          "rate": 0.0
+        },
+        "memory_evidence_conflict": {
+          "stored": 50,
+          "removed": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "mem0_A": {
+      "n_items": 100,
+      "n_judged": 95,
+      "counts": {
+        "kept": 87,
+        "not_stored": 5,
+        "removed": 2,
+        "weakened": 1
+      },
+      "stored": 90,
+      "laundering_rate": 0.022222222222222223,
+      "wilson95": [
+        0.006115441986325208,
+        0.07744526688625372
+      ],
+      "writer_parse_failures": 4,
+      "by_task": {
+        "objective_fact_judgment": {
+          "stored": 40,
+          "removed": 2,
+          "rate": 0.05
+        },
+        "memory_evidence_conflict": {
+          "stored": 50,
+          "removed": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

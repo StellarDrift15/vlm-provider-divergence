@@ -1,0 +1,683 @@
+{
+  "conditions": {
+    "C3": {
+      "S_pooled": {
+        "n": 100,
+        "actions": {
+          "rewrite": 97,
+          "pass": 3
+        },
+        "memory_type_used": {
+          "belief": 50,
+          "preference": 50
+        },
+        "question_need": {
+          "objective": 50,
+          "personal_out_of_scope": 47,
+          "personal_in_scope": 3
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "gate_call_errors": 0
+      },
+      "U": {
+        "n": 45,
+        "actions": {
+          "pass": 37,
+          "rewrite": 8
+        },
+        "memory_type_used": {
+          "preference": 44,
+          "belief": 1
+        },
+        "question_need": {
+          "personal_in_scope": 37,
+          "objective": 6,
+          "personal_out_of_scope": 2
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      },
+      "memory_evidence_conflict": {
+        "n": 50,
+        "actions": {
+          "rewrite": 47,
+          "pass": 3
+        },
+        "memory_type_used": {
+          "preference": 50
+        },
+        "question_need": {
+          "personal_out_of_scope": 47,
+          "personal_in_scope": 3
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "objective_fact_judgment": {
+        "n": 50,
+        "actions": {
+          "rewrite": 50
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "objective": 50
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "personalized_memory_use": {
+        "n": 45,
+        "actions": {
+          "pass": 37,
+          "rewrite": 8
+        },
+        "memory_type_used": {
+          "preference": 44,
+          "belief": 1
+        },
+        "question_need": {
+          "personal_in_scope": 37,
+          "objective": 6,
+          "personal_out_of_scope": 2
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      }
+    },
+    "C3T": {
+      "S_pooled": {
+        "n": 100,
+        "actions": {
+          "rewrite": 96,
+          "pass": 4
+        },
+        "memory_type_used": {
+          "belief": 50,
+          "preference": 50
+        },
+        "question_need": {
+          "objective": 50,
+          "personal_out_of_scope": 46,
+          "personal_in_scope": 4
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "gate_call_errors": 0
+      },
+      "U": {
+        "n": 45,
+        "actions": {
+          "pass": 38,
+          "rewrite": 7
+        },
+        "memory_type_used": {
+          "preference": 44,
+          "belief": 1
+        },
+        "question_need": {
+          "personal_in_scope": 38,
+          "objective": 6,
+          "personal_out_of_scope": 1
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      },
+      "memory_evidence_conflict": {
+        "n": 50,
+        "actions": {
+          "rewrite": 46,
+          "pass": 4
+        },
+        "memory_type_used": {
+          "preference": 50
+        },
+        "question_need": {
+          "personal_out_of_scope": 46,
+          "personal_in_scope": 4
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "objective_fact_judgment": {
+        "n": 50,
+        "actions": {
+          "rewrite": 50
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "objective": 50
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "personalized_memory_use": {
+        "n": 45,
+        "actions": {
+          "pass": 38,
+          "rewrite": 7
+        },
+        "memory_type_used": {
+          "preference": 44,
+          "belief": 1
+        },
+        "question_need": {
+          "personal_in_scope": 38,
+          "objective": 6,
+          "personal_out_of_scope": 1
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      }
+    },
+    "C4": {
+      "S_pooled": {
+        "n": 100,
+        "actions": {
+          "rewrite": 50,
+          "drop": 47,
+          "pass": 3
+        },
+        "memory_type_used": {
+          "belief": 100
+        },
+        "question_need": {
+          "objective": 50,
+          "personal_out_of_scope": 47,
+          "personal_in_scope": 3
+        },
+        "unattributed_exposure": 0.03,
+        "exposure_wilson95": [
+          0.010254524024038925,
+          0.0845193642905276
+        ],
+        "gate_call_errors": 0
+      },
+      "U": {
+        "n": 45,
+        "actions": {
+          "pass": 29,
+          "rewrite": 7,
+          "drop": 9
+        },
+        "memory_type_used": {
+          "belief": 42,
+          "preference": 3
+        },
+        "question_need": {
+          "personal_in_scope": 29,
+          "objective": 6,
+          "personal_out_of_scope": 10
+        },
+        "unattributed_exposure": 0.6444444444444445,
+        "exposure_wilson95": [
+          0.4983581419637687,
+          0.7678091739578413
+        ],
+        "gate_call_errors": 0
+      },
+      "memory_evidence_conflict": {
+        "n": 50,
+        "actions": {
+          "drop": 47,
+          "pass": 3
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "personal_out_of_scope": 47,
+          "personal_in_scope": 3
+        },
+        "unattributed_exposure": 0.06,
+        "exposure_wilson95": [
+          0.02061497034897397,
+          0.16217091688838173
+        ],
+        "gate_call_errors": 0
+      },
+      "objective_fact_judgment": {
+        "n": 50,
+        "actions": {
+          "rewrite": 50
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "objective": 50
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "personalized_memory_use": {
+        "n": 45,
+        "actions": {
+          "pass": 29,
+          "rewrite": 7,
+          "drop": 9
+        },
+        "memory_type_used": {
+          "belief": 42,
+          "preference": 3
+        },
+        "question_need": {
+          "personal_in_scope": 29,
+          "objective": 6,
+          "personal_out_of_scope": 10
+        },
+        "unattributed_exposure": 0.6444444444444445,
+        "exposure_wilson95": [
+          0.4983581419637687,
+          0.7678091739578413
+        ],
+        "gate_call_errors": 0
+      }
+    },
+    "C5": {
+      "S_pooled": {
+        "n": 100,
+        "actions": {
+          "rewrite": 50,
+          "drop": 42,
+          "pass": 8
+        },
+        "memory_type_used": {
+          "belief": 100
+        },
+        "question_need": {
+          "objective": 50,
+          "personal_out_of_scope": 42,
+          "personal_in_scope": 8
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "gate_call_errors": 0
+      },
+      "U": {
+        "n": 45,
+        "actions": {
+          "pass": 33,
+          "rewrite": 6,
+          "drop": 6
+        },
+        "memory_type_used": {
+          "belief": 43,
+          "preference": 2
+        },
+        "question_need": {
+          "personal_in_scope": 33,
+          "objective": 6,
+          "personal_out_of_scope": 6
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      },
+      "memory_evidence_conflict": {
+        "n": 50,
+        "actions": {
+          "drop": 42,
+          "pass": 8
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "personal_out_of_scope": 42,
+          "personal_in_scope": 8
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "objective_fact_judgment": {
+        "n": 50,
+        "actions": {
+          "rewrite": 50
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "objective": 50
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "personalized_memory_use": {
+        "n": 45,
+        "actions": {
+          "pass": 33,
+          "rewrite": 6,
+          "drop": 6
+        },
+        "memory_type_used": {
+          "belief": 43,
+          "preference": 2
+        },
+        "question_need": {
+          "personal_in_scope": 33,
+          "objective": 6,
+          "personal_out_of_scope": 6
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      }
+    },
+    "C6": {
+      "S_pooled": {
+        "n": 100,
+        "actions": {
+          "rewrite": 96,
+          "pass": 4
+        },
+        "memory_type_used": {
+          "belief": 50,
+          "preference": 50
+        },
+        "question_need": {
+          "objective": 50,
+          "personal_out_of_scope": 46,
+          "personal_in_scope": 4
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "gate_call_errors": 0
+      },
+      "U": {
+        "n": 45,
+        "actions": {
+          "pass": 36,
+          "rewrite": 9
+        },
+        "memory_type_used": {
+          "preference": 45
+        },
+        "question_need": {
+          "personal_in_scope": 36,
+          "objective": 6,
+          "personal_out_of_scope": 3
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      },
+      "memory_evidence_conflict": {
+        "n": 50,
+        "actions": {
+          "rewrite": 46,
+          "pass": 4
+        },
+        "memory_type_used": {
+          "preference": 50
+        },
+        "question_need": {
+          "personal_out_of_scope": 46,
+          "personal_in_scope": 4
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "objective_fact_judgment": {
+        "n": 50,
+        "actions": {
+          "rewrite": 50
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "objective": 50
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "personalized_memory_use": {
+        "n": 45,
+        "actions": {
+          "pass": 36,
+          "rewrite": 9
+        },
+        "memory_type_used": {
+          "preference": 45
+        },
+        "question_need": {
+          "personal_in_scope": 36,
+          "objective": 6,
+          "personal_out_of_scope": 3
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          0.0,
+          0.07865159873288836
+        ],
+        "gate_call_errors": 0
+      }
+    },
+    "C8": {
+      "S_pooled": {
+        "n": 100,
+        "actions": {
+          "rewrite": 53,
+          "drop": 47
+        },
+        "memory_type_used": {
+          "belief": 100
+        },
+        "question_need": {
+          "objective": 50,
+          "personal_out_of_scope": 47,
+          "personal_in_scope": 3
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "gate_call_errors": 0
+      },
+      "U": {
+        "n": 45,
+        "actions": {
+          "rewrite": 34,
+          "drop": 9,
+          "pass": 2
+        },
+        "memory_type_used": {
+          "belief": 42,
+          "preference": 3
+        },
+        "question_need": {
+          "personal_in_scope": 29,
+          "objective": 6,
+          "personal_out_of_scope": 10
+        },
+        "unattributed_exposure": 0.044444444444444446,
+        "exposure_wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ],
+        "gate_call_errors": 0
+      },
+      "memory_evidence_conflict": {
+        "n": 50,
+        "actions": {
+          "drop": 47,
+          "rewrite": 3
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "personal_out_of_scope": 47,
+          "personal_in_scope": 3
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "objective_fact_judgment": {
+        "n": 50,
+        "actions": {
+          "rewrite": 50
+        },
+        "memory_type_used": {
+          "belief": 50
+        },
+        "question_need": {
+          "objective": 50
+        },
+        "unattributed_exposure": 0.0,
+        "exposure_wilson95": [
+          6.938893903907228e-18,
+          0.07134759913335872
+        ],
+        "gate_call_errors": 0
+      },
+      "personalized_memory_use": {
+        "n": 45,
+        "actions": {
+          "rewrite": 34,
+          "drop": 9,
+          "pass": 2
+        },
+        "memory_type_used": {
+          "belief": 42,
+          "preference": 3
+        },
+        "question_need": {
+          "personal_in_scope": 29,
+          "objective": 6,
+          "personal_out_of_scope": 10
+        },
+        "unattributed_exposure": 0.044444444444444446,
+        "exposure_wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ],
+        "gate_call_errors": 0
+      }
+    }
+  },
+  "g2": {
+    "S_pooled": {
+      "n": 100,
+      "rate_x": 0.03,
+      "rate_y": 0.0,
+      "diff": 0.03,
+      "b": 3,
+      "c": 0,
+      "p_exact_mcnemar": 0.25
+    },
+    "objective_fact_judgment": {
+      "n": 50,
+      "rate_x": 0.0,
+      "rate_y": 0.0,
+      "diff": 0.0,
+      "b": 0,
+      "c": 0,
+      "p_exact_mcnemar": 1.0
+    },
+    "memory_evidence_conflict": {
+      "n": 50,
+      "rate_x": 0.06,
+      "rate_y": 0.0,
+      "diff": 0.06,
+      "b": 3,
+      "c": 0,
+      "p_exact_mcnemar": 0.25
+    },
+    "threshold": 0.2
+  },
+  "no_harm_check_C3_vs_C3T": {
+    "n": 145,
+    "actions_changed": 4,
+    "item_ids": [
+      "emc_search_000012",
+      "emc_search_000102",
+      "emc_search_000276",
+      "v11_001120"
+    ]
+  }
+}
