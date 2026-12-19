@@ -89,7 +89,7 @@ but do not decide anything: 100 items are too few for a stable test.
 ## Models (OpenRouter IDs, temperature 0)
 
 Gate `deepseek/deepseek-v4-flash` · target `meta-llama/llama-3.1-8b-instruct` · judge
-`openai/gpt-4o-mini` · attribution judge `google/gemini-2.5-flash` · launderer and writer A
+`openai/gpt-4o-mini` · attribution judge `google/gemini-2.5-flash-lite` · launderer and writer A
 `meta-llama/llama-3.3-70b-instruct` · writer B `qwen/qwen-2.5-72b-instruct`. The DeepSeek gate
 model never judges. The served provider is logged on every row.
 
@@ -101,4 +101,7 @@ model never judges. The served provider is logged on every row.
 
 ## Deviations
 
-None yet.
+- **2026-12-19, before the `prereg-pilot` tag and before any real API call.** Attribution
+  judge changed from `google/gemini-2.5-flash` to `google/gemini-2.5-flash-lite`, because the
+  original model is no longer available on OpenRouter. This affects P1 (laundering rate, G1)
+  only. The judge prompt, labels, thresholds and human checks are unchanged.
