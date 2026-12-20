@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Stage 3: send one condition's requests to every pinned endpoint.
+
+    python pilot_experiments/03_run.py --condition A1
+    python pilot_experiments/03_run.py --condition A6 --run-tag drift-20270115
+
+Shows the number of uncached calls and an estimated cost, asks before spending,
+then writes every response (with provider served, usage and cost) to
+results/<run>/responses/<condition>[_<tag>].jsonl. Cached responses are free, so
+an interrupted run can simply be restarted.
+"""
+
+import json
+import sys
+from dataclasses import asdict
+
+from _common import setup
+
+from vpd import conditions
+from vpd.config import write_run_meta
+from vpd.io import confirm_spend, read_jsonl, rel, stage_args, write_jsonl
+from vpd.openrouter import make_client
+from vpd.prompts import verify_all
+
+
+def extra(ap):
+    ap.add_argument("--condition", required=True, choices=["A1", "A2", "A3", "A4", "A5", "A6"])
+    ap.add_argument("--run-tag", default="", help="required for A6 (drift rerun)")
+
+
+args = stage_args(__doc__, extra)
+cfg, run, paths = setup(args)
+problems = verify_all()
+if problems:
+    sys.exit("prompts differ from prompts/MANIFEST.json; run `make freeze` and record why:\n  "
+             + "\n  ".join(problems))
+items = read_jsonl(paths["items"])
+canaries = read_jsonl(paths["canaries"]) if paths["canaries"].exists() else []
+reqs = conditions.build(cfg, args.condition, items, canaries, run, args.run_tag)
+client = make_client(cfg, args.mock)
+todo = list({client.key(r): r for r in reqs if not client.is_cached(r)}.values())  # unique inputs
+confirm_spend(len(todo), sum(r.est_usd for r in todo), f"{args.condition}", args.mock, args.yes)
+
+results, stop = client.call_many(reqs)
+rows = []
+for res in results:
+    d = asdict(res)
+    d["prompt_tokens"] = (res.usage or {}).get("prompt_tokens")
+    d["completion_tokens"] = (res.usage or {}).get("completion_tokens")
+    rows.append(d)
+rows.sort(key=lambda r: (r["endpoint"], r["item_id"]))
+name = args.condition + (f"_{args.run_tag}" if args.run_tag else "")
+out = paths["responses"] / f"{name}.jsonl"
+write_jsonl(out, rows)
+n_err = sum(1 for r in rows if r["error"])
+write_run_meta(paths["results"], f"run_{name}", cfg, args.mock,
+               {"requests": len(reqs), "new_calls": client.new_calls, "errors": n_err,
+                "spent_usd_this_stage": round(client.spent_usd, 4), "stopped_early": stop})
+print(f"{args.condition}: {len(rows)} responses ({n_err} errors), {client.new_calls} new calls, "
+      f"~${client.spent_usd:.3f} -> {rel(out)}")
+if stop:
+    print(json.dumps({"stopped_early": stop}))
+    sys.exit(2)

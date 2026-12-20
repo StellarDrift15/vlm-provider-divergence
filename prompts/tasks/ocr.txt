@@ -1,0 +1,2 @@
+{question}
+Answer with the text only, no explanation.

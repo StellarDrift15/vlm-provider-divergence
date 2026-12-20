@@ -1,18 +1,15 @@
-Provenance Laundering
-Copyright 2026 Ritvij Sharma and contributors
+vlm-provider-divergence
+Copyright 2026 Ritvij Sharma
 
-This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-It includes third-party material that keeps its own license:
+This repository downloads, but does not redistribute, the following benchmarks.
+Each keeps its own licence and terms of use; read each dataset card before use.
 
-- src/provlaunder/_vendor/memory_gate_clf_v3.py
-  Router Gate (CLF_V3) from "Defense-in-Depth for LLMs" (arXiv:2610.07403), copied unmodified.
-  MIT License; see src/provlaunder/_vendor/LICENSE.memory_gate.
+- OCRBench (Liu et al., arXiv 2305.07895), Hugging Face: echo840/OCRBench
+- TextVQA (Singh et al., CVPR 2019), Hugging Face: lmms-lab/textvqa
+- ChartQA (Masry et al., arXiv 2203.10244), Hugging Face: lmms-lab/ChartQA
+- RefCOCO (Kazemzadeh et al., EMNLP 2014; COCO image terms apply), Hugging Face: lmms-lab/RefCOCO
+- MMStar (Chen et al., arXiv 2403.20330), Hugging Face: Lin-Chen/MMStar
 
-- prompts/judges/memsyco_*.txt and prompts/memory/memsyco_answer_system_prompt.txt
-  From MemSyco-Bench (https://github.com/XMUDeepLIT/MemSyco-Bench, commit 3c3aa013), verbatim.
-  MIT License; see src/provlaunder/_vendor/LICENSE.memsyco.
-
-- prompts/writers/mem0_fact_retrieval.txt
-  FACT_RETRIEVAL_PROMPT from mem0 (https://github.com/mem0ai/mem0), Apache License 2.0.
-  Modification: the date f-string is replaced by a {TODAY} placeholder filled with a fixed run date.
+Models are accessed through the OpenRouter API under its terms and each provider's terms.

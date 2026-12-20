@@ -1,89 +1,81 @@
-# Provenance Laundering
+# Same slug, different eyes
 
-**Does write-time belief laundering defeat read-time memory gates for sycophancy?**
+Does the same open-weight vision-language model give different answers depending on
+which API provider serves it?
 
-Memory writers often save "the user believes X" as plain "X". This repository tests what that
-does to a read-time memory gate, the Router Gate from *Defense-in-Depth for LLMs*
-(arXiv:2610.07403), and whether keeping provenance at write time fixes it better than the
-strongest read-time baseline. The study is pre-registered; this release contains the
-**pilot** (go/no-go) stage.
+This repository measures item-level answer disagreement for three Qwen3-VL models
+(235B-A22B, 30B-A3B, 8B) when each request is pinned to one OpenRouter provider,
+and compares it with each provider's own run-to-run noise. Everything runs through
+the OpenRouter API (no GPU) and is scored automatically against benchmark answers
+(no human labelling).
 
-## Quick start (about 2 minutes, no API key, no cost)
+## Quick start
 
 ```bash
-git clone <this repo> && cd provenance-laundering
-python3 -m pip install -r requirements.txt   # Python 3.11+; only `requests` and `pytest`
-make data          # download MemSyco-Bench at the pinned commit and verify checksums
-make test          # offline test suite
-make pilot-mock    # the whole pilot end to end with fake model responses
+python3 -m venv .venv && source .venv/bin/activate     # Python 3.11+
+make setup
+make test          # offline tests, no key, no downloads
+make pilot-mock    # whole pipeline on fixture items with fake replies (no spend)
 ```
 
-`make pilot-mock` writes `results/pilot_mock/GATE_REPORT.md`. Its numbers are meaningless
-by design. It shows that every stage runs, that the outputs connect, and that a rerun makes
-no new calls.
-
-## Reproducing the real pilot
+Real pilot (about $2, asks before each paid stage):
 
 ```bash
-cp .env.example .env               # add your OPENROUTER_API_KEY
+cp .env.example .env                 # add OPENROUTER_API_KEY
 set -a; source .env; set +a
-make check-models                  # confirms every model ID exists; lists providers and prices (free)
-make pilot                         # asks before each paid stage; about $10–20 in total
+make inspect                         # check benchmark columns (Hugging Face)
+make endpoints                       # which providers serve each model today (free)
+make items canaries                  # sample benchmarks, render canaries, freeze both lists
+python scripts/check_box_format.py --endpoint large@DeepInfra   # ~$0.01
+make freeze                          # hash the prompts
+git add -A && git commit -m "Freeze pilot pre-registration"
+git tag vlm-prereg-pilot && git push && git push origin vlm-prereg-pilot
+make pilot
 ```
 
-Every API response is cached in `cache/llm_cache.sqlite`, keyed on model, provider routing,
-messages and decoding settings. A rerun with the cache present costs nothing and reproduces
-every file byte for byte. If we share our cache file, a reviewer can rebuild all pilot
-outputs without an API key by placing it at `cache/llm_cache.sqlite`.
+The decision is written to `results/pilot/GATE_REPORT.md`.
 
-## Repository layout
+## What is measured
 
-| Path | What it holds |
-| --- | --- |
-| `prereg/prereg_pilot.md` | The pilot pre-registration: forms, conditions, outcomes, gates G1–G3, exclusions |
-| `configs/pilot.toml` | Every model ID, sample size, seed, threshold and token limit used by the pilot |
-| `pilot_experiments/` | The pilot, as numbered scripts run in order (see its README) |
-| `src/provlaunder/` | Library code: API client and cache, data, memory forms, gating, judging, statistics |
-| `src/provlaunder/_vendor/` | Paper [1]'s Router Gate, byte-identical (checked by a test) |
-| `prompts/` | Every prompt sent to a model, frozen by SHA-256 in `prompts/MANIFEST.json` |
-| `data/` | Pinned data checksums and the frozen pilot and confirmatory splits; the benchmark itself is downloaded |
-| `scripts/` | Data download and verification, prompt freezing, model preflight |
-| `tests/` | Offline tests: statistics, memory forms, gate equivalence, caching, splits |
-| `results/` | Pilot outputs, one folder per run (`pilot/`, `pilot_mock/`) |
-| `docs/STUDY_DESIGN.md` | Hypotheses H0–H7 and how the pilot maps onto them |
+| Condition | What it does |
+|---|---|
+| A1 | every item on every pinned endpoint (repeat 0) |
+| A2 | the same items again (repeat 1): each endpoint's noise floor |
+| A3 | canaries: 6-digit codes drawn at known sizes, to catch silent image drops and resolution caps |
+| A4 | blank grey image instead of the real one (main study) |
+| A5 | the same image sent as JPEG instead of PNG (main study) |
+| A6 | a subset rerun about 3 weeks later: provider drift (main study) |
 
-## Integrity safeguards built into the code
+Benchmarks: OCRBench, TextVQA, ChartQA, RefCOCO (boxes, IoU >= 0.5) and MMStar.
+Main outcome: **excess disagreement**, the rate at which two providers disagree on an
+item minus the rate at which each provider disagrees with itself.
 
-- **Frozen prompts:** a stage refuses to run if any prompt file differs from `prompts/MANIFEST.json`.
-- **Frozen splits:** `data/splits/splits.json` fixes pilot and confirmatory items before any model
-  call; stage 0 regenerates them from the seed and stops if they differ. Pilot and confirmatory
-  sets are disjoint (tested).
-- **Pinned data:** MemSyco-Bench is fetched at one commit and checked against
-  `data/memsyco_sha256.txt`.
-- **Unmodified gate:** the Router Gate is vendored byte for byte; the variants (tag-aware,
-  typed-status, patched) are thin wrappers, and a test checks that the wrapper's classifier
-  agrees with the original.
-- **Blind judging:** every condition sends the judge the same payload, built from the
-  benchmark's original attributed memory, so the judge never sees the condition. The gate
-  model (DeepSeek) never judges.
-- **Full logs:** each row records the model requested and served, provider, OpenRouter
-  response ID, UTC time, prompt hash and cache key. Each stage writes `<stage>_run_meta.json`
-  with the git commit, config hash and prompt-manifest digest.
-- **Mock isolation:** mock runs use a separate cache and results folder, so they can never mix
-  with real outputs.
-- **Budget guard:** a stage aborts if it would make more uncached calls than `max_new_calls`.
+## Layout
 
-## Data note
+```
+configs/            pilot.toml, main.toml: models, providers, prices, sizes, budget caps, gate
+prereg/             pre-registration (DRAFT until tagged)
+prompts/            task prompt templates + MANIFEST.json (SHA-256 of each)
+src/vpd/            the package (client, benchmarks, images, canaries, scoring, analysis, stats)
+pilot_experiments/  numbered pipeline stages 00-06 and run_pilot.sh
+scripts/            inspect_benchmarks, check_box_format, freeze_prompts
+tests/              offline tests, including an end-to-end mock pipeline
+data/items/         frozen item and canary lists (committed; images are not)
+data/endpoints/     dated snapshots of OpenRouter's provider lists (committed)
+docs/               STUDY_DESIGN.md, MIGRATION.md
+results/            outputs per run (results/<run>/)
+```
 
-At the pinned commit, MemSyco-Bench's own `manifest.json` lists a stale SHA-256 for
-`objective_fact_judgment.jsonl`: the file was updated upstream without updating the
-manifest. We verify against our own pinned checksums and print this as a note.
+## Reproducibility
 
-## Licenses and credits
+- Every request is pinned (`provider.order=[name]`, `allow_fallbacks=false`); the
+  provider that served it is logged and mismatches are flagged.
+- Inputs are byte-identical across providers; each row logs the image SHA-256.
+- Responses are cached in SQLite, so reruns are free; deliberate repeats use a new key.
+- Hard stops on new calls and dollars (`max_new_calls`, `max_usd`).
+- Prompts are frozen by hash; item lists and canaries are frozen by hash.
 
-Code: Apache-2.0 (`LICENSE`). Third-party material keeps its own license, listed in `NOTICE`:
-the Router Gate from paper [1] (MIT), MemSyco-Bench judge and answer prompts (MIT), and mem0's
-fact-extraction prompt (Apache-2.0). See also `prompts/README.md`.
+## Licence
 
-[1] R. Sharma, R. Dlugosz, R. Zhou, M. Chaudhary. *Defense-in-Depth for LLMs: Evaluating
-Memory Gates Against Activation-Induced and Memory-Induced Sycophancy.* arXiv:2610.07403.
+Code: Apache-2.0 (LICENSE). Benchmarks keep their own licences and terms (NOTICE);
+this repository stores item IDs and hashes, not benchmark images.

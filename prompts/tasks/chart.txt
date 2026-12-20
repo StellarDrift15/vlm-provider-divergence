@@ -1,0 +1,2 @@
+{question}
+Answer with a single word or number only.

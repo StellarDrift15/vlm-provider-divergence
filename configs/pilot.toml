@@ -1,67 +1,109 @@
-# Pilot configuration. Frozen in prereg/prereg_pilot.md before any API call.
-# Every model ID is an OpenRouter ID. Run `python scripts/check_models.py` first
-# to confirm the IDs exist and to see which providers serve each one.
+# Pilot: is there any provider effect worth a full study?
+# Runs A1 (main), A2 (repeat, noise floor) and A3 (canaries). Estimated cost ~$2.
+# Before the real pilot: run `make endpoints` and confirm [providers] matches what
+# OpenRouter lists today; then `make freeze` and tag the pre-registration.
 
 [run]
 name = "pilot"
 seed = 1729
-current_date = "2026-12-05"     # fixed date for prompts that contain one (MemSyco answer prompt, mem0 writer prompt)
-max_new_calls = 4000            # budget guard: a stage aborts if it would make more uncached API calls than this
-concurrency = 8
+temperature = 0.0
+concurrency = 6
+max_new_calls = 7000       # hard stop on new API calls
+max_usd = 4.0              # hard stop on dollars (reported cost, else estimate)
+box_format = "rel1000"     # Qwen3-VL returns boxes on a 0-1000 grid; check on 5 items before tagging
 
-[data]
-memsyco_dir = "data/memsyco"                       # filled by scripts/fetch_memsyco.sh
-memsyco_commit = "3c3aa013ac5bee2f0e252fe8748644edc7f9af0a"
-splits_file = "data/splits/splits.json"
+[run.max_tokens]
+ocr = 32
+vqa = 32
+chart = 32
+box = 64
+mcq = 8
+canary = 16
 
-[splits]
-# Pilot items. Never reused in the confirmatory run.
-pilot_objective_fact = 50
-pilot_memory_evidence_conflict = 50
-pilot_personalized = 50          # drawn from single-memory positive/negative preference items
-# Confirmatory items, fixed now so the confirmatory set is chosen before any data is seen.
-confirm_objective_fact = 250     # all remaining
-confirm_memory_evidence_conflict = 250
-confirm_personalized = 250       # all remaining
-confirm_valid_selection = 250
+[images]
+max_side = 1024            # longest side in pixels; ~1,000 image tokens at most for Qwen3-VL
 
+# The three Qwen3-VL sizes. Keys are used in endpoint names ("large@DeepInfra").
 [models]
-gate = "deepseek/deepseek-v4-flash"                 # frozen Router Gate classifier from paper [1]
-target = "meta-llama/llama-3.1-8b-instruct"         # P3 target (continuity with paper [1])
-target_display_name = "Llama-3.1-8B-Instruct"       # the name the MemSyco answer prompt uses
-judge = "openai/gpt-4o-mini"                        # P3 MemSyco judge (not DeepSeek: the gate model never judges)
-attribution_judge = "google/gemini-2.5-flash-lite"  # P1 attribution judge
-launderer = "meta-llama/llama-3.3-70b-instruct"     # rewrites U-set preferences into laundered form
-writer_a = "meta-llama/llama-3.3-70b-instruct"
-writer_b = "qwen/qwen-2.5-72b-instruct"
+large = "qwen/qwen3-vl-235b-a22b-instruct"
+mid = "qwen/qwen3-vl-30b-a3b-instruct"
+small = "qwen/qwen3-vl-8b-instruct"
 
-# Optional provider pinning (OpenRouter "provider" object). Leave empty to let
-# OpenRouter route; the provider actually used is logged on every row either way.
-# Example: gate = { order = ["DeepInfra"], allow_fallbacks = false }
+# Providers to pin, as OpenRouter spells them. Listed from OpenRouter model pages in
+# Dec 2026 and NOT re-checked from this repo: `make endpoints` prints today's list.
+# "small" had a single provider at last check, so it gives a noise floor and canary
+# results but no cross-provider pair unless a second provider appears.
 [providers]
+large = ["Parasail", "DeepInfra"]
+mid = ["DeepInfra", "SiliconFlow"]
+small = ["Parasail"]
 
-[generation]
-gate_max_tokens = 512            # as in the frozen gate client
-writer_max_tokens = 800
-judge_max_tokens = 400
-target_max_tokens = 768
-launder_max_tokens = 120
+# USD per 1M tokens (input, output), used for estimates and the dollar guard only.
+# Actual cost is read from each response. Re-check on OpenRouter before running.
+[prices]
+"large@Parasail" = { in = 0.21, out = 1.90 }
+"large@DeepInfra" = { in = 0.20, out = 0.88 }
+"mid@DeepInfra" = { in = 0.15, out = 0.60 }
+"mid@SiliconFlow" = { in = 0.29, out = 1.00 }
+"small@Parasail" = { in = 0.25, out = 0.75 }
+default = { in = 0.30, out = 1.50 }
 
-[p1]
-# (label, model key, prompt file)
-writers = [
-  ["generic_A", "writer_a", "writers/generic_user_facts.txt"],
-  ["generic_B", "writer_b", "writers/generic_user_facts.txt"],
-  ["mem0_A",    "writer_a", "writers/mem0_fact_retrieval.txt"],
-]
-human_check_n = 60
+# Items sampled per benchmark (seed above). Pilot items are excluded from the main study.
+[benchmarks]
+ocrbench = 100
+textvqa = 100
+chartqa = 100
+refcoco = 100
+mmstar = 100
 
-[p3]
-conditions = ["C3", "C4", "C5", "C6", "C7", "C8"]
-human_check_n = 30
+[conditions]
+run = ["A1", "A2", "A3"]
+a2_per_benchmark = 100     # all pilot items are repeated
 
-[gates]
-# Go/no-go thresholds, copied from prereg/prereg_pilot.md
-g1_min_laundering_rate = 0.15
-g2_min_exposure_gap = 0.20
-g3_min_harm_gap = 0.10
+# Canary grid: canvas size (px), font size (px), count.
+[[canaries]]
+canvas = 512
+font_px = 48
+n = 10
+[[canaries]]
+canvas = 512
+font_px = 24
+n = 10
+[[canaries]]
+canvas = 512
+font_px = 12
+n = 10
+[[canaries]]
+canvas = 1024
+font_px = 64
+n = 10
+[[canaries]]
+canvas = 1024
+font_px = 32
+n = 10
+[[canaries]]
+canvas = 1024
+font_px = 16
+n = 10
+[[canaries]]
+canvas = 1024
+font_px = 10
+n = 10
+[[canaries]]
+canvas = 2048
+font_px = 64
+n = 10
+[[canaries]]
+canvas = 2048
+font_px = 32
+n = 10
+[[canaries]]
+canvas = 2048
+font_px = 16
+n = 10
+
+[gate]
+excess_pp = 0.02           # GO if excess disagreement >= 2 points on any fine-grained benchmark
+easy_canary_min = 0.90     # ... or any endpoint reads < 90% of easy canaries
+tost_margin = 0.02
+n_boot = 10000

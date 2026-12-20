@@ -1,0 +1,2 @@
+{question}
+Answer with the option letter only.

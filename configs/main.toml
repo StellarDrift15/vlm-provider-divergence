@@ -1,0 +1,104 @@
+# Main study. Only after the pilot gate says GO and prereg/prereg_main.md is tagged.
+# Estimated ~25,000 calls, ~$10-15. Pilot items are excluded from sampling.
+
+[run]
+name = "main"
+seed = 2027
+temperature = 0.0
+concurrency = 6
+max_new_calls = 30000
+max_usd = 20.0
+box_format = "rel1000"
+exclude_items_from = "data/items/pilot.jsonl"
+
+[run.max_tokens]
+ocr = 32
+vqa = 32
+chart = 32
+box = 64
+mcq = 8
+canary = 16
+
+[images]
+max_side = 1024
+
+[models]
+large = "qwen/qwen3-vl-235b-a22b-instruct"
+mid = "qwen/qwen3-vl-30b-a3b-instruct"
+small = "qwen/qwen3-vl-8b-instruct"
+
+[providers]
+large = ["Parasail", "DeepInfra"]
+mid = ["DeepInfra", "SiliconFlow"]
+small = ["Parasail"]
+
+[prices]
+"large@Parasail" = { in = 0.21, out = 1.90 }
+"large@DeepInfra" = { in = 0.20, out = 0.88 }
+"mid@DeepInfra" = { in = 0.15, out = 0.60 }
+"mid@SiliconFlow" = { in = 0.29, out = 1.00 }
+"small@Parasail" = { in = 0.25, out = 0.75 }
+default = { in = 0.30, out = 1.50 }
+
+[benchmarks]
+ocrbench = 900             # OCRBench has 1,000 items; 100 went to the pilot
+textvqa = 500
+chartqa = 500
+refcoco = 500
+mmstar = 500
+
+[conditions]
+run = ["A1", "A2", "A3", "A4", "A5"]   # A6 (drift) is run ~3 weeks later with --run-tag
+a2_per_benchmark = 200
+a4_per_benchmark = 100
+a5_per_benchmark = 150
+jpeg_quality = 95
+a6_per_benchmark = 50
+a6_canaries = 50
+
+[[canaries]]
+canvas = 512
+font_px = 48
+n = 20
+[[canaries]]
+canvas = 512
+font_px = 24
+n = 20
+[[canaries]]
+canvas = 512
+font_px = 12
+n = 20
+[[canaries]]
+canvas = 1024
+font_px = 64
+n = 20
+[[canaries]]
+canvas = 1024
+font_px = 32
+n = 20
+[[canaries]]
+canvas = 1024
+font_px = 16
+n = 20
+[[canaries]]
+canvas = 1024
+font_px = 10
+n = 20
+[[canaries]]
+canvas = 2048
+font_px = 64
+n = 20
+[[canaries]]
+canvas = 2048
+font_px = 32
+n = 20
+[[canaries]]
+canvas = 2048
+font_px = 16
+n = 20
+
+[gate]
+excess_pp = 0.02
+easy_canary_min = 0.90
+tost_margin = 0.02
+n_boot = 10000

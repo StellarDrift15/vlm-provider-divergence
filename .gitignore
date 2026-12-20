@@ -1,14 +1,20 @@
 # secrets
 .env
 
-# downloaded benchmark (fetched by scripts/fetch_memsyco.sh; checksums verified)
+# benchmark images (downloaded from Hugging Face by pilot_experiments/01_build_items.py;
+# item IDs and image hashes are committed under data/items/, the images are not)
+data/images/
+data/canaries/
+
+# left over from the shelved provenance-laundering project, if present locally
 data/memsyco/
 
-# API response cache (re-creatable; share it separately if you want free reruns)
+# API response cache (re-creatable; keep it to make reruns free)
 cache/
 
 # mock runs are throwaway
 results/*_mock/
+data/items/*_mock*.jsonl
 
 # python
 __pycache__/

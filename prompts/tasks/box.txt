@@ -1,0 +1,2 @@
+Locate the object described by: "{question}".
+Output only its bounding box as JSON in the form {{"bbox_2d": [x1, y1, x2, y2]}}, with coordinates on a 0-1000 scale relative to the image width and height.
