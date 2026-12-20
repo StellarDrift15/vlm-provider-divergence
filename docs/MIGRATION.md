@@ -1,16 +1,18 @@
 # Turning provenance-laundering into vlm-provider-divergence
 
-## Shortcut (already done on GitHub)
+## Shortcut (the new files are already on GitHub)
 
-The old project is tagged `archive/provenance-laundering` (at commit 7c855c0, the same
-commit as its `prereg-pilot` tag), and the new files are on the branch `vlm-pivot`.
-`main` is unchanged. In Cursor's terminal:
+The new files are on the branch `vlm-pivot`; `main` is unchanged and still holds the old
+project (commit 7c855c0, also tagged `prereg-pilot`). In Cursor's terminal:
 
 ```bash
 cd ~/path/to/provenance-laundering
 git status                     # commit or stash anything first
 git fetch origin --tags
+git tag archive/provenance-laundering origin/main       # save the old project under a clear name
+git push origin archive/provenance-laundering
 git checkout vlm-pivot
+git status                     # leftovers from the old project may show as untracked: move them out
 make test && make pilot-mock && make clean-mock
 ```
 
