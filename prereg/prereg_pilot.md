@@ -1,8 +1,7 @@
 # Pre-registration: pilot
 
-**Status: DRAFT.** Not frozen until the commit is tagged `vlm-prereg-pilot` and pushed.
-Fill every `TODO`, run `make endpoints`, `make freeze` and the box-format check, then tag.
-Any change after the tag goes under Deviations with the date and reason.
+**Status: FROZEN** at tag `vlm-prereg-pilot` (2026-12-22). Any change after the tag goes
+under Deviations with the date and reason.
 
 ## Question
 
