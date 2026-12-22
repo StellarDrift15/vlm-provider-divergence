@@ -51,7 +51,7 @@ from the main study.
 All scoring is automatic, against the benchmarks' own answers (see `src/vpd/scoring.py`):
 OCRBench substring rule, VQA accuracy (binary = 1.0), ChartQA relaxed accuracy (5%),
 RefCOCO IoU >= 0.5, MMStar option letter, canary digits.
-Box convention: `rel1000` (TODO: confirm with `scripts/check_box_format.py` before the tag).
+Box convention: `rel1000` (checked 2026-12-22 on 5 RefCOCO pilot items, large@DeepInfra, `scripts/check_box_format.py`: mean IoU 0.761 vs 0.000 for `rel1` and 0.106 for `abs_sent`).
 
 Agreement between two replies: normalised text, numeric value, IoU >= 0.5 for boxes,
 option letter, digits. For a provider pair (p, q) of one model, on each item:
