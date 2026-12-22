@@ -1,6 +1,7 @@
 # CLAUDE.md: project context for vlm-provider-divergence
 
-Read this first. It replaces the earlier provenance-laundering context: that project
+Read this first. For the exact order of steps (what to run, what to check,
+when to stop and ask), read `docs/RUNBOOK.md`. It replaces the earlier provenance-laundering context: that project
 was shelved, and its last state is kept in git under the tag `archive/provenance-laundering`
 (its frozen pre-registration is also tagged `prereg-pilot`).
 
