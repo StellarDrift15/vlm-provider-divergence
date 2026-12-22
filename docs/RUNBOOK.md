@@ -247,7 +247,7 @@ result (with TOST equivalence per pair).
 | step | est. | actual | date |
 |---|---|---|---|
 | box check | $0.01 | $0.0005 | 2026-12-22 |
-| pilot A1–A3 | ~$2 (cap $4) | | |
+| pilot A1–A3 | ~$2 (cap $4) | $0.731 | 2026-12-22 |
 | main A1–A5 | ~$10–15 (cap $20) | | |
 | drift A6 | ~$1 | | |
 | **total** | ≤ $40 | | |

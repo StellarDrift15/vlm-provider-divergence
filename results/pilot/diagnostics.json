@@ -1,0 +1,213 @@
+{
+  "note": "Exploratory diagnostics, not pre-registered. Confirmatory numbers are in summary.json and gate.json.",
+  "canary_accuracy_by_cell": {
+    "canvas1024_font10": {
+      "pooled": 1.0,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 1.0,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 1.0
+      }
+    },
+    "canvas1024_font16": {
+      "pooled": 1.0,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 1.0,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 1.0
+      }
+    },
+    "canvas1024_font32_easy": {
+      "pooled": 0.8,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 0.5,
+        "mid@SiliconFlow": 0.6,
+        "small@Parasail": 0.9
+      }
+    },
+    "canvas1024_font64_easy": {
+      "pooled": 0.02,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 0.0,
+        "large@Parasail": 0.0,
+        "mid@DeepInfra": 0.0,
+        "mid@SiliconFlow": 0.0,
+        "small@Parasail": 0.1
+      }
+    },
+    "canvas2048_font16": {
+      "pooled": 1.0,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 1.0,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 1.0
+      }
+    },
+    "canvas2048_font32": {
+      "pooled": 1.0,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 1.0,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 1.0
+      }
+    },
+    "canvas2048_font64": {
+      "pooled": 0.94,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 0.9,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 0.9,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 0.9
+      }
+    },
+    "canvas512_font12": {
+      "pooled": 1.0,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 1.0,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 1.0
+      }
+    },
+    "canvas512_font24": {
+      "pooled": 1.0,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 1.0,
+        "large@Parasail": 1.0,
+        "mid@DeepInfra": 1.0,
+        "mid@SiliconFlow": 1.0,
+        "small@Parasail": 1.0
+      }
+    },
+    "canvas512_font48_easy": {
+      "pooled": 0.1,
+      "n": 50,
+      "by_endpoint": {
+        "large@DeepInfra": 0.1,
+        "large@Parasail": 0.0,
+        "mid@DeepInfra": 0.0,
+        "mid@SiliconFlow": 0.0,
+        "small@Parasail": 0.4
+      }
+    }
+  },
+  "truncated_A1A2_by_benchmark_endpoint": {
+    "mmstar|large@DeepInfra": 12,
+    "mmstar|large@Parasail": 20,
+    "mmstar|mid@DeepInfra": 60,
+    "mmstar|mid@SiliconFlow": 54,
+    "mmstar|small@Parasail": 4,
+    "ocrbench|large@DeepInfra": 7,
+    "ocrbench|large@Parasail": 6,
+    "ocrbench|mid@DeepInfra": 8,
+    "ocrbench|mid@SiliconFlow": 6,
+    "ocrbench|small@Parasail": 6,
+    "refcoco|mid@DeepInfra": 2,
+    "textvqa|large@DeepInfra": 2,
+    "textvqa|large@Parasail": 2,
+    "textvqa|mid@DeepInfra": 2,
+    "textvqa|mid@SiliconFlow": 1,
+    "textvqa|small@Parasail": 2
+  },
+  "unparsed_A1A2_by_benchmark_endpoint": {
+    "mmstar|large@DeepInfra": 12,
+    "mmstar|large@Parasail": 20,
+    "mmstar|mid@DeepInfra": 38,
+    "mmstar|mid@SiliconFlow": 31,
+    "mmstar|small@Parasail": 4
+  },
+  "truncated_A3": 0,
+  "excess_excluding_truncated_items": {
+    "large: DeepInfra vs Parasail": {
+      "chartqa": {
+        "excess": 0.09,
+        "n": 100
+      },
+      "mmstar": {
+        "excess": 0.05,
+        "n": 90
+      },
+      "ocrbench": {
+        "excess": 0.0104,
+        "n": 96
+      },
+      "refcoco": {
+        "excess": -0.005,
+        "n": 100
+      },
+      "textvqa": {
+        "excess": 0.0505,
+        "n": 99
+      }
+    },
+    "mid: DeepInfra vs SiliconFlow": {
+      "chartqa": {
+        "excess": 0.065,
+        "n": 100
+      },
+      "mmstar": {
+        "excess": 0.0786,
+        "n": 70
+      },
+      "ocrbench": {
+        "excess": 0.016,
+        "n": 94
+      },
+      "refcoco": {
+        "excess": -0.0051,
+        "n": 99
+      },
+      "textvqa": {
+        "excess": 0.0253,
+        "n": 99
+      }
+    }
+  },
+  "errors": [
+    {
+      "endpoint": "mid@SiliconFlow",
+      "item_id": "ocrbench_000006",
+      "condition": "A1",
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(60) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+    },
+    {
+      "endpoint": "mid@SiliconFlow",
+      "item_id": "ocrbench_000924",
+      "condition": "A1",
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(112) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+    },
+    {
+      "endpoint": "mid@SiliconFlow",
+      "item_id": "ocrbench_000006",
+      "condition": "A2",
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(60) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+    },
+    {
+      "endpoint": "mid@SiliconFlow",
+      "item_id": "ocrbench_000924",
+      "condition": "A2",
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(112) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+    }
+  ]
+}

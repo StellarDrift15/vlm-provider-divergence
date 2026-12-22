@@ -1,0 +1,6 @@
+{
+  "snapshot": "/Users/ritvijsharma/Finora-official/vlm-provider-divergence/data/endpoints/2026-12-22.json",
+  "problems": [
+    "small: qwen/qwen3-vl-8b-instruct has 1 provider(s) listed, so no cross-provider pair"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "decision": "GO",
+  "reasons": [
+    "large: DeepInfra vs Parasail: excess 0.090 on chartqa (n=100)",
+    "large: DeepInfra vs Parasail: excess 0.060 on textvqa (n=100)",
+    "mid: DeepInfra vs SiliconFlow: excess 0.065 on chartqa (n=100)",
+    "mid: DeepInfra vs SiliconFlow: excess 0.020 on ocrbench (n=98)",
+    "mid: DeepInfra vs SiliconFlow: excess 0.025 on textvqa (n=100)",
+    "large@DeepInfra: easy-canary accuracy 0.37 < 0.9",
+    "large@Parasail: easy-canary accuracy 0.33 < 0.9",
+    "mid@DeepInfra: easy-canary accuracy 0.17 < 0.9",
+    "mid@SiliconFlow: easy-canary accuracy 0.20 < 0.9",
+    "small@Parasail: easy-canary accuracy 0.47 < 0.9"
+  ],
+  "unusable_endpoints": [],
+  "excluded_pairs": [],
+  "thresholds": {
+    "excess_pp": 0.02,
+    "easy_canary_min": 0.9
+  }
+}
