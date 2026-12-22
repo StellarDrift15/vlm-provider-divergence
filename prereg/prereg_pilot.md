@@ -16,15 +16,20 @@ box grounding) than on multiple-choice questions?
 Three Qwen3-VL sizes, each pinned to one provider per request
 (`provider.order = [name]`, `allow_fallbacks = false`), temperature 0, seed 1729:
 
-| key | OpenRouter slug | providers |
-|---|---|---|
-| large | qwen/qwen3-vl-235b-a22b-instruct | Parasail, DeepInfra |
-| mid | qwen/qwen3-vl-30b-a3b-instruct | DeepInfra, SiliconFlow |
-| small | qwen/qwen3-vl-8b-instruct | Parasail |
+| key | OpenRouter slug | providers (quantization as listed) | role |
+|---|---|---|---|
+| large | qwen/qwen3-vl-235b-a22b-instruct | DeepInfra (fp8), Parasail (fp8) | cross-provider pair |
+| mid | qwen/qwen3-vl-30b-a3b-instruct | DeepInfra (fp8), SiliconFlow (fp8) | cross-provider pair |
+| small | qwen/qwen3-vl-8b-instruct | Parasail (bf16) | noise floor and canaries only |
 
-TODO: replace the provider list with today's `make endpoints` output and attach the
-snapshot file name: `data/endpoints/YYYY-MM-DD.json`. A model with one provider
-contributes a noise floor and canary results, not a cross-provider pair.
+Providers from the snapshot `data/endpoints/2026-12-20.json`. On that day SiliconFlow's
+`mid` endpoint was listed as degraded (status -5); the endpoint-health rule below decides
+whether its pair counts. Both pairs have the same listed quantization, so any difference is
+reported as a provider effect, not a quantization effect. The small model is excluded from
+H1–H3 and from the excess part of the gate, even if a second provider appears; its canary
+results count toward H4 and the canary part of the gate. The run day's snapshot is
+compared with this one before any paid call; a change in providers or quantization is
+recorded under Deviations before spending.
 
 ## Data
 
@@ -70,7 +75,12 @@ and `rep_i` is the mean of p's and q's repeat-0 vs repeat-1 disagreement.
 **2 percentage points** on at least one fine-grained benchmark, **or** any endpoint reads
 fewer than **90%** of the easy canaries (font >= 32 px on a canvas <= 1,024 px).
 Otherwise **NO-GO**: switch to the cost-matched resolution study, reusing this harness.
-An endpoint with more than 20% errors or provider mismatches cannot support a GO.
+
+**Endpoint health.** An endpoint with more than 20% errors or provider mismatches over its
+pilot calls (A1–A3 together) is unusable: it cannot support a GO, neither through excess
+disagreement nor through canaries, and any pair that contains it drops from H1–H3 (it is
+still reported, marked excluded). Missing replies are not imputed. A reply served by a
+different provider than the one requested is dropped from all analyses.
 The thresholds above are also in `configs/pilot.toml` [gate]; `06_check_gate.py`
 refuses to run if the two disagree.
 

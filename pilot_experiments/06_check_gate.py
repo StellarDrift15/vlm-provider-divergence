@@ -30,22 +30,23 @@ if missing:
 
 summary = json.loads((paths["results"] / "summary.json").read_text())
 decision = gate(summary, excess_pp, easy)
-unusable = [ep for ep, h in summary["health"].items() if not h["usable"]]
-decision["unusable_endpoints"] = unusable
+unusable = decision["unusable_endpoints"]
 (paths["results"] / "gate.json").write_text(json.dumps(decision, indent=2) + "\n")
 
 lines = [f"# Pilot gate: {decision['decision']}", "",
          f"Run: `{run}`{' (MOCK: fake responses, meaningless numbers)' if args.mock else ''}", "",
          f"Rule (prereg): GO if excess disagreement >= {excess_pp * 100:g} percentage points on any "
-         f"fine-grained benchmark for any provider pair, or any endpoint reads < {easy * 100:g}% of easy canaries.",
+         f"fine-grained benchmark for any provider pair, or any endpoint reads < {easy * 100:g}% of easy canaries. "
+         f"Endpoints with >20% errors or provider mismatches, and pairs containing them, are ignored.",
          "", "## Reasons", ""]
 lines += [f"- {r}" for r in decision["reasons"]] or ["- none met"]
 lines += ["", "## Excess disagreement by pair (fine-grained pooled)", "",
-          "| pair | excess | 95% CI | one-sided p | n | TOST equivalent (±2 pts) |", "|---|---|---|---|---|---|"]
+          "| pair | excess | 95% CI | one-sided p | n | TOST equivalent (±2 pts) | in H1–H3 |", "|---|---|---|---|---|---|---|"]
 for pair, v in summary["pairs"].items():
     h, t = v["H1_excess_fine"], v["H1_tost_fine"]
     lines.append(f"| {pair} | {h['excess']:+.3f} | [{h['ci_lo']:+.3f}, {h['ci_hi']:+.3f}] | "
-                 f"{h['p_one_sided']:.4f} | {h['n']} | {t['equivalent']} |")
+                 f"{h['p_one_sided']:.4f} | {h['n']} | {t['equivalent']} | "
+                 f"{'no (unusable endpoint)' if v.get('excluded_unusable_endpoint') else 'yes'} |")
 lines += ["", "## Endpoint health", "", "| endpoint | n | errors | provider mismatch | usable |", "|---|---|---|---|---|"]
 for ep, h in summary["health"].items():
     lines.append(f"| {ep} | {h['n']} | {h['errors']} | {h['provider_mismatch']} | {h['usable']} |")
@@ -54,7 +55,7 @@ for ep, c in summary["canaries"].items():
     lines.append(f"| {ep} | {c['easy_acc']:.2f} | {c['n_easy']} |")
 if unusable:
     lines += ["", f"**Unusable endpoints (>20% errors or mismatches):** {', '.join(unusable)}. "
-              "A GO that rests only on these is not a GO."]
+              "Their pairs drop from H1–H3 and the gate ignores them; missing replies are not imputed."]
 out = paths["results"] / "GATE_REPORT.md"
 out.write_text("\n".join(lines) + "\n")
 print(f"{decision['decision']} -> {rel(out)}")

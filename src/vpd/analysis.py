@@ -10,7 +10,14 @@ repeat-1 (A2) reply from both providers:
     excess_i = cross_i - rep_i
 
 Agreement uses scoring.agree (normalised text, numeric value, IoU >= 0.5 for boxes,
-option letter, digits). Errors are dropped pairwise.
+option letter, digits). Errors are dropped pairwise. Replies served by a different
+provider than the one requested are dropped too (they would not measure the pinned
+provider). Missing replies are not imputed.
+
+Pairs are formed only for models listed in [analysis].pair_models (the small model is a
+noise floor and canary check, not a pair). A pair with an endpoint that fails the
+health rule (src/vpd/health.py) is still reported but marked excluded, and the gate
+ignores it, as does any canary result from an unusable endpoint.
 
 H1  mean excess > 0, pooled over the fine-grained benchmarks (one-sided paired bootstrap)
 H2  mean excess on fine-grained benchmarks > mean excess on MMStar (bootstrap difference)
@@ -27,6 +34,7 @@ from statistics import median
 from typing import Any
 
 from . import stats
+from .health import provider_mismatch
 from .scoring import agree
 
 FINE = ("ocrbench", "textvqa", "chartqa", "refcoco")
@@ -36,7 +44,7 @@ COARSE = ("mmstar",)
 def _index(rows: list[dict[str, Any]]) -> dict[tuple, dict[str, Any]]:
     idx = {}
     for r in rows:
-        if r.get("error"):
+        if r.get("error") or provider_mismatch(r):
             continue
         idx[(r["condition"], r.get("run_tag", ""), r["repeat"], r["endpoint"], r["item_id"])] = r
     return idx
@@ -139,7 +147,11 @@ def blank_control(idx, items_by_id, ep: str) -> dict[str, Any]:
 
 
 def analyse(rows: list[dict[str, Any]], items: list[dict[str, Any]], canaries: list[dict[str, Any]],
-            n_boot: int = 10_000, seed: int = 1729, tost_margin: float = 0.02) -> dict[str, Any]:
+            n_boot: int = 10_000, seed: int = 1729, tost_margin: float = 0.02,
+            pair_models: list[str] | None = None,
+            unusable: set[str] | frozenset[str] = frozenset()) -> dict[str, Any]:
+    """pair_models: model keys that form provider pairs (None = all).
+    unusable: endpoints failing the health rule; their pairs are marked excluded."""
     idx = _index(rows)
     items_by_id = {it["item_id"]: it for it in items}
     endpoints = sorted({r["endpoint"] for r in rows})
@@ -150,7 +162,10 @@ def analyse(rows: list[dict[str, Any]], items: list[dict[str, Any]], canaries: l
                            "blank_control_A4": {ep: blank_control(idx, items_by_id, ep) for ep in endpoints},
                            "jpeg_vs_png_A5": {ep: condition_flip_rate(idx, items_by_id, ep, "A5")
                                               for ep in endpoints}}
+    out["pair_models"] = sorted(mp) if pair_models is None else sorted(pair_models)
     for mk, provs in mp.items():
+        if pair_models is not None and mk not in pair_models:
+            continue
         for p, q in combinations(provs, 2):
             ex = pair_excess(idx, items_by_id, mk, p, q, FINE + COARSE)
             fine = [v for b in FINE for v in ex.get(b, [])]
@@ -174,7 +189,10 @@ def analyse(rows: list[dict[str, Any]], items: list[dict[str, Any]], canaries: l
             for b in mcn:
                 mcn[b]["p_holm"] = holm[b]
             fine_bench = {b: v["excess"] for b, v in per_bench.items() if b in FINE and v["n"]}
+            eps = [f"{mk}@{p}", f"{mk}@{q}"]
             out["pairs"][f"{mk}: {p} vs {q}"] = {
+                "endpoints": eps,
+                "excluded_unusable_endpoint": [e for e in eps if e in unusable],
                 "H1_excess_fine": stats.excess_test(fine, n_boot, seed),
                 "H1_tost_fine": stats.tost_equivalence(fine, tost_margin, n_boot, seed),
                 "H2_fine_minus_mmstar": stats.did_test(fine, coarse, n_boot, seed),
@@ -189,14 +207,24 @@ def analyse(rows: list[dict[str, Any]], items: list[dict[str, Any]], canaries: l
 def gate(summary: dict[str, Any], excess_pp: float, easy_canary_min: float) -> dict[str, Any]:
     """Pilot go/no-go (prereg/prereg_pilot.md): GO if any model's provider pair shows
     excess disagreement >= excess_pp on at least one fine-grained benchmark, OR any
-    endpoint reads fewer than easy_canary_min of the easy canaries."""
-    reasons = []
+    endpoint reads fewer than easy_canary_min of the easy canaries.
+
+    Endpoints that fail the health rule (summary["health"][ep]["usable"] is False) cannot
+    support a GO: pairs containing one, and their canary results, are ignored here."""
+    unusable = {ep for ep, h in summary.get("health", {}).items() if not h["usable"]}
+    reasons, excluded = [], []
     for pair, v in summary["pairs"].items():
+        if unusable.intersection(v.get("endpoints", [])):
+            excluded.append(pair)
+            continue
         for b, e in v["excess_by_benchmark"].items():
             if b in FINE and e["n"] and e["excess"] >= excess_pp:
                 reasons.append(f"{pair}: excess {e['excess']:.3f} on {b} (n={e['n']})")
     for ep, c in summary["canaries"].items():
+        if ep in unusable:
+            continue
         if c["n_easy"] and c["easy_acc"] < easy_canary_min:
             reasons.append(f"{ep}: easy-canary accuracy {c['easy_acc']:.2f} < {easy_canary_min}")
     return {"decision": "GO" if reasons else "NO-GO", "reasons": reasons,
+            "unusable_endpoints": sorted(unusable), "excluded_pairs": excluded,
             "thresholds": {"excess_pp": excess_pp, "easy_canary_min": easy_canary_min}}

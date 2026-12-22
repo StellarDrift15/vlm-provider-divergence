@@ -47,6 +47,11 @@ chartqa = 500
 refcoco = 500
 mmstar = 500
 
+# Models that form cross-provider pairs for H1-H3 and the excess gate. "small" is a
+# noise floor and canary check only (prereg), even if a second provider appears.
+[analysis]
+pair_models = ["large", "mid"]
+
 [conditions]
 run = ["A1", "A2", "A3", "A4", "A5"]   # A6 (drift) is run ~3 weeks later with --run-tag
 a2_per_benchmark = 200

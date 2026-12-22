@@ -29,10 +29,9 @@ large = "qwen/qwen3-vl-235b-a22b-instruct"
 mid = "qwen/qwen3-vl-30b-a3b-instruct"
 small = "qwen/qwen3-vl-8b-instruct"
 
-# Providers to pin, as OpenRouter spells them. Listed from OpenRouter model pages in
-# Dec 2026 and NOT re-checked from this repo: `make endpoints` prints today's list.
-# "small" had a single provider at last check, so it gives a noise floor and canary
-# results but no cross-provider pair unless a second provider appears.
+# Providers to pin, as OpenRouter spells them. Checked against the snapshot
+# data/endpoints/2026-12-20.json (`make endpoints`). "small" has a single provider and
+# gives a noise floor and canary results only (see [analysis]).
 [providers]
 large = ["Parasail", "DeepInfra"]
 mid = ["DeepInfra", "SiliconFlow"]
@@ -55,6 +54,11 @@ textvqa = 100
 chartqa = 100
 refcoco = 100
 mmstar = 100
+
+# Models that form cross-provider pairs for H1-H3 and the excess gate. "small" is a
+# noise floor and canary check only (prereg), even if a second provider appears.
+[analysis]
+pair_models = ["large", "mid"]
 
 [conditions]
 run = ["A1", "A2", "A3"]

@@ -34,3 +34,41 @@ def test_mock_pilot_end_to_end():
     h2 = summary["pairs"]["large: ProvA vs ProvB"]["H2_fine_minus_mmstar"]
     assert h2["diff"] == h2["diff"]  # MMStar pairs present, so H2 is defined
     assert (res / "GATE_REPORT.md").read_text().startswith("# Pilot gate:")
+
+
+def _row(ep, item, cond, rep, parsed, served=None):
+    prov = ep.split("@", 1)[1]
+    return {"endpoint": ep, "item_id": item, "condition": cond, "repeat": rep, "parsed": parsed,
+            "correct": True, "provider_requested": prov, "provider_served": served or prov, "error": None}
+
+
+def test_mismatched_replies_dropped_and_small_not_paired():
+    sys.path.insert(0, str(ROOT / "src"))
+    from vpd.analysis import analyse
+    items = [{"item_id": "i1", "benchmark": "ocrbench", "task": "ocr"}]
+    rows = [_row("large@P", "i1", "A1", 0, "abc"), _row("large@P", "i1", "A2", 1, "abc"),
+            _row("large@Q", "i1", "A1", 0, "xyz", served="Other"),  # wrong provider served it
+            _row("large@Q", "i1", "A2", 1, "abc"),
+            _row("small@P", "i1", "A1", 0, "abc"), _row("small@Q", "i1", "A1", 0, "abc"),
+            _row("small@P", "i1", "A2", 1, "abc"), _row("small@Q", "i1", "A2", 1, "abc")]
+    s = analyse(rows, items, [], n_boot=200, pair_models=["large", "mid"])
+    assert list(s["pairs"]) == ["large: P vs Q"]          # small forms no pair
+    assert s["pairs"]["large: P vs Q"]["excess_by_benchmark"] == {}  # mismatched reply dropped, not imputed
+
+
+def test_gate_ignores_unusable_endpoints():
+    sys.path.insert(0, str(ROOT / "src"))
+    from vpd.analysis import gate
+    fine = {"ocrbench": {"n": 100, "excess": 0.10}}
+    summary = {
+        "pairs": {"mid: A vs B": {"endpoints": ["mid@A", "mid@B"], "excess_by_benchmark": fine},
+                  "large: A vs C": {"endpoints": ["large@A", "large@C"],
+                                    "excess_by_benchmark": {"ocrbench": {"n": 100, "excess": 0.0}}}},
+        "canaries": {"mid@B": {"n_easy": 30, "easy_acc": 0.10}, "large@A": {"n_easy": 30, "easy_acc": 1.0}},
+        "health": {"mid@A": {"usable": True}, "mid@B": {"usable": False},
+                   "large@A": {"usable": True}, "large@C": {"usable": True}},
+    }
+    d = gate(summary, 0.02, 0.90)
+    assert d["decision"] == "NO-GO" and d["excluded_pairs"] == ["mid: A vs B"]
+    summary["health"]["mid@B"]["usable"] = True
+    assert gate(summary, 0.02, 0.90)["decision"] == "GO"
