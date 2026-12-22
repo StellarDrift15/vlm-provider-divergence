@@ -1,0 +1,527 @@
+{
+  "utc_date": "2026-12-22",
+  "raw": {
+    "qwen/qwen3-vl-235b-a22b-instruct": {
+      "data": {
+        "id": "qwen/qwen3-vl-235b-a22b-instruct",
+        "name": "Qwen: Qwen3 VL 235B A22B Instruct",
+        "created": 1758668687,
+        "description": "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video. The Instruct model targets general vision-language use (VQA, document parsing, chart/table...",
+        "architecture": {
+          "tokenizer": "Qwen3",
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "DeepInfra | qwen/qwen3-vl-235b-a22b-instruct",
+            "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
+            "model_name": "Qwen: Qwen3 VL 235B A22B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000002",
+              "completion": "0.00000088",
+              "input_cache_read": "0.00000011",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "response_format"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": false,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 1033,
+              "p75": 1940,
+              "p90": 8918.40000000001,
+              "p99": 18055.2
+            },
+            "throughput_last_30m": {
+              "p50": 15,
+              "p75": 12,
+              "p90": 9,
+              "p99": 7
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 1033,
+                  "p75": 1940,
+                  "p90": 8918.40000000001,
+                  "p99": 18055.2
+                },
+                "throughput": {
+                  "p50": 15,
+                  "p75": 12,
+                  "p90": 9,
+                  "p99": 7
+                },
+                "request_count": 7905
+              }
+            }
+          },
+          {
+            "name": "Parasail | qwen/qwen3-vl-235b-a22b-instruct",
+            "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
+            "model_name": "Qwen: Qwen3 VL 235B A22B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000021",
+              "completion": "0.0000019",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "Parasail",
+            "tag": "parasail/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "structured_outputs",
+              "response_format",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "top_k",
+              "logit_bias",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 856,
+              "p75": 1338,
+              "p90": 2427.800000000001,
+              "p99": 12421.800000000003
+            },
+            "throughput_last_30m": {
+              "p50": 34,
+              "p75": 24,
+              "p90": 16,
+              "p99": 6
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 856,
+                  "p75": 1338,
+                  "p90": 2427.800000000001,
+                  "p99": 12421.800000000003
+                },
+                "throughput": {
+                  "p50": 34,
+                  "p75": 24,
+                  "p90": 16,
+                  "p99": 6
+                },
+                "request_count": 9514
+              }
+            }
+          }
+        ]
+      }
+    },
+    "qwen/qwen3-vl-30b-a3b-instruct": {
+      "data": {
+        "id": "qwen/qwen3-vl-30b-a3b-instruct",
+        "name": "Qwen: Qwen3 VL 30B A3B Instruct",
+        "created": 1759794476,
+        "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
+        "architecture": {
+          "tokenizer": "Qwen3",
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "DeepInfra | qwen/qwen3-vl-30b-a3b-instruct",
+            "model_id": "qwen/qwen3-vl-30b-a3b-instruct",
+            "model_name": "Qwen: Qwen3 VL 30B A3B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000015",
+              "completion": "0.0000006",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "response_format"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 490,
+              "p75": 805,
+              "p90": 1255.9000000000005,
+              "p99": 2727.9900000000016
+            },
+            "throughput_last_30m": {
+              "p50": 36,
+              "p75": 23,
+              "p90": 19,
+              "p99": 13
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 490,
+                  "p75": 805,
+                  "p90": 1255.9000000000005,
+                  "p99": 2727.9900000000016
+                },
+                "throughput": {
+                  "p50": 36,
+                  "p75": 23,
+                  "p90": 19,
+                  "p99": 13
+                },
+                "request_count": 15466
+              }
+            }
+          },
+          {
+            "name": "SiliconFlow | qwen/qwen3-vl-30b-a3b-instruct",
+            "model_id": "qwen/qwen3-vl-30b-a3b-instruct",
+            "model_name": "Qwen: Qwen3 VL 30B A3B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000029",
+              "completion": "0.000001",
+              "discount": 0
+            },
+            "provider_name": "SiliconFlow",
+            "tag": "siliconflow/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "structured_outputs",
+              "response_format",
+              "temperature",
+              "top_p",
+              "top_k",
+              "frequency_penalty",
+              "tools",
+              "tool_choice",
+              "max_tokens"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 98.59154929577466,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 923.5,
+              "p75": 1330.75,
+              "p90": 2561.2000000000003,
+              "p99": 6446.319999999999
+            },
+            "throughput_last_30m": {
+              "p50": 31,
+              "p75": 20,
+              "p90": 15,
+              "p99": 8.99
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 923.5,
+                  "p75": 1330.75,
+                  "p90": 2561.2000000000003,
+                  "p99": 6446.319999999999
+                },
+                "throughput": {
+                  "p50": 31,
+                  "p75": 20,
+                  "p90": 15,
+                  "p99": 8.99
+                },
+                "request_count": 1100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "qwen/qwen3-vl-8b-instruct": {
+      "data": {
+        "id": "qwen/qwen3-vl-8b-instruct",
+        "name": "Qwen: Qwen3 VL 8B Instruct",
+        "created": 1760463308,
+        "description": "Qwen3-VL-8B-Instruct is a multimodal vision-language model from the Qwen3-VL series, built for high-fidelity understanding and reasoning across text, images, and video. It features improved multimodal fusion with Interleaved-MRoPE for long-horizon...",
+        "architecture": {
+          "tokenizer": "Qwen3",
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "input_modalities": [
+            "image",
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "Parasail | qwen/qwen3-vl-8b-instruct",
+            "model_id": "qwen/qwen3-vl-8b-instruct",
+            "model_name": "Qwen: Qwen3 VL 8B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000025",
+              "completion": "0.00000075",
+              "input_cache_read": "0.00000012",
+              "discount": 0
+            },
+            "provider_name": "Parasail",
+            "tag": "parasail/bf16",
+            "service_tier": null,
+            "quantization": "bf16",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "top_k",
+              "logit_bias",
+              "tools",
+              "tool_choice",
+              "response_format",
+              "structured_outputs",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 530,
+              "p75": 724.5,
+              "p90": 1052.1999999999994,
+              "p99": 2622.4400000000005
+            },
+            "throughput_last_30m": {
+              "p50": 80,
+              "p75": 67,
+              "p90": 55,
+              "p99": 27.54
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 530,
+                  "p75": 724.5,
+                  "p90": 1052.1999999999994,
+                  "p99": 2622.4400000000005
+                },
+                "throughput": {
+                  "p50": 80,
+                  "p75": 67,
+                  "p90": 55,
+                  "p99": 27.54
+                },
+                "request_count": 3555
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "summary": [
+    {
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | qwen/qwen3-vl-235b-a22b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.2,
+      "usd_per_m_out": 0.88,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "provider": "Parasail",
+      "endpoint_name": "Parasail | qwen/qwen3-vl-235b-a22b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.21,
+      "usd_per_m_out": 1.9,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | qwen/qwen3-vl-30b-a3b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.15,
+      "usd_per_m_out": 0.6,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "provider": "SiliconFlow",
+      "endpoint_name": "SiliconFlow | qwen/qwen3-vl-30b-a3b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.29,
+      "usd_per_m_out": 1.0,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "provider": "Parasail",
+      "endpoint_name": "Parasail | qwen/qwen3-vl-8b-instruct",
+      "quantization": "bf16",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.25,
+      "usd_per_m_out": 0.75,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    }
+  ]
+}
