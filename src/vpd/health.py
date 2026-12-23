@@ -6,6 +6,7 @@ from collections import defaultdict
 from typing import Any
 
 MAX_BAD_SHARE = 0.20   # an endpoint above this share of bad responses cannot support a gate decision
+HEALTH_CONDITIONS = ("A1", "A2", "A3")   # the rule counts these calls only (pilot and main prereg)
 
 
 def provider_mismatch(r: dict[str, Any]) -> bool:
@@ -14,10 +15,15 @@ def provider_mismatch(r: dict[str, Any]) -> bool:
                 and str(r["provider_served"]).lower() != str(r["provider_requested"]).lower())
 
 
-def endpoint_health(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def endpoint_health(rows: list[dict[str, Any]],
+                    conditions: tuple[str, ...] | None = HEALTH_CONDITIONS) -> dict[str, dict[str, Any]]:
+    """Errors and provider mismatches per endpoint over the calls of `conditions` (None = all).
+    By default only A1-A3 count, so an exploratory condition (e.g. A7 logprobs refused by a
+    provider) cannot make an endpoint unusable."""
     by: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
-        by[r["endpoint"]].append(r)
+        if conditions is None or r["condition"] in conditions:
+            by[r["endpoint"]].append(r)
     out = {}
     for ep, rs in sorted(by.items()):
         n = len(rs)

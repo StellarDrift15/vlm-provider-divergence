@@ -1273,6 +1273,48 @@
       "usable": true
     }
   },
+  "health_all_conditions": {
+    "large@DeepInfra": {
+      "n": 1100,
+      "errors": 0,
+      "provider_mismatch": 0,
+      "truncated": 21,
+      "bad_share": 0.0,
+      "usable": true
+    },
+    "large@Parasail": {
+      "n": 1100,
+      "errors": 0,
+      "provider_mismatch": 0,
+      "truncated": 28,
+      "bad_share": 0.0,
+      "usable": true
+    },
+    "mid@DeepInfra": {
+      "n": 1100,
+      "errors": 0,
+      "provider_mismatch": 0,
+      "truncated": 72,
+      "bad_share": 0.0,
+      "usable": true
+    },
+    "mid@SiliconFlow": {
+      "n": 1100,
+      "errors": 4,
+      "provider_mismatch": 0,
+      "truncated": 61,
+      "bad_share": 0.0036363636363636364,
+      "usable": true
+    },
+    "small@Parasail": {
+      "n": 1100,
+      "errors": 0,
+      "provider_mismatch": 0,
+      "truncated": 12,
+      "bad_share": 0.0,
+      "usable": true
+    }
+  },
   "holm_across_pairs": {
     "H1": {
       "large: DeepInfra vs Parasail": 0.0002,

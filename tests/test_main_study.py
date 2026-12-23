@@ -163,9 +163,9 @@ def test_mock_main_with_a2b_and_a7():
     cfg_path = ROOT / "tests" / "_maintest_tmp.toml"
     text = (ROOT / "configs" / "main.toml").read_text()
     text = text.replace('name = "main"', f'name = "{name}"', 1)
-    text = text.replace('run = ["A1", "A2", "A3", "A4", "A5"]', 'run = ["A1", "A2", "A3", "A4", "A5", "A7"]', 1)
-    text = text.replace("a2_per_benchmark = 200", 'a2_per_benchmark = "all"\na2b_per_benchmark = "all"\n'
-                        'a7_endpoints = ["large@ProvA"]\na7_top_logprobs = 5', 1)
+    # mock runs use fake provider names, so point A7 at a mock endpoint
+    assert 'a7_endpoints = ["large@Parasail"]' in text and 'a2b_per_benchmark = "all"' in text
+    text = text.replace('a7_endpoints = ["large@Parasail"]', 'a7_endpoints = ["large@ProvA"]', 1)
     cfg_path.write_text(text)
     rel_cfg = str(cfg_path.relative_to(ROOT))
     try:
@@ -207,3 +207,14 @@ def test_mock_main_with_a2b_and_a7():
         for d in [ROOT / "data" / "images" / "fixture" / f"{name}_mock", ROOT / "data" / "canaries" / f"{name}_mock",
                   ROOT / "data" / "images" / f"{name}_mock"]:
             shutil.rmtree(d, ignore_errors=True)
+
+
+def test_health_rule_ignores_exploratory_conditions():
+    from vpd.health import endpoint_health
+    ok = [{"endpoint": "large@P", "condition": c, "error": None, "provider_requested": "P",
+           "provider_served": "P"} for c in ["A1", "A2", "A3"] * 30]
+    a7_fail = [{"endpoint": "large@P", "condition": "A7", "error": "HTTP 404", "provider_requested": "P",
+                "provider_served": None}] * 60
+    h = endpoint_health(ok + a7_fail)
+    assert h["large@P"]["usable"] and h["large@P"]["n"] == 90
+    assert not endpoint_health(ok + a7_fail, conditions=None)["large@P"]["usable"]

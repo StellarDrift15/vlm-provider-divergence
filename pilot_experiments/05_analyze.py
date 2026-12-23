@@ -25,6 +25,7 @@ summary = analyse(scored, items, canaries, n_boot=int(g.get("n_boot", 10_000)),
                   h3_margin_pooled=float(an.get("h3_margin_pooled", 0.01)),
                   h3_margin_bench=float(an.get("h3_margin_bench", 0.02)))
 summary["health"] = health
+summary["health_all_conditions"] = endpoint_health(scored, conditions=None)   # descriptive only
 
 # Holm across the usable pairs, within each confirmatory hypothesis
 usable_pairs = {k: v for k, v in summary["pairs"].items() if not v["excluded_unusable_endpoint"]}

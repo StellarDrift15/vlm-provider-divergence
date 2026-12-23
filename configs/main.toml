@@ -1,22 +1,23 @@
-# Main study. Only after the pilot gate says GO and prereg/prereg_main.md is tagged.
-# Estimated ~25,000 calls, ~$10-15. Pilot items are excluded from sampling.
+# Main study. Only after the pilot gate says GO (it did, results/pilot/) and
+# prereg/prereg_main.md is tagged. About 51,000 calls in total (A1-A5 + A7 on day one,
+# A2b >= 24 h later, A6 ~3 weeks later), about $7. Pilot items are excluded from sampling.
 
 [run]
 name = "main"
 seed = 2027
 temperature = 0.0
 concurrency = 6
-max_new_calls = 30000
-max_usd = 20.0
+max_new_calls = 60000      # guard per stage run (03_run.py); the design needs about 51,000 in total
+max_usd = 20.0             # guard per stage run; expected total spend about $7
 box_format = "rel1000"
 exclude_items_from = "data/items/pilot.jsonl"
 
 [run.max_tokens]
-ocr = 32
+ocr = 64                   # pilot: 32 (LaTeX answers were cut off)
 vqa = 32
 chart = 32
 box = 64
-mcq = 8
+mcq = 32                   # pilot: 8 (MMStar replies were cut off)
 canary = 16
 
 [images]
@@ -51,15 +52,20 @@ mmstar = 500
 # noise floor and canary check only (prereg), even if a second provider appears.
 [analysis]
 pair_models = ["large", "mid"]
+h3_margin_pooled = 0.01    # H3 TOST margin, pooled fine-grained (+-1 point)
+h3_margin_bench = 0.02     # secondary per-benchmark TOST margin (+-2 points)
 
 [conditions]
-run = ["A1", "A2", "A3", "A4", "A5"]   # A6 (drift) is run ~3 weeks later with --run-tag
-a2_per_benchmark = 200
+run = ["A1", "A2", "A3", "A4", "A5", "A7"]   # A2b and A6 run on later days with --run-tag
+a2_per_benchmark = "all"   # pilot design had 200: excess needs a repeat for every item
+a2b_per_benchmark = "all"  # day-apart repeat, >= 24 h after A2
 a4_per_benchmark = 100
-a5_per_benchmark = 150
+a5_per_benchmark = 50      # was 150
 jpeg_quality = 95
 a6_per_benchmark = 50
 a6_canaries = 50
+a7_endpoints = ["large@Parasail"]   # logprob condition (exploratory); Parasail supports logprobs
+a7_top_logprobs = 5
 
 [[canaries]]
 canvas = 512
