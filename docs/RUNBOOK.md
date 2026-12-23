@@ -248,8 +248,10 @@ result (with TOST equivalence per pair).
 |---|---|---|---|
 | box check | $0.01 | $0.0005 | 2026-12-22 |
 | pilot A1–A3 | ~$2 (cap $4) | $0.731 | 2026-12-22 |
-| main A1–A5 | ~$10–15 (cap $20) | | |
-| drift A6 | ~$1 | | |
+| Gemma probes (reasoning) | <$0.01 | $0.0024 | 2026-12-22 |
+| main day 1 (A1–A5, A7) | $10.45 (cap $20 per stage) | $6.91 | 2026-12-23 |
+| main A2b (day-apart repeat) | ~$4 | | |
+| drift A6 | dropped | – | |
 | **total** | ≤ $40 | | |
 
 ## 7. Quick reference
