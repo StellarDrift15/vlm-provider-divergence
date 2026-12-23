@@ -1,8 +1,7 @@
 # Pre-registration: main study
 
-**Status: DRAFT** for the author's line-by-line review. Not frozen until the commit is
-tagged `vlm-prereg-main` and pushed. Any change after the tag goes under Deviations with
-the date and reason.
+**Status: FROZEN** at tag `vlm-prereg-main` (2026-12-23). Any change after the tag goes
+under Deviations with the date and reason.
 
 ## Question
 
@@ -57,8 +56,11 @@ Three Qwen3-VL sizes and one Gemma 4 model. Each request is pinned to one provid
   5 pilot RefCOCO items, gemma@Parasail: mean IoU 0.859 for `rel1000_yx`, against 0.152
   for `rel1000`, 0.080 for `abs_sent` and 0.000 for `rel1`.
 
-- Providers are taken from the endpoint snapshot committed before the tag
-  (`data/endpoints/YYYY-MM-DD.json`, the file of the item-building day).
+- Providers are taken from the endpoint snapshot of the item-building day,
+  `data/endpoints/2026-12-23.json`, committed before the tag. It lists every endpoint
+  above, with the pinned tags and the quantizations shown. On that day SiliconFlow's
+  Gemma endpoint had status −2 (degraded); the health rule decides whether its pairs
+  count.
 - A new snapshot is taken on every day with paid calls. Any change in providers or
   quantization is recorded under Deviations before spending.
 - In the 2026-12-22 snapshot, mid@SiliconFlow does not list `seed` as a supported
@@ -80,7 +82,12 @@ conditions (A7) and the later-day condition (A2b) do not count toward the rule.
   RefCOCO (val) 500 and MMStar (val) 500. That is 2,900 items, 2,400 of them
   fine-grained (all but MMStar). Sampled with seed 2027 (`data/items/main.jsonl`).
 - **Pilot items excluded:** sampling skips every source row in `data/items/pilot.jsonl`.
-  Before the tag we check that no item ID or source row overlaps.
+  Checked before the tag: no item ID or source row overlaps. 40 main items share an
+  image with a pilot item. 38 of them ask a different question, as is normal for these
+  benchmarks. Two MMStar items (`mmstar_000145`, `mmstar_000617`) are duplicate rows
+  within MMStar of pilot items `mmstar_000668` and `mmstar_000883`: same image, question
+  and answer. They are kept as sampled. MMStar is in no confirmatory hypothesis, and
+  the main study uses a different seed, so no pilot reply is reused.
 - **Canaries:** 200 images with 6-digit codes, 20 per cell over canvas sizes 512, 1,024
   and 2,048 px and several font sizes (`data/items/main_canaries.jsonl`).
 - **Images:** resized to a longest side of 1,024 px and sent as PNG, except canaries
