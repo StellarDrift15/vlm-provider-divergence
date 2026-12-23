@@ -49,11 +49,13 @@ Three Qwen3-VL sizes and one Gemma 4 model. Each request is pinned to one provid
   `primeintellect/fp8` and `siliconflow/fp8` (`configs/main.toml` [provider_tags]).
 - Gemma 4 lists reasoning parameters on every endpoint. Every Gemma request sends
   `reasoning: {enabled: false}`, so all providers are asked for a direct answer within the
-  same reply limits. TODO: record the result of `scripts/probe_reasoning.py` (reasoning
-  tokens billed per endpoint) before the tag.
-- Prompts are the same as for Qwen. TODO: record Gemma's box convention from
-  `scripts/check_box_format.py` on 5 pilot RefCOCO items before the tag. If no convention
-  scores well, RefCOCO is dropped from Gemma's fine-grained pool and this is stated here.
+  same reply limits. Checked on 2026-12-22 with `scripts/probe_reasoning.py`: 1 pilot item
+  per benchmark on each of the 5 endpoints. All 25 replies were served by the requested
+  provider, billed 0 reasoning tokens and ended normally (`results/probe_reasoning_gemma.json`).
+- Prompts are the same as for Qwen. Gemma returns boxes as **[y1, x1, y2, x2]** on a
+  0–1000 grid (`rel1000_yx`). Checked on 2026-12-22 with `scripts/check_box_format.py` on
+  5 pilot RefCOCO items, gemma@Parasail: mean IoU 0.859 for `rel1000_yx`, against 0.152
+  for `rel1000`, 0.080 for `abs_sent` and 0.000 for `rel1`.
 
 - Providers are taken from the endpoint snapshot committed before the tag
   (`data/endpoints/YYYY-MM-DD.json`, the file of the item-building day).
@@ -111,7 +113,7 @@ conditions (A7) and the later-day condition (A2b) do not count toward the rule.
 - TextVQA: VQA accuracy, counted as correct at 1.0.
 - ChartQA: relaxed accuracy (5%).
 - RefCOCO: IoU ≥ 0.5, with boxes on Qwen3-VL's 0–1000 grid (`rel1000`, confirmed in
-  the pilot); Gemma's convention as recorded above.
+  the pilot); Gemma's boxes are read as `rel1000_yx` (above).
 - MMStar: option letter.
 - Canaries: digits.
 
@@ -245,8 +247,9 @@ The main study has no go/no-go gate.
     A2b 14,500.
   - Gemma endpoints, 46,500: A1 14,500, A2 14,500, A3 1,000, A4 1,500, A5 500,
     A2b 14,500.
-- About $7 for Qwen at the pilot's cost per call ($0.000133), and about $8–15 for Gemma
-  at its listed prices. The higher reply limits may raise this a little.
+- About $7 for Qwen at the pilot's cost per call ($0.000133), and about $5 for Gemma
+  ($0.000096 per call in the reasoning probe; Gemma's images bill about 300 prompt
+  tokens against Qwen's 1,050). The higher reply limits may raise this a little.
 - Hard stops of 60,000 new calls and $20 apply to each stage run (`03_run.py`). The
   author approves each paid stage, and actual spend is logged per reply.
 

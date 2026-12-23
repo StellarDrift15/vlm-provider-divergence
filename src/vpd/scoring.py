@@ -85,7 +85,8 @@ def score_chart(pred: str, answers: list[str], tol: float = 0.05) -> int:
 
 def parse_box(pred: str, fmt: str, sent_size: list[int] | None = None) -> list[float] | None:
     """Four numbers from the reply -> [x1, y1, x2, y2] in [0, 1].
-    fmt: 'rel1000' (0-1000 grid, Qwen3-VL's convention), 'rel1' (0-1), or 'abs_sent'
+    fmt: 'rel1000' (0-1000 grid, x before y: Qwen3-VL's convention), 'rel1000_yx' (0-1000
+    grid, y before x: [y1, x1, y2, x2], Gemma's convention), 'rel1' (0-1), or 'abs_sent'
     (pixels of the image as sent)."""
     nums: list[float] = []
     try:
@@ -101,6 +102,8 @@ def parse_box(pred: str, fmt: str, sent_size: list[int] | None = None) -> list[f
         return None
     if fmt == "rel1000":
         b = [v / 1000.0 for v in nums]
+    elif fmt == "rel1000_yx":
+        b = [nums[1] / 1000.0, nums[0] / 1000.0, nums[3] / 1000.0, nums[2] / 1000.0]
     elif fmt == "rel1":
         b = nums
     elif fmt == "abs_sent":

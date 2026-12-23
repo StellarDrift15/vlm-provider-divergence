@@ -10,6 +10,7 @@ concurrency = 6
 max_new_calls = 60000      # guard per stage run (03_run.py); the design needs about 48,900 in total
 max_usd = 20.0             # guard per stage run; expected total spend about $7
 box_format = "rel1000"
+box_format_by_model = { gemma = "rel1000_yx" }   # Gemma gives [y1, x1, y2, x2] (5-item check, 2026-12-22)
 exclude_items_from = "data/items/pilot.jsonl"
 
 [run.max_tokens]
@@ -47,7 +48,7 @@ gemma = ["Featherless", "Parasail", "DeepInfra", "PrimeIntellect", "SiliconFlow"
 
 # Extra request fields per model. Gemma 4 lists reasoning parameters on every endpoint;
 # reasoning is switched off so that replies fit the reply limits and every provider is
-# asked the same thing (to be confirmed by the reasoning probe before the tag).
+# asked the same thing. Probe 2026-12-22: 0 reasoning tokens on all 5 endpoints.
 [request_extra.gemma]
 reasoning = { enabled = false }
 

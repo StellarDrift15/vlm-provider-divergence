@@ -44,7 +44,7 @@ reqs = conditions._requests_for(cfg1, items, "boxcheck")
 client = make_client(cfg, args.mock)
 results, _ = client.call_many(reqs, progress_every=0)
 by = {r.item_id: r for r in results}
-for fmt in ("rel1000", "rel1", "abs_sent"):
+for fmt in ("rel1000", "rel1000_yx", "rel1", "abs_sent"):
     vals = [iou(parse_box(by[it["item_id"]].text, fmt, it["sent_size"]), it["bbox_norm"]) for it in items
             if it["item_id"] in by]
     print(f"{fmt:9s} mean IoU {sum(vals) / max(1, len(vals)):.3f}   ({', '.join(f'{v:.2f}' for v in vals)})")

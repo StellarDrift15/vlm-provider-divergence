@@ -63,3 +63,10 @@ def test_agree_unparsed_compares_raw_text():
         raise AssertionError("expected ValueError without raw texts")
     except ValueError:
         pass
+
+
+def test_parse_box_yx_convention():
+    # Gemma: [y1, x1, y2, x2] on a 0-1000 grid, often inside a ```json fence
+    b = s.parse_box('```json\n{"bbox_2d": [24, 60, 938, 521]}\n```', "rel1000_yx")
+    assert b == [0.06, 0.024, 0.521, 0.938]
+    assert s.parse_box('{"bbox_2d": [60, 24, 521, 938]}', "rel1000") == b
