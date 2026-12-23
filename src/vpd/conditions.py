@@ -66,7 +66,7 @@ def _restrict(cfg: dict[str, Any], endpoints: list[str]) -> dict[str, Any]:
     out = dict(cfg)
     out["providers"] = {mk: [p for p in provs if f"{mk}@{p}" in endpoints]
                         for mk, provs in cfg.get("providers", {}).items()}
-    return out
+    return out  # provider_tags and request_extra are kept
 
 
 def render_prompt(item: dict[str, Any]) -> str:
@@ -120,7 +120,8 @@ def _requests_for(cfg: dict[str, Any], items: list[dict[str, Any]], condition: s
                                 repeat=repeat, run_tag=run_tag,
                                 est_usd=est_cost(cfg, ep["endpoint"], size, prompt, max_tokens),
                                 mock_answer=mock_answer(it) if mock_ok else None,
-                                top_logprobs=top_logprobs))
+                                top_logprobs=top_logprobs, provider_tag=ep.get("tag", ""),
+                                extra_body=ep.get("extra", {})))
     return reqs
 
 

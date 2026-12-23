@@ -3,7 +3,8 @@
 
 Sends 5 box prompts to one endpoint and scores the replies under each convention
 ('rel1000', 'rel1', 'abs_sent'). Pick the convention with clearly higher IoU, put it
-in [run].box_format, and do this BEFORE tagging the pre-registration.
+in [run].box_format (or [run.box_format_by_model] for one model), and do this BEFORE
+tagging the pre-registration.
 
     python scripts/check_box_format.py --endpoint large@DeepInfra
 """
@@ -25,10 +26,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--config", default="configs/pilot.toml")
 ap.add_argument("--endpoint", required=True)
 ap.add_argument("--mock", action="store_true")
+ap.add_argument("--items", default="", help="item list to draw the 5 RefCOCO items from "
+                "(default: the config run's own list), e.g. data/items/pilot.jsonl")
 args = ap.parse_args()
 
 cfg = effective(load_config(args.config), args.mock)
-items = [it for it in read_jsonl(DATA / "items" / f"{run_name(cfg, args.mock)}.jsonl") if it["task"] == "box"][:5]
+src = Path(args.items) if args.items else DATA / "items" / f"{run_name(cfg, args.mock)}.jsonl"
+items = [it for it in read_jsonl(src if src.is_absolute() else ROOT / src) if it["task"] == "box"][:5]
 eps = [e for e in endpoint_list(cfg) if e["endpoint"] == args.endpoint]
 if not eps or not items:
     sys.exit("endpoint not in config, or no RefCOCO items built yet (run `make items` first)")

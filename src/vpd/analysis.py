@@ -30,14 +30,15 @@ H2  among items whose four replies (p0, p1, q0, q1) split exactly 2 vs 2, the sh
     split by provider ({p0 p1 | q0 q1}) > 1/3 (exact one-sided binomial test)
 H3  paired A1 accuracy difference within +-margin (TOST via the 90% bootstrap CI)
 Secondary: per-benchmark excess (Holm within pair), per-benchmark accuracy TOST, exact
-McNemar (descriptive). Exploratory: A7 first-token margins, canaries, billed tokens.
+McNemar (descriptive). Conclusions (descriptive): does the choice of provider change
+which model looks better, or the ranking of all models, on a benchmark (`conclusions`). Exploratory: A7 first-token margins, canaries, billed tokens.
 The pilot's H2 (fine-grained minus MMStar) is kept as a descriptive number.
 """
 
 from __future__ import annotations
 
-from collections import defaultdict
-from itertools import combinations
+from collections import Counter, defaultdict
+from itertools import combinations, product
 from statistics import median
 from typing import Any
 
@@ -277,6 +278,72 @@ def logprob_report(idx, items_by_id, ep: str, partner: str | None) -> dict[str, 
     return out
 
 
+def _correct_table(idx, items_by_id, endpoints: list[str], benches: tuple[str, ...]) -> dict[str, dict[str, int]]:
+    """item_id -> endpoint -> A1 correctness, for items in `benches` answered by every endpoint."""
+    out = {}
+    for item_id, it in items_by_id.items():
+        if it["benchmark"] not in benches:
+            continue
+        rs = [idx.get(("A1", "", 0, ep, item_id)) for ep in endpoints]
+        if all(rs):
+            out[item_id] = {ep: int(r["correct"]) for ep, r in zip(endpoints, rs)}
+    return out
+
+
+def conclusions(idx, items_by_id, mp: dict[str, list[str]]) -> dict[str, Any]:
+    """Descriptive: would the choice of provider change an evaluation's conclusion?
+
+    For each benchmark and for the fine-grained pool, on the items answered by every endpoint:
+    - provider_dependent_items: per model with >= 2 providers, the share of items whose A1
+      correctness differs between its providers;
+    - model_gaps: per pair of models, the accuracy gap (model 1 minus model 2) for every
+      combination of one provider each, its exact McNemar p (uncorrected), and whether the
+      sign or the p < 0.05 verdict changes across combinations;
+    - rankings: the ranking of all models by accuracy under every assignment of one provider
+      per model; how many distinct rankings occur and the share taken by the most common one.
+    """
+    models = sorted(mp)
+    all_eps = [f"{m}@{p}" for m in models for p in mp[m]]
+    groups = {b: (b,) for b in sorted({it["benchmark"] for it in items_by_id.values()})}
+    groups["fine_pooled"] = FINE
+    out: dict[str, Any] = {}
+    for name, benches in groups.items():
+        tab = _correct_table(idx, items_by_id, all_eps, benches)
+        n = len(tab)
+        if n == 0:
+            continue
+        acc = {ep: sum(t[ep] for t in tab.values()) / n for ep in all_eps}
+        dep = {}
+        for m in models:
+            if len(mp[m]) >= 2:
+                eps = [f"{m}@{p}" for p in mp[m]]
+                k = sum(1 for t in tab.values() if len({t[e] for e in eps}) > 1)
+                dep[m] = {"n": n, "share": k / n}
+        gaps = {}
+        for m1, m2 in combinations(models, 2):
+            combos = {}
+            for p, q in product(mp[m1], mp[m2]):
+                e1, e2 = f"{m1}@{p}", f"{m2}@{q}"
+                pt = stats.paired_test([t[e1] for t in tab.values()], [t[e2] for t in tab.values()])
+                combos[f"{p} vs {q}"] = {"gap": pt["diff"], "p_exact_mcnemar": pt["p_exact_mcnemar"]}
+            gs = [c["gap"] for c in combos.values()]
+            sig = {c["p_exact_mcnemar"] < 0.05 for c in combos.values()}
+            gaps[f"{m1} vs {m2}"] = {"n": n, "combinations": combos, "gap_min": min(gs), "gap_max": max(gs),
+                                     "sign_changes": min(gs) < 0 < max(gs),
+                                     "significance_changes": len(sig) > 1}
+        ranks = Counter()
+        for assign in product(*[mp[m] for m in models]):
+            a = {m: acc[f"{m}@{p}"] for m, p in zip(models, assign)}
+            ranks[tuple(sorted(models, key=lambda m: (-a[m], m)))] += 1
+        total = sum(ranks.values())
+        modal, modal_n = ranks.most_common(1)[0]
+        out[name] = {"n_items": n, "accuracy": acc, "provider_dependent_items": dep, "model_gaps": gaps,
+                     "rankings": {"n_assignments": total, "n_distinct": len(ranks),
+                                  "modal_ranking": list(modal), "modal_share": modal_n / total,
+                                  "all": {" > ".join(r): c for r, c in ranks.most_common()}}}
+    return out
+
+
 def analyse(rows: list[dict[str, Any]], items: list[dict[str, Any]], canaries: list[dict[str, Any]],
             n_boot: int = 10_000, seed: int = 1729, tost_margin: float = 0.02,
             pair_models: list[str] | None = None,
@@ -370,6 +437,7 @@ def analyse(rows: list[dict[str, Any]], items: list[dict[str, Any]], canaries: l
                 entry["excess_by_benchmark_A2b_floor"] = {b: {"n": len(v), "excess": sum(v) / len(v)}
                                                           for b, v in sorted(exd.items()) if v}
             out["pairs"][f"{mk}: {p} vs {q}"] = entry
+    out["conclusions"] = conclusions(idx, items_by_id, mp)
     if a7_eps:
         out["logprobs_A7"] = {}
         for ep in a7_eps:

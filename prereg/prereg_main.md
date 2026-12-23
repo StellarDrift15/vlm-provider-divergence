@@ -10,10 +10,12 @@ When one open-weight vision-language model is served through OpenRouter by diffe
 providers, do item-level answers differ between providers by more than each provider's
 own run-to-run noise (a provider effect)? Is the difference systematic, meaning each
 provider repeats its own answer? And does it leave benchmark accuracy unchanged?
+Does the same hold for a second model family? And can the choice of provider change
+which model looks better on a benchmark?
 
 This study is about the measurement validity of evaluations of hosted VLMs. Any
-difference found is reported as a **provider effect**. Both pairs have the same listed
-quantization (fp8), so a difference is not attributed to quantization.
+difference found is reported as a **provider effect**. Every pair in a hypothesis has
+the same listed quantization (fp8), so a difference is not attributed to quantization.
 
 ## Background: the pilot
 
@@ -30,14 +32,28 @@ The pilot (`prereg/prereg_pilot.md`, tag `vlm-prereg-pilot`; results in
 
 ## Models and endpoints
 
-Three Qwen3-VL sizes. Each request is pinned to one provider
-(`provider.order = [name]`, `allow_fallbacks = false`), with temperature 0 and seed 2027:
+Three Qwen3-VL sizes and one Gemma 4 model. Each request is pinned to one provider
+(`provider.order = [name]`, or the exact endpoint tag where a provider lists several;
+`allow_fallbacks = false`), with temperature 0 and seed 2027:
 
 | key | OpenRouter slug | providers (quantization as listed) | role |
 |---|---|---|---|
-| large | qwen/qwen3-vl-235b-a22b-instruct | DeepInfra (fp8), Parasail (fp8) | cross-provider pair |
-| mid | qwen/qwen3-vl-30b-a3b-instruct | DeepInfra (fp8), SiliconFlow (fp8) | cross-provider pair |
+| large | qwen/qwen3-vl-235b-a22b-instruct | DeepInfra (fp8), Parasail (fp8) | cross-provider pair (confirmatory) |
+| mid | qwen/qwen3-vl-30b-a3b-instruct | DeepInfra (fp8), SiliconFlow (fp8) | cross-provider pair (confirmatory) |
 | small | qwen/qwen3-vl-8b-instruct | Parasail (bf16) | noise floor and canaries only |
+| gemma | google/gemma-4-31b-it | Featherless, Parasail, DeepInfra, PrimeIntellect, SiliconFlow (all fp8) | 10 cross-provider pairs (replication, secondary) |
+
+**Gemma 4 details.**
+- DeepInfra lists several Gemma 4 endpoints, one of them fp4, so every Gemma request
+  names its endpoint exactly: `featherless/fp8`, `parasail/fp8`, `deepinfra/fp8`,
+  `primeintellect/fp8` and `siliconflow/fp8` (`configs/main.toml` [provider_tags]).
+- Gemma 4 lists reasoning parameters on every endpoint. Every Gemma request sends
+  `reasoning: {enabled: false}`, so all providers are asked for a direct answer within the
+  same reply limits. TODO: record the result of `scripts/probe_reasoning.py` (reasoning
+  tokens billed per endpoint) before the tag.
+- Prompts are the same as for Qwen. TODO: record Gemma's box convention from
+  `scripts/check_box_format.py` on 5 pilot RefCOCO items before the tag. If no convention
+  scores well, RefCOCO is dropped from Gemma's fine-grained pool and this is stated here.
 
 - Providers are taken from the endpoint snapshot committed before the tag
   (`data/endpoints/YYYY-MM-DD.json`, the file of the item-building day).
@@ -46,13 +62,15 @@ Three Qwen3-VL sizes. Each request is pinned to one provider
 - In the 2026-12-22 snapshot, mid@SiliconFlow does not list `seed` as a supported
   parameter, and only Parasail lists `logprobs`. The summary reports each endpoint's
   supported parameters.
-- The small model is in no hypothesis.
+- The small model is in no hypothesis. It does appear in the conclusions analysis.
+- In the 2026-12-22 endpoint list, SiliconFlow's Gemma endpoint does not list `seed`;
+  Parasail and PrimeIntellect list `logprobs`.
 
 **Endpoint health.** An endpoint with more than 20% errors or provider mismatches over
 its A1, A2 and A3 calls is unusable. Its pair drops from every hypothesis; it is still
 reported, marked excluded. Missing replies are not imputed. A reply served by a
 different provider than the one requested is dropped from all analyses. Exploratory
-conditions (A7) and later-day conditions (A2b, A6) do not count toward the rule.
+conditions (A7) and the later-day condition (A2b) do not count toward the rule.
 
 ## Data
 
@@ -72,13 +90,12 @@ conditions (A7) and later-day conditions (A2b, A6) do not count toward the rule.
 
 | condition | what | endpoints | items | when |
 |---|---|---|---|---|
-| **A1** | every item, repeat 0 | all 5 | 2,900 | day 1 |
-| **A2** | every item again, repeat 1 (short-range noise floor) | all 5 | 2,900 | day 1, after A1 |
-| **A2b** | every item again, repeat 2 (day-apart noise floor); run tag `a2b-YYYYMMDD` | all 5 | 2,900 | ≥ 24 h after the last A2 reply (enforced by the code) |
-| **A3** | canaries, native size | all 5 | 200 | day 1 |
-| **A4** | blank-image control: uniform grey image of the same size | all 5 | 100 each of OCRBench, TextVQA, ChartQA | day 1 |
-| **A5** | the same resized image as JPEG (quality 95) instead of PNG | all 5 | 50 each of OCRBench, ChartQA | day 1 |
-| **A6** | drift rerun under run tag `drift-YYYYMMDD` | all 5 | 50 per benchmark + 50 canaries | about 3 weeks after day 1, finished by about 25 January 2027 |
+| **A1** | every item, repeat 0 | all 10 | 2,900 | day 1 |
+| **A2** | every item again, repeat 1 (short-range noise floor) | all 10 | 2,900 | day 1, after A1 |
+| **A2b** | every item again, repeat 2 (day-apart noise floor); run tag `a2b-YYYYMMDD` | all 10 | 2,900 | ≥ 24 h after the last A2 reply (enforced by the code) |
+| **A3** | canaries, native size | all 10 | 200 | day 1 |
+| **A4** | blank-image control: uniform grey image of the same size | all 10 | 100 each of OCRBench, TextVQA, ChartQA | day 1 |
+| **A5** | the same resized image as JPEG (quality 95) instead of PNG | all 10 | 50 each of OCRBench, ChartQA | day 1 |
 | **A7** | A1 requests with `logprobs` and `top_logprobs = 5` (exploratory) | large@Parasail | 2,400 fine-grained | day 1 |
 
 - Within a condition, inputs are byte-identical across endpoints.
@@ -94,7 +111,7 @@ conditions (A7) and later-day conditions (A2b, A6) do not count toward the rule.
 - TextVQA: VQA accuracy, counted as correct at 1.0.
 - ChartQA: relaxed accuracy (5%).
 - RefCOCO: IoU ≥ 0.5, with boxes on Qwen3-VL's 0–1000 grid (`rel1000`, confirmed in
-  the pilot).
+  the pilot); Gemma's convention as recorded above.
 - MMStar: option letter.
 - Canaries: digits.
 
@@ -114,7 +131,7 @@ For the robustness check, `rep_i` uses A1 vs A2b instead.
 ## Confirmatory hypotheses
 
 - **Pairs:** large DeepInfra vs Parasail, and mid DeepInfra vs SiliconFlow, unless the
-  health rule drops one.
+  health rule drops one. Gemma's pairs are not part of this family (see Secondary).
 - **Error control:** one-sided alpha 0.05, with Holm correction across the usable pairs
   within each hypothesis.
 - **Fine-grained** means OCRBench, TextVQA, ChartQA and RefCOCO pooled.
@@ -137,6 +154,24 @@ For the robustness check, `rep_i` uses A1 vs A2b instead.
 
 ## Secondary analyses
 
+- **Replication in a second family (Gemma 4 31B):** H1, H2 and H3 exactly as above, for
+  each of the 10 pairs among Gemma's 5 providers, with Holm correction across the usable
+  Gemma pairs within each hypothesis. This is a separate family from the confirmatory
+  Qwen pairs, so it cannot change their result. Reported pair by pair, plus the number of
+  pairs that pass each hypothesis.
+- **Conclusions (does the provider change the verdict?):** on the A1 items answered by
+  every endpoint, for each benchmark and the fine-grained pool (descriptive):
+  - for each model with ≥ 2 providers, the share of items whose correctness depends on
+    the provider;
+  - for each pair of models, the accuracy gap for every combination of one provider
+    each, its exact McNemar p (uncorrected), and whether the sign of the gap or the
+    p < 0.05 verdict changes across combinations;
+  - the ranking of all four models by accuracy under every assignment of one provider
+    per model (2 × 2 × 1 × 5 = 20 assignments): the number of distinct rankings and the
+    share taken by the most common one.
+  - Pilot estimate (`results/pilot_reanalysis/`, Qwen only): which of large and mid
+    ranks higher on the fine-grained pool depends on the provider pair (gap −0.3 to
+    +1.5 points), as it does on TextVQA and ChartQA.
 - **Per-benchmark excess:** for each pair and benchmark, the mean excess with a 95%
   bootstrap CI and a one-sided p, Holm-corrected across the 5 benchmarks within each
   pair. Benchmarks are not tested against each other.
@@ -150,7 +185,6 @@ For the robustness check, `rep_i` uses A1 vs A2b instead.
 - **Descriptives:**
   - A4: accuracy with a blank image vs the real image.
   - A5: JPEG-vs-PNG answer flip rate.
-  - A6: drift-rerun flip rate and canary readings.
   - Providers listed on each run day.
 
 ## Exploratory analyses
@@ -193,13 +227,26 @@ The main study has no go/no-go gate.
 10. **No gate:** the gate belonged to the pilot.
 11. **Health rule:** now counts only A1, A2 and A3 calls, which is the pilot's rule
     stated explicitly. An exploratory condition cannot drop a pair.
+12. **No drift rerun:** the earlier plan had a rerun about 3 weeks later (A6). It was
+    dropped because it tested no hypothesis, could only detect large changes at 50 items
+    per benchmark, and would have pushed data collection close to the deadline.
+    Week-scale provider drift is out of scope and reported as a limitation.
+13. **Second model family:** Gemma 4 31B on 5 fp8 providers, as a secondary replication,
+    to test whether the provider effect is specific to Qwen3-VL. Chosen from the
+    2026-12-22 OpenRouter list as a different family with the most same-quantization
+    providers among vision models.
+14. **Conclusions analysis:** added to show whether provider choice changes benchmark
+    verdicts, not only individual answers.
 
 ## Budget
 
-- About 50,400 calls in total: A1 14,500, A2 14,500, A3 1,000, A4 1,500, A5 500,
-  A7 2,400, A2b 14,500, A6 1,500.
-- About $7 at the pilot's cost per call ($0.000133). The higher reply limits may raise
-  this a little.
+- About 95,400 calls in total.
+  - Qwen endpoints, 48,900: A1 14,500, A2 14,500, A3 1,000, A4 1,500, A5 500, A7 2,400,
+    A2b 14,500.
+  - Gemma endpoints, 46,500: A1 14,500, A2 14,500, A3 1,000, A4 1,500, A5 500,
+    A2b 14,500.
+- About $7 for Qwen at the pilot's cost per call ($0.000133), and about $8–15 for Gemma
+  at its listed prices. The higher reply limits may raise this a little.
 - Hard stops of 60,000 new calls and $20 apply to each stage run (`03_run.py`). The
   author approves each paid stage, and actual spend is logged per reply.
 

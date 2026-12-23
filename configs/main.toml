@@ -1,13 +1,13 @@
 # Main study. Only after the pilot gate says GO (it did, results/pilot/) and
-# prereg/prereg_main.md is tagged. About 51,000 calls in total (A1-A5 + A7 on day one,
-# A2b >= 24 h later, A6 ~3 weeks later), about $7. Pilot items are excluded from sampling.
+# prereg/prereg_main.md is tagged. About 48,900 calls in total (A1-A5 + A7 on day one,
+# A2b >= 24 h later), about $7. Pilot items are excluded from sampling. No drift rerun (A6).
 
 [run]
 name = "main"
 seed = 2027
 temperature = 0.0
 concurrency = 6
-max_new_calls = 60000      # guard per stage run (03_run.py); the design needs about 51,000 in total
+max_new_calls = 60000      # guard per stage run (03_run.py); the design needs about 48,900 in total
 max_usd = 20.0             # guard per stage run; expected total spend about $7
 box_format = "rel1000"
 exclude_items_from = "data/items/pilot.jsonl"
@@ -27,11 +27,29 @@ max_side = 1024
 large = "qwen/qwen3-vl-235b-a22b-instruct"
 mid = "qwen/qwen3-vl-30b-a3b-instruct"
 small = "qwen/qwen3-vl-8b-instruct"
+gemma = "google/gemma-4-31b-it"   # second family (replication), added after the pilot
 
 [providers]
 large = ["Parasail", "DeepInfra"]
 mid = ["DeepInfra", "SiliconFlow"]
 small = ["Parasail"]
+gemma = ["Featherless", "Parasail", "DeepInfra", "PrimeIntellect", "SiliconFlow"]   # all listed fp8
+
+# Exact endpoint to pin where a provider lists several for one model (DeepInfra lists four
+# for Gemma 4, one of them fp4). Requests use provider.order = [tag]. Tags from the
+# 2026-12-22 endpoint list; re-check with `make endpoints` before the tag.
+[provider_tags]
+"gemma@Featherless" = "featherless/fp8"
+"gemma@Parasail" = "parasail/fp8"
+"gemma@DeepInfra" = "deepinfra/fp8"
+"gemma@PrimeIntellect" = "primeintellect/fp8"
+"gemma@SiliconFlow" = "siliconflow/fp8"
+
+# Extra request fields per model. Gemma 4 lists reasoning parameters on every endpoint;
+# reasoning is switched off so that replies fit the reply limits and every provider is
+# asked the same thing (to be confirmed by the reasoning probe before the tag).
+[request_extra.gemma]
+reasoning = { enabled = false }
 
 [prices]
 "large@Parasail" = { in = 0.21, out = 1.90 }
@@ -39,6 +57,11 @@ small = ["Parasail"]
 "mid@DeepInfra" = { in = 0.15, out = 0.60 }
 "mid@SiliconFlow" = { in = 0.29, out = 1.00 }
 "small@Parasail" = { in = 0.25, out = 0.75 }
+"gemma@Featherless" = { in = 0.108, out = 0.324 }
+"gemma@Parasail" = { in = 0.15, out = 0.40 }
+"gemma@DeepInfra" = { in = 0.20, out = 0.40 }
+"gemma@PrimeIntellect" = { in = 0.195, out = 0.327 }
+"gemma@SiliconFlow" = { in = 0.75, out = 1.00 }
 default = { in = 0.30, out = 1.50 }
 
 [benchmarks]
@@ -51,19 +74,19 @@ mmstar = 500
 # Models that form cross-provider pairs for H1-H3 and the excess gate. "small" is a
 # noise floor and canary check only (prereg), even if a second provider appears.
 [analysis]
-pair_models = ["large", "mid"]
+pair_models = ["large", "mid", "gemma"]
+confirmatory_models = ["large", "mid"]   # H1-H3, Holm across these pairs
+replication_models = ["gemma"]           # same tests, a separate Holm family (secondary)
 h3_margin_pooled = 0.01    # H3 TOST margin, pooled fine-grained (+-1 point)
 h3_margin_bench = 0.02     # secondary per-benchmark TOST margin (+-2 points)
 
 [conditions]
-run = ["A1", "A2", "A3", "A4", "A5", "A7"]   # A2b and A6 run on later days with --run-tag
+run = ["A1", "A2", "A3", "A4", "A5", "A7"]   # A2b runs >= 24 h after A2 with --run-tag
 a2_per_benchmark = "all"   # pilot design had 200: excess needs a repeat for every item
 a2b_per_benchmark = "all"  # day-apart repeat, >= 24 h after A2
 a4_per_benchmark = 100
 a5_per_benchmark = 50      # was 150
 jpeg_quality = 95
-a6_per_benchmark = 50
-a6_canaries = 50
 a7_endpoints = ["large@Parasail"]   # logprob condition (exploratory); Parasail supports logprobs
 a7_top_logprobs = 5
 

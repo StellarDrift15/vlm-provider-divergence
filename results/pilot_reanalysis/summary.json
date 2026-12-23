@@ -1231,6 +1231,575 @@
     "large",
     "mid"
   ],
+  "conclusions": {
+    "chartqa": {
+      "n_items": 100,
+      "accuracy": {
+        "large@DeepInfra": 0.85,
+        "large@Parasail": 0.86,
+        "mid@DeepInfra": 0.8,
+        "mid@SiliconFlow": 0.78,
+        "small@Parasail": 0.79
+      },
+      "provider_dependent_items": {
+        "large": {
+          "n": 100,
+          "share": 0.03
+        },
+        "mid": {
+          "n": 100,
+          "share": 0.02
+        }
+      },
+      "model_gaps": {
+        "large vs mid": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs DeepInfra": {
+              "gap": 0.05,
+              "p_exact_mcnemar": 0.1796875
+            },
+            "DeepInfra vs SiliconFlow": {
+              "gap": 0.07,
+              "p_exact_mcnemar": 0.0654296875
+            },
+            "Parasail vs DeepInfra": {
+              "gap": 0.06,
+              "p_exact_mcnemar": 0.14599609375
+            },
+            "Parasail vs SiliconFlow": {
+              "gap": 0.08,
+              "p_exact_mcnemar": 0.057373046875
+            }
+          },
+          "gap_min": 0.05,
+          "gap_max": 0.08,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "large vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.06,
+              "p_exact_mcnemar": 0.109375
+            },
+            "Parasail vs Parasail": {
+              "gap": 0.07,
+              "p_exact_mcnemar": 0.09228515625
+            }
+          },
+          "gap_min": 0.06,
+          "gap_max": 0.07,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "mid vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.01,
+              "p_exact_mcnemar": 1.0
+            },
+            "SiliconFlow vs Parasail": {
+              "gap": -0.01,
+              "p_exact_mcnemar": 1.0
+            }
+          },
+          "gap_min": -0.01,
+          "gap_max": 0.01,
+          "sign_changes": true,
+          "significance_changes": false
+        }
+      },
+      "rankings": {
+        "n_assignments": 4,
+        "n_distinct": 2,
+        "modal_ranking": [
+          "large",
+          "mid",
+          "small"
+        ],
+        "modal_share": 0.5,
+        "all": {
+          "large > mid > small": 2,
+          "large > small > mid": 2
+        }
+      }
+    },
+    "mmstar": {
+      "n_items": 100,
+      "accuracy": {
+        "large@DeepInfra": 0.62,
+        "large@Parasail": 0.63,
+        "mid@DeepInfra": 0.44,
+        "mid@SiliconFlow": 0.48,
+        "small@Parasail": 0.56
+      },
+      "provider_dependent_items": {
+        "large": {
+          "n": 100,
+          "share": 0.09
+        },
+        "mid": {
+          "n": 100,
+          "share": 0.08
+        }
+      },
+      "model_gaps": {
+        "large vs mid": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs DeepInfra": {
+              "gap": 0.18,
+              "p_exact_mcnemar": 0.0005335211753845215
+            },
+            "DeepInfra vs SiliconFlow": {
+              "gap": 0.14,
+              "p_exact_mcnemar": 0.004343509674072266
+            },
+            "Parasail vs DeepInfra": {
+              "gap": 0.19,
+              "p_exact_mcnemar": 0.000310748815536499
+            },
+            "Parasail vs SiliconFlow": {
+              "gap": 0.15,
+              "p_exact_mcnemar": 0.0014896392822265625
+            }
+          },
+          "gap_min": 0.14,
+          "gap_max": 0.19,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "large vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.06,
+              "p_exact_mcnemar": 0.26317596435546875
+            },
+            "Parasail vs Parasail": {
+              "gap": 0.07,
+              "p_exact_mcnemar": 0.21003961563110352
+            }
+          },
+          "gap_min": 0.06,
+          "gap_max": 0.07,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "mid vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": -0.12,
+              "p_exact_mcnemar": 0.022655844688415527
+            },
+            "SiliconFlow vs Parasail": {
+              "gap": -0.08,
+              "p_exact_mcnemar": 0.11531829833984375
+            }
+          },
+          "gap_min": -0.12,
+          "gap_max": -0.08,
+          "sign_changes": false,
+          "significance_changes": true
+        }
+      },
+      "rankings": {
+        "n_assignments": 4,
+        "n_distinct": 1,
+        "modal_ranking": [
+          "large",
+          "small",
+          "mid"
+        ],
+        "modal_share": 1.0,
+        "all": {
+          "large > small > mid": 4
+        }
+      }
+    },
+    "ocrbench": {
+      "n_items": 98,
+      "accuracy": {
+        "large@DeepInfra": 0.9081632653061225,
+        "large@Parasail": 0.9081632653061225,
+        "mid@DeepInfra": 0.9285714285714286,
+        "mid@SiliconFlow": 0.9183673469387755,
+        "small@Parasail": 0.8367346938775511
+      },
+      "provider_dependent_items": {
+        "large": {
+          "n": 98,
+          "share": 0.02040816326530612
+        },
+        "mid": {
+          "n": 98,
+          "share": 0.01020408163265306
+        }
+      },
+      "model_gaps": {
+        "large vs mid": {
+          "n": 98,
+          "combinations": {
+            "DeepInfra vs DeepInfra": {
+              "gap": -0.02040816326530612,
+              "p_exact_mcnemar": 0.625
+            },
+            "DeepInfra vs SiliconFlow": {
+              "gap": -0.01020408163265306,
+              "p_exact_mcnemar": 1.0
+            },
+            "Parasail vs DeepInfra": {
+              "gap": -0.02040816326530612,
+              "p_exact_mcnemar": 0.6875
+            },
+            "Parasail vs SiliconFlow": {
+              "gap": -0.01020408163265306,
+              "p_exact_mcnemar": 1.0
+            }
+          },
+          "gap_min": -0.02040816326530612,
+          "gap_max": -0.01020408163265306,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "large vs small": {
+          "n": 98,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.07142857142857142,
+              "p_exact_mcnemar": 0.0390625
+            },
+            "Parasail vs Parasail": {
+              "gap": 0.07142857142857142,
+              "p_exact_mcnemar": 0.0390625
+            }
+          },
+          "gap_min": 0.07142857142857142,
+          "gap_max": 0.07142857142857142,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "mid vs small": {
+          "n": 98,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.09183673469387756,
+              "p_exact_mcnemar": 0.00390625
+            },
+            "SiliconFlow vs Parasail": {
+              "gap": 0.08163265306122448,
+              "p_exact_mcnemar": 0.0078125
+            }
+          },
+          "gap_min": 0.08163265306122448,
+          "gap_max": 0.09183673469387756,
+          "sign_changes": false,
+          "significance_changes": false
+        }
+      },
+      "rankings": {
+        "n_assignments": 4,
+        "n_distinct": 1,
+        "modal_ranking": [
+          "mid",
+          "large",
+          "small"
+        ],
+        "modal_share": 1.0,
+        "all": {
+          "mid > large > small": 4
+        }
+      }
+    },
+    "refcoco": {
+      "n_items": 100,
+      "accuracy": {
+        "large@DeepInfra": 0.94,
+        "large@Parasail": 0.95,
+        "mid@DeepInfra": 0.96,
+        "mid@SiliconFlow": 0.97,
+        "small@Parasail": 0.93
+      },
+      "provider_dependent_items": {
+        "large": {
+          "n": 100,
+          "share": 0.01
+        },
+        "mid": {
+          "n": 100,
+          "share": 0.01
+        }
+      },
+      "model_gaps": {
+        "large vs mid": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs DeepInfra": {
+              "gap": -0.02,
+              "p_exact_mcnemar": 0.625
+            },
+            "DeepInfra vs SiliconFlow": {
+              "gap": -0.03,
+              "p_exact_mcnemar": 0.375
+            },
+            "Parasail vs DeepInfra": {
+              "gap": -0.01,
+              "p_exact_mcnemar": 1.0
+            },
+            "Parasail vs SiliconFlow": {
+              "gap": -0.02,
+              "p_exact_mcnemar": 0.625
+            }
+          },
+          "gap_min": -0.03,
+          "gap_max": -0.01,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "large vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.01,
+              "p_exact_mcnemar": 1.0
+            },
+            "Parasail vs Parasail": {
+              "gap": 0.02,
+              "p_exact_mcnemar": 0.625
+            }
+          },
+          "gap_min": 0.01,
+          "gap_max": 0.02,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "mid vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.03,
+              "p_exact_mcnemar": 0.375
+            },
+            "SiliconFlow vs Parasail": {
+              "gap": 0.04,
+              "p_exact_mcnemar": 0.125
+            }
+          },
+          "gap_min": 0.03,
+          "gap_max": 0.04,
+          "sign_changes": false,
+          "significance_changes": false
+        }
+      },
+      "rankings": {
+        "n_assignments": 4,
+        "n_distinct": 1,
+        "modal_ranking": [
+          "mid",
+          "large",
+          "small"
+        ],
+        "modal_share": 1.0,
+        "all": {
+          "mid > large > small": 4
+        }
+      }
+    },
+    "textvqa": {
+      "n_items": 100,
+      "accuracy": {
+        "large@DeepInfra": 0.86,
+        "large@Parasail": 0.86,
+        "mid@DeepInfra": 0.88,
+        "mid@SiliconFlow": 0.85,
+        "small@Parasail": 0.82
+      },
+      "provider_dependent_items": {
+        "large": {
+          "n": 100,
+          "share": 0.04
+        },
+        "mid": {
+          "n": 100,
+          "share": 0.03
+        }
+      },
+      "model_gaps": {
+        "large vs mid": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs DeepInfra": {
+              "gap": -0.02,
+              "p_exact_mcnemar": 0.6875
+            },
+            "DeepInfra vs SiliconFlow": {
+              "gap": 0.01,
+              "p_exact_mcnemar": 1.0
+            },
+            "Parasail vs DeepInfra": {
+              "gap": -0.02,
+              "p_exact_mcnemar": 0.75390625
+            },
+            "Parasail vs SiliconFlow": {
+              "gap": 0.01,
+              "p_exact_mcnemar": 1.0
+            }
+          },
+          "gap_min": -0.02,
+          "gap_max": 0.01,
+          "sign_changes": true,
+          "significance_changes": false
+        },
+        "large vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.04,
+              "p_exact_mcnemar": 0.4239501953125
+            },
+            "Parasail vs Parasail": {
+              "gap": 0.04,
+              "p_exact_mcnemar": 0.3876953125
+            }
+          },
+          "gap_min": 0.04,
+          "gap_max": 0.04,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "mid vs small": {
+          "n": 100,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.06,
+              "p_exact_mcnemar": 0.14599609375
+            },
+            "SiliconFlow vs Parasail": {
+              "gap": 0.03,
+              "p_exact_mcnemar": 0.548828125
+            }
+          },
+          "gap_min": 0.03,
+          "gap_max": 0.06,
+          "sign_changes": false,
+          "significance_changes": false
+        }
+      },
+      "rankings": {
+        "n_assignments": 4,
+        "n_distinct": 2,
+        "modal_ranking": [
+          "mid",
+          "large",
+          "small"
+        ],
+        "modal_share": 0.5,
+        "all": {
+          "mid > large > small": 2,
+          "large > mid > small": 2
+        }
+      }
+    },
+    "fine_pooled": {
+      "n_items": 398,
+      "accuracy": {
+        "large@DeepInfra": 0.8894472361809045,
+        "large@Parasail": 0.8944723618090452,
+        "mid@DeepInfra": 0.8919597989949749,
+        "mid@SiliconFlow": 0.8793969849246231,
+        "small@Parasail": 0.8442211055276382
+      },
+      "provider_dependent_items": {
+        "large": {
+          "n": 398,
+          "share": 0.02512562814070352
+        },
+        "mid": {
+          "n": 398,
+          "share": 0.017587939698492462
+        }
+      },
+      "model_gaps": {
+        "large vs mid": {
+          "n": 398,
+          "combinations": {
+            "DeepInfra vs DeepInfra": {
+              "gap": -0.002512562814070352,
+              "p_exact_mcnemar": 1.0
+            },
+            "DeepInfra vs SiliconFlow": {
+              "gap": 0.010050251256281407,
+              "p_exact_mcnemar": 0.584664711728692
+            },
+            "Parasail vs DeepInfra": {
+              "gap": 0.002512562814070352,
+              "p_exact_mcnemar": 1.0
+            },
+            "Parasail vs SiliconFlow": {
+              "gap": 0.01507537688442211,
+              "p_exact_mcnemar": 0.417692190836533
+            }
+          },
+          "gap_min": -0.002512562814070352,
+          "gap_max": 0.01507537688442211,
+          "sign_changes": true,
+          "significance_changes": false
+        },
+        "large vs small": {
+          "n": 398,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.04522613065326633,
+              "p_exact_mcnemar": 0.0050976432976312935
+            },
+            "Parasail vs Parasail": {
+              "gap": 0.05025125628140704,
+              "p_exact_mcnemar": 0.0016580525261815637
+            }
+          },
+          "gap_min": 0.04522613065326633,
+          "gap_max": 0.05025125628140704,
+          "sign_changes": false,
+          "significance_changes": false
+        },
+        "mid vs small": {
+          "n": 398,
+          "combinations": {
+            "DeepInfra vs Parasail": {
+              "gap": 0.04773869346733668,
+              "p_exact_mcnemar": 0.0008779102936387062
+            },
+            "SiliconFlow vs Parasail": {
+              "gap": 0.035175879396984924,
+              "p_exact_mcnemar": 0.012540951371192932
+            }
+          },
+          "gap_min": 0.035175879396984924,
+          "gap_max": 0.04773869346733668,
+          "sign_changes": false,
+          "significance_changes": false
+        }
+      },
+      "rankings": {
+        "n_assignments": 4,
+        "n_distinct": 2,
+        "modal_ranking": [
+          "large",
+          "mid",
+          "small"
+        ],
+        "modal_share": 0.75,
+        "all": {
+          "large > mid > small": 3,
+          "mid > large > small": 1
+        }
+      }
+    }
+  },
   "health": {
     "large@DeepInfra": {
       "n": 1100,
@@ -1316,17 +1885,19 @@
     }
   },
   "holm_across_pairs": {
-    "H1": {
-      "large: DeepInfra vs Parasail": 0.0002,
-      "mid: DeepInfra vs SiliconFlow": 0.0009
-    },
-    "H2": {
-      "large: DeepInfra vs Parasail": 1.3938343875251254e-07,
-      "mid: DeepInfra vs SiliconFlow": 5.645029269476759e-06
-    },
-    "H3": {
-      "large: DeepInfra vs Parasail": 0.6274,
-      "mid: DeepInfra vs SiliconFlow": 0.7042
+    "confirmatory": {
+      "H1": {
+        "large: DeepInfra vs Parasail": 0.0002,
+        "mid: DeepInfra vs SiliconFlow": 0.0009
+      },
+      "H2": {
+        "large: DeepInfra vs Parasail": 1.3938343875251254e-07,
+        "mid: DeepInfra vs SiliconFlow": 5.645029269476759e-06
+      },
+      "H3": {
+        "large: DeepInfra vs Parasail": 0.6274,
+        "mid: DeepInfra vs SiliconFlow": 0.7042
+      }
     }
   },
   "endpoint_parameters": {

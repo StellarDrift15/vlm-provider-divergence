@@ -27,13 +27,23 @@ summary = analyse(scored, items, canaries, n_boot=int(g.get("n_boot", 10_000)),
 summary["health"] = health
 summary["health_all_conditions"] = endpoint_health(scored, conditions=None)   # descriptive only
 
-# Holm across the usable pairs, within each confirmatory hypothesis
+# Holm across the usable pairs, within each hypothesis and each family of models:
+# "confirmatory" ([analysis].confirmatory_models) and "replication" ([analysis].replication_models).
 usable_pairs = {k: v for k, v in summary["pairs"].items() if not v["excluded_unusable_endpoint"]}
-for name, get in {"H1": lambda v: v["H1_excess_fine"]["p_one_sided"],
-                  "H2": lambda v: v["H2_provider_aligned_splits_fine"]["p_binom_one_sided_vs_1_3"],
-                  "H3": lambda v: v["H3_accuracy_tost_fine"]["p_tost"]}.items():
-    ps = {k: get(v) for k, v in usable_pairs.items() if get(v) == get(v)}
-    summary.setdefault("holm_across_pairs", {})[name] = stats.holm(ps) if ps else {}
+fam_models = {"confirmatory": an.get("confirmatory_models", pair_models or sorted(summary["models"])),
+              "replication": an.get("replication_models", [])}
+getters = {"H1": lambda v: v["H1_excess_fine"]["p_one_sided"],
+           "H2": lambda v: v["H2_provider_aligned_splits_fine"]["p_binom_one_sided_vs_1_3"],
+           "H3": lambda v: v["H3_accuracy_tost_fine"]["p_tost"]}
+summary["holm_across_pairs"] = {}
+for fam, ms in fam_models.items():
+    fam_pairs = {k: v for k, v in usable_pairs.items() if k.split(":", 1)[0] in ms}
+    if not fam_pairs:
+        continue
+    summary["holm_across_pairs"][fam] = {}
+    for name, get in getters.items():
+        ps = {k: get(v) for k, v in fam_pairs.items() if get(v) == get(v)}
+        summary["holm_across_pairs"][fam][name] = stats.holm(ps) if ps else {}
 
 # Which sampling parameters each endpoint supports, from the latest endpoint snapshot
 snaps = sorted((ROOT / "data" / "endpoints").glob("*.json"))

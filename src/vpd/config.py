@@ -51,7 +51,8 @@ def results_dir(cfg: dict[str, Any], mock: bool) -> Path:
     return d
 
 
-MOCK_PROVIDERS = {"large": ["ProvA", "ProvB"], "mid": ["ProvA", "ProvC"], "small": ["ProvB"]}
+MOCK_PROVIDERS = {"large": ["ProvA", "ProvB"], "mid": ["ProvA", "ProvC"], "small": ["ProvB"],
+                  "gemma": ["ProvA", "ProvB", "ProvC"]}
 
 
 def effective(cfg: dict[str, Any], mock: bool) -> dict[str, Any]:
@@ -60,20 +61,31 @@ def effective(cfg: dict[str, Any], mock: bool) -> dict[str, Any]:
         return cfg
     out = dict(cfg)
     out["providers"] = {k: MOCK_PROVIDERS.get(k, ["ProvA"]) for k in cfg["models"]}
+    out["provider_tags"] = {}          # real endpoint tags mean nothing for fake providers
     return out
 
 
 def endpoint_list(cfg: dict[str, Any]) -> list[dict[str, str]]:
     """Every (model, provider) pair to query, from [models] and [providers].
 
-    Returns dicts with keys: model_key, model, provider, endpoint ("<model_key>@<provider>").
+    Returns dicts with keys: model_key, model, provider, endpoint ("<model_key>@<provider>"),
+    tag (the exact endpoint to pin from [provider_tags], or "") and extra (request fields from
+    [request_extra.<model_key>], or {}).
     """
     out = []
+    tags = cfg.get("provider_tags", {})
     for mk, slug in cfg["models"].items():
         for prov in cfg.get("providers", {}).get(mk, []):
-            out.append({"model_key": mk, "model": slug, "provider": prov,
-                        "endpoint": f"{mk}@{prov}"})
+            ep = f"{mk}@{prov}"
+            out.append({"model_key": mk, "model": slug, "provider": prov, "endpoint": ep,
+                        "tag": tags.get(ep, ""), "extra": dict(cfg.get("request_extra", {}).get(mk, {}))})
     return out
+
+
+def box_format(cfg: dict[str, Any], endpoint: str) -> str:
+    """Box convention for an endpoint's model: [run.box_format_by_model], else [run].box_format."""
+    mk = endpoint.split("@", 1)[0]
+    return cfg["run"].get("box_format_by_model", {}).get(mk, cfg["run"].get("box_format", "rel1000"))
 
 
 def price(cfg: dict[str, Any], endpoint: str) -> tuple[float, float]:

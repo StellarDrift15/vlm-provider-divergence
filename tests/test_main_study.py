@@ -194,7 +194,10 @@ def test_mock_main_with_a2b_and_a7():
         assert "p_tost" in pair["H3_accuracy_tost_fine"] and pair["H3_accuracy_tost_fine"]["margin"] == 0.01
         assert set(pair["excess_by_benchmark_test"]) >= {"ocrbench", "refcoco"}
         assert "p_holm_within_pair" in pair["excess_by_benchmark_test"]["ocrbench"]
-        assert set(s["holm_across_pairs"]) == {"H1", "H2", "H3"}
+        assert set(s["holm_across_pairs"]) == {"confirmatory", "replication"}
+        assert set(s["holm_across_pairs"]["replication"]["H1"]) == {"gemma: ProvA vs ProvB", "gemma: ProvA vs ProvC",
+                                                                    "gemma: ProvB vs ProvC"}
+        assert s["conclusions"]["fine_pooled"]["rankings"]["n_assignments"] == 2 * 2 * 1 * 3
         a7 = s["logprobs_A7"]["large@ProvA"]
         assert a7["n_a7"] > 0 and a7["agreement_with_A1"]["rate"] == 1.0
         assert "margin_stable_disagreement_vs_full_agreement" in a7
@@ -218,3 +221,46 @@ def test_health_rule_ignores_exploratory_conditions():
     h = endpoint_health(ok + a7_fail)
     assert h["large@P"]["usable"] and h["large@P"]["n"] == 90
     assert not endpoint_health(ok + a7_fail, conditions=None)["large@P"]["usable"]
+
+
+# --------------------------------------------------------------------------- second family, conclusions
+def test_endpoint_tags_and_extra_body(tmp_path):
+    cfg = load_config("configs/main.toml")
+    img = tmp_path / "x.png"
+    from PIL import Image
+    Image.new("RGB", (40, 40), "white").save(img)
+    items = [{"item_id": "o1", "benchmark": "ocrbench", "task": "ocr", "question": "q", "image_path": str(img),
+              "image_sha256": "s", "sent_size": [40, 40], "answers": ["a"]}]
+    reqs = {r.endpoint: r for r in conditions.build(cfg, "A1", items, [], "t")}
+    c = Client(mock=True, cache_path=tmp_path / "c.sqlite")
+    g = c.build_body(reqs["gemma@DeepInfra"])
+    assert g["provider"]["order"] == ["deepinfra/fp8"] and g["reasoning"] == {"enabled": False}
+    q = c.build_body(reqs["large@DeepInfra"])
+    assert q["provider"]["order"] == ["DeepInfra"] and "reasoning" not in q
+    kf = reqs["large@DeepInfra"].key_fields(False, 2027)
+    assert "provider_tag" not in kf and "extra_body" not in kf       # Qwen cache keys unchanged
+    assert reqs["gemma@DeepInfra"].key_fields(False, 2027)["provider_tag"] == "deepinfra/fp8"
+
+
+def test_box_format_per_model():
+    from vpd.config import box_format
+    cfg = {"run": {"box_format": "rel1000", "box_format_by_model": {"gemma": "rel1"}}}
+    assert box_format(cfg, "gemma@Parasail") == "rel1" and box_format(cfg, "large@Parasail") == "rel1000"
+
+
+def test_conclusions_detects_sign_and_ranking_changes():
+    from vpd.analysis import conclusions
+    items = {f"i{i}": {"item_id": f"i{i}", "benchmark": "ocrbench", "task": "ocr"} for i in range(100)}
+    # m1@P right on 60 items, m1@Q on 40; m2@R right on 50: the m1-vs-m2 sign depends on m1's provider
+    right = {"m1@P": 60, "m1@Q": 40, "m2@R": 50}
+    rows = []
+    for ep, k in right.items():
+        for i in range(100):
+            rows.append({"endpoint": ep, "item_id": f"i{i}", "condition": "A1", "repeat": 0, "run_tag": "",
+                         "correct": int(i < k), "parsed": "x", "text": "x", "error": None,
+                         "provider_requested": ep.split("@")[1], "provider_served": ep.split("@")[1]})
+    out = conclusions(_index(rows), items, {"m1": ["P", "Q"], "m2": ["R"]})["ocrbench"]
+    g = out["model_gaps"]["m1 vs m2"]
+    assert g["sign_changes"] and math.isclose(g["gap_min"], -0.1) and math.isclose(g["gap_max"], 0.1)
+    assert out["provider_dependent_items"]["m1"]["share"] == 0.2
+    assert out["rankings"]["n_distinct"] == 2 and out["rankings"]["modal_share"] == 0.5

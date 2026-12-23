@@ -59,14 +59,20 @@ class Request:
     est_usd: float = 0.0
     mock_answer: str | None = None   # mock mode only; never sent
     top_logprobs: int = 0            # A7 only: > 0 asks for logprobs of the generated tokens
+    provider_tag: str = ""           # pin one endpoint of a provider (e.g. "deepinfra/fp8"); "" = by name
+    extra_body: dict[str, Any] = field(default_factory=dict)   # per-model request fields (e.g. reasoning)
 
     def key_fields(self, mock: bool, seed: int) -> dict[str, Any]:
         k = {"model": self.model, "provider": self.provider, "image_sha256": self.image_sha256,
              "image_format": self.image_format, "prompt": self.prompt,
              "temperature": self.temperature, "max_tokens": self.max_tokens,
              "repeat": self.repeat, "run_tag": self.run_tag, "seed": seed, "mock": mock}
-        if self.top_logprobs:        # only then, so every earlier cache key is unchanged
+        if self.top_logprobs:        # only when set, so every earlier cache key is unchanged
             k["top_logprobs"] = self.top_logprobs
+        if self.provider_tag:
+            k["provider_tag"] = self.provider_tag
+        if self.extra_body:
+            k["extra_body"] = self.extra_body
         return k
 
 
@@ -215,9 +221,8 @@ class Client:
                       utc_time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       latency_s=0.0, cost_usd=0.0, **self._base(req))
 
-    def _api(self, req: Request) -> Result:
-        import requests
-
+    def build_body(self, req: Request) -> dict[str, Any]:
+        """The JSON body sent to OpenRouter for one request."""
         img = to_abs(req.image_path).read_bytes()
         body: dict[str, Any] = {
             "model": req.model,
@@ -227,14 +232,24 @@ class Client:
             "temperature": req.temperature,
             "max_tokens": req.max_tokens,
             "seed": self.seed,
-            "provider": {"order": [req.provider], "allow_fallbacks": False},
+            "provider": {"order": [req.provider_tag or req.provider], "allow_fallbacks": False},
             "usage": {"include": True},
         }
+        for k, v in req.extra_body.items():   # per-model fields from [request_extra.<model>]
+            if k in body:
+                raise ValueError(f"request_extra may not override {k!r}")
+            body[k] = v
         if req.top_logprobs:
             # A7: the pinned provider must honour the parameters or fail; no other provider is tried.
             body["logprobs"] = True
             body["top_logprobs"] = req.top_logprobs
             body["provider"]["require_parameters"] = True
+        return body
+
+    def _api(self, req: Request) -> Result:
+        import requests
+
+        body = self.build_body(req)
         last_err = "unknown error"
         for attempt in range(self.max_retries):
             t0 = time.time()
