@@ -1,0 +1,2538 @@
+{
+  "utc_date": "2026-12-23",
+  "raw": {
+    "qwen/qwen3-vl-235b-a22b-instruct": {
+      "data": {
+        "id": "qwen/qwen3-vl-235b-a22b-instruct",
+        "name": "Qwen: Qwen3 VL 235B A22B Instruct",
+        "created": 1758668687,
+        "description": "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video. The Instruct model targets general vision-language use (VQA, document parsing, chart/table...",
+        "architecture": {
+          "tokenizer": "Qwen3",
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "DeepInfra | qwen/qwen3-vl-235b-a22b-instruct",
+            "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
+            "model_name": "Qwen: Qwen3 VL 235B A22B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000002",
+              "completion": "0.00000088",
+              "input_cache_read": "0.00000011",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "response_format"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": false,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 1176.5,
+              "p75": 2076.5,
+              "p90": 6975.200000000001,
+              "p99": 13653.979999999989
+            },
+            "throughput_last_30m": {
+              "p50": 18,
+              "p75": 14,
+              "p90": 11,
+              "p99": 8
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 1176.5,
+                  "p75": 2076.5,
+                  "p90": 6975.200000000001,
+                  "p99": 13653.979999999989
+                },
+                "throughput": {
+                  "p50": 18,
+                  "p75": 14,
+                  "p90": 11,
+                  "p99": 8
+                },
+                "request_count": 5378
+              }
+            }
+          },
+          {
+            "name": "Parasail | qwen/qwen3-vl-235b-a22b-instruct",
+            "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
+            "model_name": "Qwen: Qwen3 VL 235B A22B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000021",
+              "completion": "0.0000019",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "Parasail",
+            "tag": "parasail/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "structured_outputs",
+              "response_format",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "top_k",
+              "logit_bias",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 812,
+              "p75": 1279,
+              "p90": 2130.5999999999995,
+              "p99": 7371.080000000029
+            },
+            "throughput_last_30m": {
+              "p50": 45,
+              "p75": 30,
+              "p90": 20,
+              "p99": 9
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 812,
+                  "p75": 1279,
+                  "p90": 2130.5999999999995,
+                  "p99": 7371.080000000029
+                },
+                "throughput": {
+                  "p50": 45,
+                  "p75": 30,
+                  "p90": 20,
+                  "p99": 9
+                },
+                "request_count": 6629
+              }
+            }
+          }
+        ]
+      }
+    },
+    "qwen/qwen3-vl-30b-a3b-instruct": {
+      "data": {
+        "id": "qwen/qwen3-vl-30b-a3b-instruct",
+        "name": "Qwen: Qwen3 VL 30B A3B Instruct",
+        "created": 1759794476,
+        "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
+        "architecture": {
+          "tokenizer": "Qwen3",
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "DeepInfra | qwen/qwen3-vl-30b-a3b-instruct",
+            "model_id": "qwen/qwen3-vl-30b-a3b-instruct",
+            "model_name": "Qwen: Qwen3 VL 30B A3B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000015",
+              "completion": "0.0000006",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "response_format"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 525,
+              "p75": 893,
+              "p90": 1349,
+              "p99": 2923.720000000001
+            },
+            "throughput_last_30m": {
+              "p50": 29,
+              "p75": 21,
+              "p90": 17,
+              "p99": 13
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 525,
+                  "p75": 893,
+                  "p90": 1349,
+                  "p99": 2923.720000000001
+                },
+                "throughput": {
+                  "p50": 29,
+                  "p75": 21,
+                  "p90": 17,
+                  "p99": 13
+                },
+                "request_count": 15164
+              }
+            }
+          },
+          {
+            "name": "SiliconFlow | qwen/qwen3-vl-30b-a3b-instruct",
+            "model_id": "qwen/qwen3-vl-30b-a3b-instruct",
+            "model_name": "Qwen: Qwen3 VL 30B A3B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000029",
+              "completion": "0.000001",
+              "discount": 0
+            },
+            "provider_name": "SiliconFlow",
+            "tag": "siliconflow/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "structured_outputs",
+              "response_format",
+              "temperature",
+              "top_p",
+              "top_k",
+              "frequency_penalty",
+              "tools",
+              "tool_choice",
+              "max_tokens"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 99.6661101836394,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 933,
+              "p75": 1233,
+              "p90": 1993.3999999999996,
+              "p99": 4559.799999999998
+            },
+            "throughput_last_30m": {
+              "p50": 20,
+              "p75": 14,
+              "p90": 10,
+              "p99": 8.370000000000001
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 933,
+                  "p75": 1233,
+                  "p90": 1993.3999999999996,
+                  "p99": 4559.799999999998
+                },
+                "throughput": {
+                  "p50": 20,
+                  "p75": 14,
+                  "p90": 10,
+                  "p99": 8.370000000000001
+                },
+                "request_count": 2745
+              }
+            }
+          }
+        ]
+      }
+    },
+    "qwen/qwen3-vl-8b-instruct": {
+      "data": {
+        "id": "qwen/qwen3-vl-8b-instruct",
+        "name": "Qwen: Qwen3 VL 8B Instruct",
+        "created": 1760463308,
+        "description": "Qwen3-VL-8B-Instruct is a multimodal vision-language model from the Qwen3-VL series, built for high-fidelity understanding and reasoning across text, images, and video. It features improved multimodal fusion with Interleaved-MRoPE for long-horizon...",
+        "architecture": {
+          "tokenizer": "Qwen3",
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "input_modalities": [
+            "image",
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "Parasail | qwen/qwen3-vl-8b-instruct",
+            "model_id": "qwen/qwen3-vl-8b-instruct",
+            "model_name": "Qwen: Qwen3 VL 8B Instruct",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000025",
+              "completion": "0.00000075",
+              "input_cache_read": "0.00000012",
+              "discount": 0
+            },
+            "provider_name": "Parasail",
+            "tag": "parasail/bf16",
+            "service_tier": null,
+            "quantization": "bf16",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "top_k",
+              "logit_bias",
+              "tools",
+              "tool_choice",
+              "response_format",
+              "structured_outputs",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 622,
+              "p75": 885,
+              "p90": 1422.9,
+              "p99": 3156.899999999976
+            },
+            "throughput_last_30m": {
+              "p50": 92,
+              "p75": 69,
+              "p90": 51,
+              "p99": 25.759999999999998
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 622,
+                  "p75": 885,
+                  "p90": 1422.9,
+                  "p99": 3156.899999999976
+                },
+                "throughput": {
+                  "p50": 92,
+                  "p75": 69,
+                  "p90": 51,
+                  "p99": 25.759999999999998
+                },
+                "request_count": 2702
+              }
+            }
+          }
+        ]
+      }
+    },
+    "google/gemma-4-31b-it": {
+      "data": {
+        "id": "google/gemma-4-31b-it",
+        "name": "Google: Gemma 4 31B",
+        "created": 1775148486,
+        "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
+        "architecture": {
+          "tokenizer": "Gemma",
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "input_modalities": [
+            "image",
+            "text",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          {
+            "name": "OpenInference | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 65536,
+            "pricing": {
+              "prompt": "0.0000001",
+              "completion": "0.00000034",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "OpenInference",
+            "tag": "open-inference/bf16",
+            "service_tier": null,
+            "quantization": "bf16",
+            "max_completion_tokens": 65024,
+            "max_prompt_tokens": 65023,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "temperature",
+              "max_tokens",
+              "stop",
+              "seed",
+              "top_p"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": false,
+              "required": false,
+              "function": false
+            },
+            "status": 0,
+            "uptime_last_30m": null,
+            "uptime_last_5m": null,
+            "uptime_last_1d": 93.31046312178388,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": null,
+            "throughput_last_30m": null
+          },
+          {
+            "name": "KT | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000001",
+              "completion": "0.00000034",
+              "input_cache_read": "0.000000095",
+              "discount": 0
+            },
+            "provider_name": "KT",
+            "tag": "kt/nvfp4",
+            "service_tier": null,
+            "quantization": "nvfp4",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": 262144,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "temperature",
+              "top_k",
+              "top_p",
+              "max_tokens",
+              "response_format",
+              "logprobs",
+              "top_logprobs",
+              "tools",
+              "tool_choice",
+              "structured_outputs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 550,
+              "p75": 774.25,
+              "p90": 1300,
+              "p99": 5430.080000000002
+            },
+            "throughput_last_30m": {
+              "p50": 170,
+              "p75": 128,
+              "p90": 84,
+              "p99": 19
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 550,
+                  "p75": 774.25,
+                  "p90": 1300,
+                  "p99": 5430.080000000002
+                },
+                "throughput": {
+                  "p50": 170,
+                  "p75": 128,
+                  "p90": 84,
+                  "p99": 19
+                },
+                "request_count": 58338
+              }
+            }
+          },
+          {
+            "name": "CoreWeave | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000001",
+              "completion": "0.00000034",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "CoreWeave",
+            "tag": "coreweave/fp4",
+            "service_tier": null,
+            "quantization": "fp4",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "top_k",
+              "repetition_penalty",
+              "frequency_penalty",
+              "presence_penalty",
+              "stop",
+              "seed",
+              "response_format",
+              "structured_outputs",
+              "logprobs",
+              "top_logprobs",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 99.93055555555556,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 233,
+              "p75": 397,
+              "p90": 899.9000000000005,
+              "p99": 2886.890000000003
+            },
+            "throughput_last_30m": {
+              "p50": 91,
+              "p75": 73,
+              "p90": 61,
+              "p99": 31
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 233,
+                  "p75": 397,
+                  "p90": 899.9000000000005,
+                  "p99": 2886.890000000003
+                },
+                "throughput": {
+                  "p50": 91,
+                  "p75": 73,
+                  "p90": 61,
+                  "p99": 31
+                },
+                "request_count": 53440
+              }
+            }
+          },
+          {
+            "name": "Featherless | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.000000108",
+              "completion": "0.000000324",
+              "input_cache_read": "0.00000009",
+              "discount": 0.1
+            },
+            "provider_name": "Featherless",
+            "tag": "featherless/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 32768,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "min_p",
+              "seed",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 1103,
+              "p75": 1787.5,
+              "p90": 2634.7000000000016,
+              "p99": 6107.260000000002
+            },
+            "throughput_last_30m": {
+              "p50": 65,
+              "p75": 42,
+              "p90": 29,
+              "p99": 15
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 1103,
+                  "p75": 1787.5,
+                  "p90": 2634.7000000000016,
+                  "p99": 6107.260000000002
+                },
+                "throughput": {
+                  "p50": 65,
+                  "p75": 42,
+                  "p90": 29,
+                  "p99": 15
+                },
+                "request_count": 9818
+              }
+            }
+          },
+          {
+            "name": "Inworld | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000001105",
+              "completion": "0.000000323",
+              "input_cache_read": "0.00000005525",
+              "discount": 0.15
+            },
+            "provider_name": "Inworld",
+            "tag": "inworld/us",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "frequency_penalty",
+              "max_tokens",
+              "min_p",
+              "presence_penalty",
+              "repetition_penalty",
+              "stop",
+              "temperature",
+              "top_k",
+              "top_p",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 338,
+              "p75": 460,
+              "p90": 691,
+              "p99": 2179.340000000004
+            },
+            "throughput_last_30m": {
+              "p50": 128,
+              "p75": 95,
+              "p90": 70,
+              "p99": 33.91
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 338,
+                  "p75": 460,
+                  "p90": 691,
+                  "p99": 2179.340000000004
+                },
+                "throughput": {
+                  "p50": 128,
+                  "p75": 95,
+                  "p90": 70,
+                  "p99": 33.91
+                },
+                "request_count": 54791
+              }
+            }
+          },
+          {
+            "name": "Chutes | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 131072,
+            "pricing": {
+              "prompt": "0.00000012",
+              "completion": "0.00000037",
+              "input_cache_read": "0.0000000708",
+              "discount": 0
+            },
+            "provider_name": "Chutes",
+            "tag": "chutes/fp4",
+            "service_tier": null,
+            "quantization": "fp4",
+            "max_completion_tokens": 65536,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "seed",
+              "top_k",
+              "repetition_penalty",
+              "response_format",
+              "tools",
+              "tool_choice",
+              "structured_outputs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 2073.5,
+              "p75": 2855.75,
+              "p90": 3733.8,
+              "p99": 7904.209999999964
+            },
+            "throughput_last_30m": {
+              "p50": 60.5,
+              "p75": 45,
+              "p90": 37,
+              "p99": 21
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 2073.5,
+                  "p75": 2855.75,
+                  "p90": 3733.8,
+                  "p99": 7904.209999999964
+                },
+                "throughput": {
+                  "p50": 60.5,
+                  "p75": 45,
+                  "p90": 37,
+                  "p99": 21
+                },
+                "request_count": 1164
+              }
+            }
+          },
+          {
+            "name": "NextBit | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.000000125",
+              "completion": "0.00000034",
+              "input_cache_read": "0.000000075",
+              "discount": 0
+            },
+            "provider_name": "NextBit",
+            "tag": "nextbit/fp4",
+            "service_tier": null,
+            "quantization": "fp4",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "response_format",
+              "structured_outputs",
+              "repetition_penalty",
+              "seed",
+              "logprobs",
+              "top_logprobs",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 425,
+              "p75": 749,
+              "p90": 1156,
+              "p99": 3061.2400000000052
+            },
+            "throughput_last_30m": {
+              "p50": 110,
+              "p75": 82,
+              "p90": 60,
+              "p99": 28
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 425,
+                  "p75": 749,
+                  "p90": 1156,
+                  "p99": 3061.2400000000052
+                },
+                "throughput": {
+                  "p50": 110,
+                  "p75": 82,
+                  "p90": 60,
+                  "p99": 28
+                },
+                "request_count": 34239
+              }
+            }
+          },
+          {
+            "name": "ModelRun | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.000000125",
+              "completion": "0.00000034",
+              "input_cache_read": "0.000000075",
+              "discount": 0
+            },
+            "provider_name": "ModelRun",
+            "tag": "modelrun/fp4",
+            "service_tier": null,
+            "quantization": "fp4",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "presence_penalty",
+              "repetition_penalty",
+              "frequency_penalty",
+              "top_p",
+              "top_k",
+              "stop",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 271,
+              "p75": 332,
+              "p90": 459,
+              "p99": 1538.3600000000006
+            },
+            "throughput_last_30m": {
+              "p50": 142,
+              "p75": 114,
+              "p90": 87,
+              "p99": 37.91
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 271,
+                  "p75": 332,
+                  "p90": 459,
+                  "p99": 1538.3600000000006
+                },
+                "throughput": {
+                  "p50": 142,
+                  "p75": 114,
+                  "p90": 87,
+                  "p99": 37.91
+                },
+                "request_count": 68634
+              }
+            }
+          },
+          {
+            "name": "DeepInfra | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.000000135",
+              "completion": "0.00000051",
+              "input_cache_read": "0.000000075",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/turbo",
+            "service_tier": "priority",
+            "quantization": "fp4",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "structured_outputs",
+              "logit_bias",
+              "response_format",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": false,
+              "function": false
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 487.5,
+              "p75": 944,
+              "p90": 1518,
+              "p99": 3927.0500000000065
+            },
+            "throughput_last_30m": {
+              "p50": 57,
+              "p75": 37,
+              "p90": 26,
+              "p99": 14
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 487.5,
+                  "p75": 944,
+                  "p90": 1518,
+                  "p99": 3927.0500000000065
+                },
+                "throughput": {
+                  "p50": 57,
+                  "p75": 37,
+                  "p90": 26,
+                  "p99": 14
+                },
+                "request_count": 30324
+              }
+            }
+          },
+          {
+            "name": "Amazon Bedrock | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000014",
+              "completion": "0.0000004",
+              "discount": 0
+            },
+            "provider_name": "Amazon Bedrock",
+            "tag": "amazon-bedrock/us-east-2",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "top_k",
+              "stop",
+              "tools",
+              "tool_choice",
+              "response_format",
+              "structured_outputs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 604,
+              "p75": 791,
+              "p90": 1172.7000000000016,
+              "p99": 5143.520000000004
+            },
+            "throughput_last_30m": {
+              "p50": 126,
+              "p75": 100,
+              "p90": 72,
+              "p99": 29
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 604,
+                  "p75": 791,
+                  "p90": 1172.7000000000016,
+                  "p99": 5143.520000000004
+                },
+                "throughput": {
+                  "p50": 126,
+                  "p75": 100,
+                  "p90": 72,
+                  "p99": 29
+                },
+                "request_count": 46391
+              }
+            }
+          },
+          {
+            "name": "Crusoe | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000014",
+              "completion": "0.0000004",
+              "input_cache_read": "0.00000014",
+              "discount": 0
+            },
+            "provider_name": "Crusoe",
+            "tag": "crusoe",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 262141,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "seed",
+              "min_p",
+              "repetition_penalty",
+              "top_k",
+              "logit_bias",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 99.37369519832986,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 377,
+              "p75": 584.5,
+              "p90": 891.7999999999997,
+              "p99": 2144.0799999999863
+            },
+            "throughput_last_30m": {
+              "p50": 41,
+              "p75": 26,
+              "p90": 20,
+              "p99": 13
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 377,
+                  "p75": 584.5,
+                  "p90": 891.7999999999997,
+                  "p99": 2144.0799999999863
+                },
+                "throughput": {
+                  "p50": 41,
+                  "p75": 26,
+                  "p90": 20,
+                  "p99": 13
+                },
+                "request_count": 1007
+              }
+            }
+          },
+          {
+            "name": "Friendli | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000014",
+              "completion": "0.0000004",
+              "discount": 0
+            },
+            "provider_name": "Friendli",
+            "tag": "friendli",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 8192,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "seed",
+              "top_k",
+              "min_p",
+              "repetition_penalty",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": false,
+              "function": false
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 388,
+              "p75": 570,
+              "p90": 1384.7000000000016,
+              "p99": 10746.770000000008
+            },
+            "throughput_last_30m": {
+              "p50": 103,
+              "p75": 81,
+              "p90": 64,
+              "p99": 33
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 388,
+                  "p75": 570,
+                  "p90": 1384.7000000000016,
+                  "p99": 10746.770000000008
+                },
+                "throughput": {
+                  "p50": 103,
+                  "p75": 81,
+                  "p90": 64,
+                  "p99": 33
+                },
+                "request_count": 38127
+              }
+            }
+          },
+          {
+            "name": "Parasail | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000015",
+              "completion": "0.0000004",
+              "input_cache_read": "0.00000006",
+              "discount": 0
+            },
+            "provider_name": "Parasail",
+            "tag": "parasail/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "top_k",
+              "logit_bias",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": false,
+              "function": false
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 463,
+              "p75": 606,
+              "p90": 828,
+              "p99": 2353.560000000012
+            },
+            "throughput_last_30m": {
+              "p50": 70,
+              "p75": 58,
+              "p90": 47,
+              "p99": 23
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 463,
+                  "p75": 606,
+                  "p90": 828,
+                  "p99": 2353.560000000012
+                },
+                "throughput": {
+                  "p50": 70,
+                  "p75": 58,
+                  "p90": 47,
+                  "p99": 23
+                },
+                "request_count": 21739
+              }
+            }
+          },
+          {
+            "name": "DeepInfra | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000016",
+              "completion": "0.00000032",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8/flex",
+            "service_tier": "flex",
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "response_format",
+              "structured_outputs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 99.7566909975669,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 1302,
+              "p75": 1999.25,
+              "p90": 3119.7000000000016,
+              "p99": 7414.630000000001
+            },
+            "throughput_last_30m": {
+              "p50": 57,
+              "p75": 30,
+              "p90": 19,
+              "p99": 9
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 1302,
+                  "p75": 1999.25,
+                  "p90": 3119.7000000000016,
+                  "p99": 7414.630000000001
+                },
+                "throughput": {
+                  "p50": 57,
+                  "p75": 30,
+                  "p90": 19,
+                  "p99": 9
+                },
+                "request_count": 13434
+              }
+            }
+          },
+          {
+            "name": "PrimeIntellect | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.000000195",
+              "completion": "0.000000327",
+              "input_cache_read": "0.000000098",
+              "discount": 0
+            },
+            "provider_name": "PrimeIntellect",
+            "tag": "primeintellect/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "temperature",
+              "top_p",
+              "top_k",
+              "min_p",
+              "presence_penalty",
+              "frequency_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "max_tokens",
+              "max_completion_tokens",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 347,
+              "p75": 444,
+              "p90": 673,
+              "p99": 1528.7000000000025
+            },
+            "throughput_last_30m": {
+              "p50": 94,
+              "p75": 72,
+              "p90": 55,
+              "p99": 39
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 347,
+                  "p75": 444,
+                  "p90": 673,
+                  "p99": 1528.7000000000025
+                },
+                "throughput": {
+                  "p50": 94,
+                  "p75": 72,
+                  "p90": 55,
+                  "p99": 39
+                },
+                "request_count": 1859
+              }
+            }
+          },
+          {
+            "name": "AkashML | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 131072,
+            "pricing": {
+              "prompt": "0.0000002",
+              "completion": "0.000000335",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "AkashML",
+            "tag": "akashml/fp4",
+            "service_tier": null,
+            "quantization": "fp4",
+            "max_completion_tokens": 117964,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "temperature",
+              "top_p",
+              "top_k",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "max_tokens",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": false,
+              "function": false
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": null,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 406,
+              "p75": 537,
+              "p90": 763,
+              "p99": 1153.9000000000003
+            },
+            "throughput_last_30m": {
+              "p50": 53.5,
+              "p75": 49.5,
+              "p90": 44.2,
+              "p99": 39
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 406,
+                  "p75": 537,
+                  "p90": 763,
+                  "p99": 1153.9000000000003
+                },
+                "throughput": {
+                  "p50": 53.5,
+                  "p75": 49.5,
+                  "p90": 44.2,
+                  "p99": 39
+                },
+                "request_count": 111
+              }
+            }
+          },
+          {
+            "name": "DeepInfra | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000002",
+              "completion": "0.0000004",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 16384,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "tool_choice",
+              "tools",
+              "response_format",
+              "structured_outputs",
+              "logit_bias"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 99.93045897079277,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 743,
+              "p75": 1600,
+              "p90": 3106.7000000000003,
+              "p99": 7113.4200000000255
+            },
+            "throughput_last_30m": {
+              "p50": 39,
+              "p75": 21,
+              "p90": 14,
+              "p99": 7
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 743,
+                  "p75": 1600,
+                  "p90": 3106.7000000000003,
+                  "p99": 7113.4200000000255
+                },
+                "throughput": {
+                  "p50": 39,
+                  "p75": 21,
+                  "p90": 14,
+                  "p99": 7
+                },
+                "request_count": 4512
+              }
+            }
+          },
+          {
+            "name": "Inferact vLLM | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000002",
+              "completion": "0.00000055",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "Inferact vLLM",
+            "tag": "inferact-vllm/openrouter",
+            "service_tier": null,
+            "quantization": "nvfp4",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "frequency_penalty",
+              "max_tokens",
+              "presence_penalty",
+              "repetition_penalty",
+              "seed",
+              "stop",
+              "temperature",
+              "top_k",
+              "top_p",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 324,
+              "p75": 447,
+              "p90": 692,
+              "p99": 2450.720000000001
+            },
+            "throughput_last_30m": {
+              "p50": 186,
+              "p75": 139,
+              "p90": 97,
+              "p99": 32
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 324,
+                  "p75": 447,
+                  "p90": 692,
+                  "p99": 2450.720000000001
+                },
+                "throughput": {
+                  "p50": 186,
+                  "p75": 139,
+                  "p90": 97,
+                  "p99": 32
+                },
+                "request_count": 31936
+              }
+            }
+          },
+          {
+            "name": "DeepInfra | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.0000003",
+              "completion": "0.0000006",
+              "discount": 0
+            },
+            "provider_name": "DeepInfra",
+            "tag": "deepinfra/fp8/priority",
+            "service_tier": "priority",
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "stop",
+              "frequency_penalty",
+              "presence_penalty",
+              "repetition_penalty",
+              "top_k",
+              "seed",
+              "min_p",
+              "logit_bias",
+              "response_format",
+              "structured_outputs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 99.77777777777777,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 545.5,
+              "p75": 753,
+              "p90": 1200.9000000000005,
+              "p99": 3683.9900000000016
+            },
+            "throughput_last_30m": {
+              "p50": 45,
+              "p75": 32,
+              "p90": 22,
+              "p99": 8.909999999999997
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 545.5,
+                  "p75": 753,
+                  "p90": 1200.9000000000005,
+                  "p99": 3683.9900000000016
+                },
+                "throughput": {
+                  "p50": 45,
+                  "p75": 32,
+                  "p90": 22,
+                  "p99": 8.909999999999997
+                },
+                "request_count": 15966
+              }
+            }
+          },
+          {
+            "name": "Modal | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 131072,
+            "pricing": {
+              "prompt": "0.00000034",
+              "completion": "0.0000001",
+              "input_cache_read": "0.0000001",
+              "discount": 0
+            },
+            "provider_name": "Modal",
+            "tag": "modal",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 117964,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "temperature",
+              "top_p",
+              "top_k",
+              "stop",
+              "max_tokens",
+              "response_format",
+              "structured_outputs",
+              "tools",
+              "tool_choice",
+              "logprobs",
+              "top_logprobs"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": 0,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 273,
+              "p75": 403,
+              "p90": 549,
+              "p99": 1420.630000000001
+            },
+            "throughput_last_30m": {
+              "p50": 165,
+              "p75": 128,
+              "p90": 95,
+              "p99": 44
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 273,
+                  "p75": 403,
+                  "p90": 549,
+                  "p99": 1420.630000000001
+                },
+                "throughput": {
+                  "p50": 165,
+                  "p75": 128,
+                  "p90": 95,
+                  "p99": 44
+                },
+                "request_count": 14244
+              }
+            }
+          },
+          {
+            "name": "SambaNova | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 131072,
+            "pricing": {
+              "prompt": "0.00000038",
+              "completion": "0.00000115",
+              "discount": 0
+            },
+            "provider_name": "SambaNova",
+            "tag": "sambanova",
+            "service_tier": null,
+            "quantization": "unknown",
+            "max_completion_tokens": 117964,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "max_tokens",
+              "temperature",
+              "top_p",
+              "top_k",
+              "stop",
+              "tools",
+              "tool_choice"
+            ],
+            "supports_tool_choice": {
+              "none": false,
+              "auto": true,
+              "required": false,
+              "function": false
+            },
+            "status": -2,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": 100,
+            "uptime_last_1d": 92.54658385093167,
+            "supports_implicit_caching": false,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 1540,
+              "p75": 2228,
+              "p90": 3233.2000000000003,
+              "p99": 8618.559999999998
+            },
+            "throughput_last_30m": {
+              "p50": 100,
+              "p75": 69.25,
+              "p90": 20.7,
+              "p99": 10.17
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 1540,
+                  "p75": 2228,
+                  "p90": 3233.2000000000003,
+                  "p99": 8618.559999999998
+                },
+                "throughput": {
+                  "p50": 100,
+                  "p75": 69.25,
+                  "p90": 20.7,
+                  "p99": 10.17
+                },
+                "request_count": 25
+              }
+            }
+          },
+          {
+            "name": "SiliconFlow | google/gemma-4-31b-it-20260402",
+            "model_id": "google/gemma-4-31b-it",
+            "model_name": "Google: Gemma 4 31B",
+            "context_length": 262144,
+            "pricing": {
+              "prompt": "0.00000075",
+              "completion": "0.000001",
+              "input_cache_read": "0.00000025",
+              "discount": 0
+            },
+            "provider_name": "SiliconFlow",
+            "tag": "siliconflow/fp8",
+            "service_tier": null,
+            "quantization": "fp8",
+            "max_completion_tokens": 235929,
+            "max_prompt_tokens": null,
+            "supported_parameters": [
+              "reasoning",
+              "include_reasoning",
+              "temperature",
+              "top_p",
+              "top_k",
+              "frequency_penalty",
+              "max_tokens",
+              "response_format",
+              "structured_outputs",
+              "tool_choice",
+              "tools"
+            ],
+            "supports_tool_choice": {
+              "none": true,
+              "auto": true,
+              "required": true,
+              "function": true
+            },
+            "status": -2,
+            "uptime_last_30m": 100,
+            "uptime_last_5m": null,
+            "uptime_last_1d": 100,
+            "supports_implicit_caching": true,
+            "native_tools": {},
+            "supports_voice_cloning": false,
+            "supports_multiple_audio_references": false,
+            "supports_image_reference": false,
+            "supports_diarization": false,
+            "latency_last_30m": {
+              "p50": 2784,
+              "p75": 4261.25,
+              "p90": 7247.800000000001,
+              "p99": 18662.120000000003
+            },
+            "throughput_last_30m": {
+              "p50": 33,
+              "p75": 24,
+              "p90": 16.6,
+              "p99": 10.22
+            },
+            "perf_last_30m_by_workload": {
+              "text_generation": {
+                "latency": {
+                  "p50": 2784,
+                  "p75": 4261.25,
+                  "p90": 7247.800000000001,
+                  "p99": 18662.120000000003
+                },
+                "throughput": {
+                  "p50": 33,
+                  "p75": 24,
+                  "p90": 16.6,
+                  "p99": 10.22
+                },
+                "request_count": 158
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "summary": [
+    {
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | qwen/qwen3-vl-235b-a22b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.2,
+      "usd_per_m_out": 0.88,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "provider": "Parasail",
+      "endpoint_name": "Parasail | qwen/qwen3-vl-235b-a22b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.21,
+      "usd_per_m_out": 1.9,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | qwen/qwen3-vl-30b-a3b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.15,
+      "usd_per_m_out": 0.6,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "provider": "SiliconFlow",
+      "endpoint_name": "SiliconFlow | qwen/qwen3-vl-30b-a3b-instruct",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.29,
+      "usd_per_m_out": 1.0,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "provider": "Parasail",
+      "endpoint_name": "Parasail | qwen/qwen3-vl-8b-instruct",
+      "quantization": "bf16",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.25,
+      "usd_per_m_out": 0.75,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "OpenInference",
+      "endpoint_name": "OpenInference | google/gemma-4-31b-it-20260402",
+      "quantization": "bf16",
+      "context_length": 65536,
+      "status": 0,
+      "usd_per_m_in": 0.1,
+      "usd_per_m_out": 0.34,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "KT",
+      "endpoint_name": "KT | google/gemma-4-31b-it-20260402",
+      "quantization": "nvfp4",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.1,
+      "usd_per_m_out": 0.34,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "CoreWeave",
+      "endpoint_name": "CoreWeave | google/gemma-4-31b-it-20260402",
+      "quantization": "fp4",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.1,
+      "usd_per_m_out": 0.34,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Featherless",
+      "endpoint_name": "Featherless | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.108,
+      "usd_per_m_out": 0.324,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Inworld",
+      "endpoint_name": "Inworld | google/gemma-4-31b-it-20260402",
+      "quantization": "unknown",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.1105,
+      "usd_per_m_out": 0.323,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Chutes",
+      "endpoint_name": "Chutes | google/gemma-4-31b-it-20260402",
+      "quantization": "fp4",
+      "context_length": 131072,
+      "status": 0,
+      "usd_per_m_in": 0.12,
+      "usd_per_m_out": 0.37,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "NextBit",
+      "endpoint_name": "NextBit | google/gemma-4-31b-it-20260402",
+      "quantization": "fp4",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.125,
+      "usd_per_m_out": 0.34,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "ModelRun",
+      "endpoint_name": "ModelRun | google/gemma-4-31b-it-20260402",
+      "quantization": "fp4",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.125,
+      "usd_per_m_out": 0.34,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | google/gemma-4-31b-it-20260402",
+      "quantization": "fp4",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.135,
+      "usd_per_m_out": 0.51,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Amazon Bedrock",
+      "endpoint_name": "Amazon Bedrock | google/gemma-4-31b-it-20260402",
+      "quantization": "unknown",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.14,
+      "usd_per_m_out": 0.4,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Crusoe",
+      "endpoint_name": "Crusoe | google/gemma-4-31b-it-20260402",
+      "quantization": "unknown",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.14,
+      "usd_per_m_out": 0.4,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Friendli",
+      "endpoint_name": "Friendli | google/gemma-4-31b-it-20260402",
+      "quantization": "unknown",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.14,
+      "usd_per_m_out": 0.4,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Parasail",
+      "endpoint_name": "Parasail | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.15,
+      "usd_per_m_out": 0.4,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.16,
+      "usd_per_m_out": 0.32,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "PrimeIntellect",
+      "endpoint_name": "PrimeIntellect | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.195,
+      "usd_per_m_out": 0.327,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "AkashML",
+      "endpoint_name": "AkashML | google/gemma-4-31b-it-20260402",
+      "quantization": "fp4",
+      "context_length": 131072,
+      "status": 0,
+      "usd_per_m_in": 0.2,
+      "usd_per_m_out": 0.335,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.2,
+      "usd_per_m_out": 0.4,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Inferact vLLM",
+      "endpoint_name": "Inferact vLLM | google/gemma-4-31b-it-20260402",
+      "quantization": "nvfp4",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.2,
+      "usd_per_m_out": 0.55,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "DeepInfra",
+      "endpoint_name": "DeepInfra | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": 0,
+      "usd_per_m_in": 0.3,
+      "usd_per_m_out": 0.6,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "Modal",
+      "endpoint_name": "Modal | google/gemma-4-31b-it-20260402",
+      "quantization": "unknown",
+      "context_length": 131072,
+      "status": 0,
+      "usd_per_m_in": 0.34,
+      "usd_per_m_out": 0.1,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "SambaNova",
+      "endpoint_name": "SambaNova | google/gemma-4-31b-it-20260402",
+      "quantization": "unknown",
+      "context_length": 131072,
+      "status": -2,
+      "usd_per_m_in": 0.38,
+      "usd_per_m_out": 1.15,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "provider": "SiliconFlow",
+      "endpoint_name": "SiliconFlow | google/gemma-4-31b-it-20260402",
+      "quantization": "fp8",
+      "context_length": 262144,
+      "status": -2,
+      "usd_per_m_in": 0.75,
+      "usd_per_m_out": 1.0,
+      "usd_per_image": null,
+      "model_accepts_images": true
+    }
+  ]
+}
