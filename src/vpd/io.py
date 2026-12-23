@@ -52,6 +52,8 @@ def stage_args(description: str, extra=None) -> argparse.Namespace:
     ap.add_argument("--mock", action="store_true",
                     help="offline: built-in fixture items and fake responses, written to results/<run>_mock/")
     ap.add_argument("--yes", action="store_true", help="skip the cost confirmation prompt")
+    ap.add_argument("--out", default="", help="stages 4-6 only: write outputs to results/<OUT>/ "
+                    "(responses are still read from the run's own folder), e.g. pilot_reanalysis")
     if extra:
         extra(ap)
     return ap.parse_args()

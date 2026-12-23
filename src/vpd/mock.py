@@ -62,3 +62,13 @@ def mock_reply(req) -> str:
     if task == "box":
         return '{"bbox_2d": ' + ans + "}"
     return ans
+
+
+def mock_logprobs(req, text: str):
+    """Fake first-token alternatives for A7 in mock runs: the reply's first character on top."""
+    first = (text or "?")[0]
+    margin = 0.05 + 4 * _u("lp", req.model, req.provider, req.image_sha256, req.prompt)
+    top = [{"token": first, "logprob": -0.01}]
+    for i, alt in enumerate("abcd"):
+        top.append({"token": alt, "logprob": -0.01 - margin - i})
+    return top, top[0]["logprob"] - top[1]["logprob"]

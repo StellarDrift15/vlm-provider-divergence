@@ -12,6 +12,8 @@
 * Budget guards: a hard cap on new calls and on dollars. Dollars are taken from
   OpenRouter's reported cost when present (usage accounting), else estimated from
   the configured prices.
+* A7 asks the pinned provider for logprobs (require_parameters, no fallback); if the
+  provider refuses, the error is recorded and the item skipped.
 * Mock mode returns deterministic fake replies (mock.py) from a separate cache file.
 """
 
@@ -56,12 +58,16 @@ class Request:
     run_tag: str = ""
     est_usd: float = 0.0
     mock_answer: str | None = None   # mock mode only; never sent
+    top_logprobs: int = 0            # A7 only: > 0 asks for logprobs of the generated tokens
 
     def key_fields(self, mock: bool, seed: int) -> dict[str, Any]:
-        return {"model": self.model, "provider": self.provider, "image_sha256": self.image_sha256,
-                "image_format": self.image_format, "prompt": self.prompt,
-                "temperature": self.temperature, "max_tokens": self.max_tokens,
-                "repeat": self.repeat, "run_tag": self.run_tag, "seed": seed, "mock": mock}
+        k = {"model": self.model, "provider": self.provider, "image_sha256": self.image_sha256,
+             "image_format": self.image_format, "prompt": self.prompt,
+             "temperature": self.temperature, "max_tokens": self.max_tokens,
+             "repeat": self.repeat, "run_tag": self.run_tag, "seed": seed, "mock": mock}
+        if self.top_logprobs:        # only then, so every earlier cache key is unchanged
+            k["top_logprobs"] = self.top_logprobs
+        return k
 
 
 @dataclass
@@ -87,6 +93,8 @@ class Result:
     cache_key: str = ""
     cached: bool = False
     error: str | None = None
+    first_token_top: list[dict[str, Any]] | None = None   # A7: [{"token", "logprob"}, ...] for token 1
+    logprob_margin: float | None = None                   # A7: logprob(top1) - logprob(top2), token 1
 
     @property
     def ok(self) -> bool:
@@ -198,10 +206,11 @@ class Client:
                     image_format=req.image_format)
 
     def _mock(self, req: Request) -> Result:
-        from .mock import mock_reply
+        from .mock import mock_logprobs, mock_reply
 
         text = mock_reply(req)
-        return Result(text=text, model_served=req.model, provider_served=req.provider,
+        top, margin = mock_logprobs(req, text) if req.top_logprobs else (None, None)
+        return Result(text=text, first_token_top=top, logprob_margin=margin, model_served=req.model, provider_served=req.provider,
                       response_id="mock-" + self.key(req)[:16], finish_reason="stop",
                       utc_time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       latency_s=0.0, cost_usd=0.0, **self._base(req))
@@ -221,6 +230,11 @@ class Client:
             "provider": {"order": [req.provider], "allow_fallbacks": False},
             "usage": {"include": True},
         }
+        if req.top_logprobs:
+            # A7: the pinned provider must honour the parameters or fail; no other provider is tried.
+            body["logprobs"] = True
+            body["top_logprobs"] = req.top_logprobs
+            body["provider"]["require_parameters"] = True
         last_err = "unknown error"
         for attempt in range(self.max_retries):
             t0 = time.time()
@@ -251,7 +265,14 @@ class Client:
                     last_err = "empty completion"
                     time.sleep(min(2 ** attempt, 10))
                     continue
-                return Result(text=text, model_served=data.get("model"),
+                top, margin = None, None
+                if req.top_logprobs:
+                    top, margin = first_token_logprobs(choice)
+                    if top is None:
+                        return Result(text=text, error="logprobs requested but not returned",
+                                      **self._base(req))
+                return Result(text=text, model_served=data.get("model"), first_token_top=top,
+                              logprob_margin=margin,
                               provider_served=data.get("provider"), response_id=data.get("id"),
                               finish_reason=choice.get("finish_reason"),
                               utc_time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -261,6 +282,21 @@ class Client:
                 last_err = f"{type(e).__name__}: {e}"
                 time.sleep(min(2 ** attempt, 30))
         return Result(text="", error=last_err, **self._base(req))
+
+
+def first_token_logprobs(choice: dict[str, Any]) -> tuple[list[dict[str, Any]] | None, float | None]:
+    """Top-k alternatives for the first generated token and the top1 - top2 logprob margin."""
+    content = ((choice.get("logprobs") or {}).get("content")) or []
+    if not content:
+        return None, None
+    alts = content[0].get("top_logprobs") or [{"token": content[0].get("token"),
+                                                "logprob": content[0].get("logprob")}]
+    top = sorted(({"token": a.get("token"), "logprob": float(a["logprob"])} for a in alts
+                  if a.get("logprob") is not None), key=lambda a: -a["logprob"])
+    if not top:
+        return None, None
+    margin = top[0]["logprob"] - top[1]["logprob"] if len(top) > 1 else None
+    return top, margin
 
 
 def make_client(cfg: dict[str, Any], mock: bool) -> Client:

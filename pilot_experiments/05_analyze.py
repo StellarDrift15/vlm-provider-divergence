@@ -3,8 +3,9 @@
 
 import json
 
-from _common import setup
+from _common import ROOT, setup
 
+from vpd import stats
 from vpd.analysis import analyse
 from vpd.health import endpoint_health
 from vpd.io import read_jsonl, rel, stage_args
@@ -16,11 +17,36 @@ items = read_jsonl(paths["items"])
 canaries = read_jsonl(paths["canaries"]) if paths["canaries"].exists() else []
 g = cfg.get("gate", {})
 health = endpoint_health(scored)
-pair_models = cfg.get("analysis", {}).get("pair_models")
+an = cfg.get("analysis", {})
+pair_models = an.get("pair_models")
 summary = analyse(scored, items, canaries, n_boot=int(g.get("n_boot", 10_000)),
                   seed=int(cfg["run"]["seed"]), tost_margin=float(g.get("tost_margin", 0.02)),
-                  pair_models=pair_models, unusable={ep for ep, h in health.items() if not h["usable"]})
+                  pair_models=pair_models, unusable={ep for ep, h in health.items() if not h["usable"]},
+                  h3_margin_pooled=float(an.get("h3_margin_pooled", 0.01)),
+                  h3_margin_bench=float(an.get("h3_margin_bench", 0.02)))
 summary["health"] = health
+
+# Holm across the usable pairs, within each confirmatory hypothesis
+usable_pairs = {k: v for k, v in summary["pairs"].items() if not v["excluded_unusable_endpoint"]}
+for name, get in {"H1": lambda v: v["H1_excess_fine"]["p_one_sided"],
+                  "H2": lambda v: v["H2_provider_aligned_splits_fine"]["p_binom_one_sided_vs_1_3"],
+                  "H3": lambda v: v["H3_accuracy_tost_fine"]["p_tost"]}.items():
+    ps = {k: get(v) for k, v in usable_pairs.items() if get(v) == get(v)}
+    summary.setdefault("holm_across_pairs", {})[name] = stats.holm(ps) if ps else {}
+
+# Which sampling parameters each endpoint supports, from the latest endpoint snapshot
+snaps = sorted((ROOT / "data" / "endpoints").glob("*.json"))
+params = {}
+if snaps and not args.mock:
+    snap = json.loads(snaps[-1].read_text())
+    listed = {(slug, e.get("provider_name", "").lower()): e.get("supported_parameters", [])
+              for slug, v in snap.get("raw", {}).items() for e in v.get("data", {}).get("endpoints", [])}
+    for ep in summary["endpoints"]:
+        mk, prov = ep.split("@", 1)
+        sp = listed.get((cfg["models"].get(mk), prov.lower()))
+        params[ep] = {"snapshot": snaps[-1].name, "supported_parameters": sp,
+                      **({k: k in sp for k in ("seed", "logprobs", "top_logprobs")} if sp is not None else {})}
+summary["endpoint_parameters"] = params
 summary["spend_usd_reported"] = round(sum(r.get("cost_usd") or 0 for r in scored), 4)
 out = paths["results"] / "summary.json"
 out.write_text(json.dumps(summary, indent=2, default=str) + "\n")

@@ -31,14 +31,14 @@ def test_mock_pilot_end_to_end():
     res = ROOT / "results" / "pilot_mock"
     summary = json.loads((res / "summary.json").read_text())
     assert "large: ProvA vs ProvB" in summary["pairs"] and "mid: ProvA vs ProvC" in summary["pairs"]
-    h2 = summary["pairs"]["large: ProvA vs ProvB"]["H2_fine_minus_mmstar"]
+    h2 = summary["pairs"]["large: ProvA vs ProvB"]["pilot_H2_fine_minus_mmstar"]
     assert h2["diff"] == h2["diff"]  # MMStar pairs present, so H2 is defined
     assert (res / "GATE_REPORT.md").read_text().startswith("# Pilot gate:")
 
 
 def _row(ep, item, cond, rep, parsed, served=None):
     prov = ep.split("@", 1)[1]
-    return {"endpoint": ep, "item_id": item, "condition": cond, "repeat": rep, "parsed": parsed,
+    return {"endpoint": ep, "item_id": item, "condition": cond, "repeat": rep, "parsed": parsed, "text": parsed,
             "correct": True, "provider_requested": prov, "provider_served": served or prov, "error": None}
 
 

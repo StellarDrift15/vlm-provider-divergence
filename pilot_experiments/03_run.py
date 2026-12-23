@@ -3,6 +3,7 @@
 
     python pilot_experiments/03_run.py --condition A1
     python pilot_experiments/03_run.py --condition A6 --run-tag drift-20270115
+    python pilot_experiments/03_run.py --condition A2b --run-tag a2b-20270107   (>= 24 h after A2)
 
 Shows the number of uncached calls and an estimated cost, asks before spending,
 then writes every response (with provider served, usage and cost) to
@@ -24,16 +25,25 @@ from vpd.prompts import verify_all
 
 
 def extra(ap):
-    ap.add_argument("--condition", required=True, choices=["A1", "A2", "A3", "A4", "A5", "A6"])
-    ap.add_argument("--run-tag", default="", help="required for A6 (drift rerun)")
+    ap.add_argument("--condition", required=True, choices=["A1", "A2", "A2b", "A3", "A4", "A5", "A6", "A7"])
+    ap.add_argument("--run-tag", default="", help="required for A2b (day-apart repeat) and A6 (drift rerun)")
 
 
 args = stage_args(__doc__, extra)
+if args.out:
+    sys.exit("--out is for re-analysis (stages 4-6); 03_run.py always writes to the run's own folder")
 cfg, run, paths = setup(args)
 problems = verify_all()
 if problems:
     sys.exit("prompts differ from prompts/MANIFEST.json; run `make freeze` and record why:\n  "
              + "\n  ".join(problems))
+if args.condition == "A2b":
+    a2_file = paths["responses"] / "A2.jsonl"
+    problem = conditions.a2b_gap_problem(read_jsonl(a2_file) if a2_file.exists() else [])
+    if problem and args.mock:
+        print(f"[A2b] mock run: 24 h rule not enforced ({problem})")
+    elif problem:
+        sys.exit(f"A2b refused: {problem}")
 items = read_jsonl(paths["items"])
 canaries = read_jsonl(paths["canaries"]) if paths["canaries"].exists() else []
 reqs = conditions.build(cfg, args.condition, items, canaries, run, args.run_tag)

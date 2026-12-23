@@ -21,4 +21,9 @@ def setup(args):
         "results": results_dir(cfg, args.mock),
     }
     paths["responses"] = paths["results"] / "responses"
+    if getattr(args, "out", ""):
+        if args.out == run or "/" in args.out or args.out.startswith("."):
+            sys.exit(f"--out must name a different, plain folder under results/ (got {args.out!r})")
+        paths["results"] = ROOT / "results" / args.out
+        paths["results"].mkdir(parents=True, exist_ok=True)
     return cfg, run, paths

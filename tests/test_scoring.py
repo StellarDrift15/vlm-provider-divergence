@@ -46,5 +46,20 @@ def test_letter_and_canary():
 def test_agree():
     assert s.agree("box", [0, 0, 1, 1], [0, 0, 0.9, 0.9])
     assert not s.agree("box", [0, 0, 0.2, 0.2], [0.5, 0.5, 1, 1])
-    assert s.agree("box", None, None) and not s.agree("box", None, [0, 0, 1, 1])
+    assert s.agree("box", None, None, "no box", "No box.") and not s.agree("box", None, [0, 0, 1, 1], "?", "[0,0,1000,1000]")
     assert s.agree("mcq", "A", "A") and not s.agree("mcq", "A", "B")
+
+
+def test_agree_unparsed_compares_raw_text():
+    # 2.3: two different truncated replies disagree; two identical ones agree
+    a, b = "We are given:\n\n- ABCE is", "In a parallelogram, the diagon"
+    assert not s.agree("mcq", None, None, a, b)
+    assert s.agree("mcq", None, None, a, "  we are GIVEN: - abce is ")
+    assert not s.agree("mcq", "B", None, "B", a)          # parsed vs unparsed
+    assert s.normalize_raw("  ...Hello,   World!! ") == "hello, world"
+    assert s.normalize_raw("「答案」") == "答案"
+    try:
+        s.agree("mcq", None, None)
+        raise AssertionError("expected ValueError without raw texts")
+    except ValueError:
+        pass

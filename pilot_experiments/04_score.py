@@ -23,7 +23,8 @@ for f in sorted(paths["responses"].glob("*.jsonl")):
         rows.append({**{k: r.get(k) for k in ("endpoint", "item_id", "condition", "repeat", "run_tag",
                                                "provider_requested", "provider_served", "error",
                                                "prompt_tokens", "completion_tokens", "cost_usd",
-                                               "finish_reason", "image_sha256", "image_format")},
+                                               "finish_reason", "image_sha256", "image_format",
+                                               "utc_time", "latency_s", "logprob_margin", "first_token_top")},
                      "benchmark": it["benchmark"], "task": it["task"], "text": r["text"], **s})
 out = paths["results"] / "scored.jsonl"
 write_jsonl(out, rows)

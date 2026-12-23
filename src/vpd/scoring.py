@@ -17,12 +17,15 @@ Correctness (against the benchmark's own answers):
 Agreement between two replies on the same item (for disagreement rates):
 normalised text equality (ocr, vqa), numeric equality or normalised text (chart),
 IoU >= 0.5 between the two predicted boxes (box), same letter (mcq), same digits (canary).
+If either reply did not parse, the normalised raw texts are compared instead (main study;
+in the pilot two unparsed replies always counted as agreeing).
 """
 
 from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from typing import Any
 
 _ARTICLES = {"a", "an", "the"}
@@ -171,10 +174,32 @@ def score(item: dict[str, Any], pred: str, box_format: str = "rel1000") -> dict[
     raise ValueError(f"unknown task {task!r}")
 
 
-def agree(task: str, parsed_a: Any, parsed_b: Any) -> bool:
-    """Do two replies to the same item give the same answer?"""
+def normalize_raw(s: str | None) -> str:
+    """Raw reply text for comparing unparsed replies: lowercase, whitespace collapsed,
+    punctuation stripped at both ends."""
+    s = re.sub(r"\s+", " ", (s or "").lower()).strip()
+    while s and (unicodedata.category(s[0]).startswith("P") or s[0].isspace()):
+        s = s[1:]
+    while s and (unicodedata.category(s[-1]).startswith("P") or s[-1].isspace()):
+        s = s[:-1]
+    return s
+
+
+def _empty(parsed: Any) -> bool:
+    return parsed is None or parsed == "" or parsed == []
+
+
+def agree(task: str, parsed_a: Any, parsed_b: Any, text_a: str | None = None,
+          text_b: str | None = None) -> bool:
+    """Do two replies to the same item give the same answer?
+
+    If either reply did not parse (parsed answer empty or None), the normalised raw reply
+    texts are compared instead: two unparsed replies agree only if those texts are equal,
+    and an unparsed reply never agrees with a parsed one unless the texts match."""
+    if _empty(parsed_a) or _empty(parsed_b):
+        if text_a is None or text_b is None:
+            raise ValueError("agree() needs the raw reply texts when a reply did not parse")
+        return normalize_raw(text_a) == normalize_raw(text_b)
     if task == "box":
-        if parsed_a is None or parsed_b is None:
-            return parsed_a is None and parsed_b is None
         return iou(parsed_a, parsed_b) >= 0.5
     return parsed_a == parsed_b

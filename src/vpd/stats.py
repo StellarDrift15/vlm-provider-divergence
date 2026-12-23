@@ -120,8 +120,10 @@ def tost_equivalence(per_item: Sequence[float], margin: float, n_boot: int = 10_
     means = sorted(_resample_means(per_item, n_boot, seed))
     lo = means[int(math.floor(0.05 * (n_boot - 1)))]
     hi = means[int(math.ceil(0.95 * (n_boot - 1)))]
+    # bootstrap TOST p-value: the larger of the two one-sided tail shares beyond the margins
+    p = max(sum(1 for v in means if v >= margin), sum(1 for v in means if v <= -margin)) / n_boot
     return {"equivalent": (-margin < lo) and (hi < margin), "ci90_lo": lo, "ci90_hi": hi,
-            "margin": margin}
+            "margin": margin, "p_tost": max(p, 1 / n_boot)}
 
 
 def holm(pvals: dict[str, float]) -> dict[str, float]:
@@ -132,3 +134,53 @@ def holm(pvals: dict[str, float]) -> dict[str, float]:
         running = max(running, min(1.0, (m - i) * pvals[k]))
         out[k] = running
     return out
+
+
+def binom_test_greater(k: int, n: int, p0: float) -> float:
+    """Exact one-sided binomial p-value P(X >= k) for X ~ Binomial(n, p0)."""
+    if n == 0:
+        return float("nan")
+    if k <= 0:
+        return 1.0
+    return min(1.0, sum(math.comb(n, i) * p0 ** i * (1 - p0) ** (n - i) for i in range(k, n + 1)))
+
+
+def mean_ci(values: Sequence[float], n_boot: int = 10_000, seed: int = 1729,
+            alpha: float = 0.05) -> dict[str, float]:
+    """Mean with a percentile bootstrap CI over items."""
+    if not values:
+        return {"n": 0, "mean": float("nan"), "ci_lo": float("nan"), "ci_hi": float("nan")}
+    lo, hi = bootstrap_ci(lambda xs: sum(xs) / len(xs), list(values), n_boot, seed, alpha)
+    return {"n": len(values), "mean": sum(values) / len(values), "ci_lo": lo, "ci_hi": hi}
+
+
+def mann_whitney(x: Sequence[float], y: Sequence[float]) -> dict[str, float]:
+    """Mann-Whitney U test, two-sided, normal approximation with tie correction.
+    Returns U for x, the z score, the p-value and the medians."""
+    nx, ny = len(x), len(y)
+    if nx == 0 or ny == 0:
+        return {"n_x": nx, "n_y": ny, "u": float("nan"), "z": float("nan"), "p_two_sided": float("nan"),
+                "median_x": float("nan"), "median_y": float("nan")}
+    pooled = sorted([(v, 0) for v in x] + [(v, 1) for v in y])
+    ranks, ties, i = [0.0] * len(pooled), [], 0
+    while i < len(pooled):
+        j = i
+        while j + 1 < len(pooled) and pooled[j + 1][0] == pooled[i][0]:
+            j += 1
+        for k in range(i, j + 1):
+            ranks[k] = (i + j) / 2 + 1
+        ties.append(j - i + 1)
+        i = j + 1
+    rx = sum(r for r, (_, g) in zip(ranks, pooled) if g == 0)
+    u = rx - nx * (nx + 1) / 2
+    n = nx + ny
+    mu = nx * ny / 2
+    var = nx * ny / 12 * ((n + 1) - sum(t ** 3 - t for t in ties) / (n * (n - 1)))
+    z = (u - mu) / math.sqrt(var) if var > 0 else 0.0
+    p = math.erfc(abs(z) / math.sqrt(2))
+
+    def med(v):
+        s = sorted(v)
+        m = len(s) // 2
+        return s[m] if len(s) % 2 else (s[m - 1] + s[m]) / 2
+    return {"n_x": nx, "n_y": ny, "u": u, "z": z, "p_two_sided": p, "median_x": med(x), "median_y": med(y)}

@@ -16,6 +16,10 @@ from vpd.io import rel, stage_args
 
 args = stage_args(__doc__)
 cfg, run, paths = setup(args)
+if cfg["run"]["name"] != "pilot":
+    print(f"06_check_gate: skipped for run {cfg['run']['name']!r}: only the pilot has a go/no-go gate "
+          "(see its pre-registration). Results are in summary.json.")
+    sys.exit(0)
 g = cfg["gate"]
 excess_pp, easy = float(g["excess_pp"]), float(g["easy_canary_min"])
 
