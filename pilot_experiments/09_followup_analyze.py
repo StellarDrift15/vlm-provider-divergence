@@ -67,34 +67,38 @@ def test_j(cfg, mock, items, rows, n_boot, seed):
     f, main, text = cfg["followup"], earlier(cfg, mock, "image_run"), earlier(cfg, mock, "text_run")
     I = bare(items, lambda i: "context" in i)
     u = {v: fu.uncertainty(I, [r for r in rows if r["condition"] == c], int(f["min_draws"])) for v, c in (("image", "U1"), ("text", "U2"))}
-    sampler = {e["model_key"]: e["endpoint"] for e in fu.single_endpoints(cfg)}
-    get = {(c, e): fu.by_item(src, c, e) for src, cs in ((main, ("A1", "A2")), (text, ("T1", "T2")))
-           for c in cs for e in {x for pq in fu.provider_pairs(cfg) for x in pq}}
+    eps = {e["endpoint"]: e for e in fu.endpoints_for(cfg, "U1")}
+    pairs = [(p, q) for p, q in fu.provider_pairs(cfg) if p in eps]
+    get = {(c, e): fu.by_item(src, c, e) for src, cs in ((main, ("A1", "A2")), (text, ("T1", "T2"))) for c in cs for e in eps}
     jobs, keys = [], []
-    for p, q in fu.provider_pairs(cfg):
-        s = sampler[p.split("@")[0]]
+    for p, q in pairs:
         for b in ("chartqa", "textvqa"):
             sub = {i: it for i, it in I.items() if it["benchmark"] == b}
+            hosts = [e for e in (p, q) if fu.sampled(cfg, eps[e], {"benchmark": b})]
             ei, et = (fu.excess(sub, get[a, p], get[c, p], get[a, q], get[c, q]) for a, c in (("A1", "A2"), ("T1", "T2")))
-            jobs.append((ei, et, u["image"].get(s, {}), u["text"].get(s, {}), f["bins"], int(f["min_bin"]), n_boot, seed))
+            ui, ut = ([u[v].get(e, {}) for e in hosts] for v in ("image", "text"))
+            jobs.append((ei, et, ui, ut, f["bins"], int(f["min_bin"]), n_boot, seed))
             keys.append((name(p, q), b))
     out = {}
-    for (k, b), r in zip(keys, pool_map(fu.matched_test, jobs)):
+    for (k, b), r in zip(keys, pool_map(fu.image_effect, jobs)):
         out.setdefault(k, {})[b] = r
     unstable = {}
-    for m, s in sampler.items():
+    for s in eps:
         for v, (a, b) in (("image", ("A1", "A2")), ("text", ("T1", "T2"))):
             ids = [i for i in I if i in u[v].get(s, {}) and i in get[a, s] and i in get[b, s]]
             unstable[f"{s}, {v}"] = {"n": len(ids), "mean_u": sum(u[v][s][i] for i in ids) / len(ids) if ids else None,
                                      "r_with_own_change_at_temperature_0": fu.pearson(
                                          [u[v][s][i] for i in ids], [float(not _agree(I[i], get[a, s][i], get[b, s][i])) for i in ids])}
     bad = {e.split("@")[0] for e, h in endpoint_health(rows, conditions=None).items() if not h["usable"]}
-    hyp = {h: {fam: fu.holm_family({k: v["chartqa"].get(part) or {} for k, v in out.items()}, [m for m in ms if m not in bad])
-               for fam, ms in families(cfg).items()} for h, part in (("J-H1", "matched"), ("J-H2", "uncertain_minus_certain"))}
-    md = ["Image minus text at equal uncertainty, in points, with 95% CIs.", "",
-          "| pair | benchmark | n | raw | matched | uncertain minus certain |", "|---|---|---|---|---|---|"]
-    md += [f"| {k} | {b} | {r['n']} | {100 * r['raw']:+.1f} | {pct(r['matched'], 'diff')} | {pct(r['uncertain_minus_certain'], 'diff')} |"
-           for k, v in out.items() for b, r in v.items() if r["n"]]
+    ok = [m for m in cfg["analysis"]["confirmatory_models"] if m not in bad]
+    hyp = {h: fu.holm_family({k: v["chartqa"].get(part) or {} for k, v in out.items()}, ok)
+           for h, part in (("J-H1", "both"), ("J-H2", "uncertain_minus_certain"))}
+    md = ["Image minus text at equal uncertainty, in points, with 95% CIs. J-H1 needs both the matched and the",
+          "noise-corrected estimate to be above 0. TextVQA was sampled on one provider and is descriptive.", "",
+          "| pair | benchmark | n | raw | matched | noise-corrected | uncertain minus certain |", "|---|---|---|---|---|---|---|"]
+    md += [f"| {k} | {b} | {r['n']} | {100 * r['raw']:+.1f} | {pct(r['matched'], 'diff')} | {pct(r.get('noise_corrected'), 'diff')} | "
+           f"{pct(r['uncertain_minus_certain'], 'diff')} |" for k, v in out.items() for b, r in v.items() if r["n"]]
+    md += ["", *(f"{h}, {k}: {'supported' if x['supported'] else 'not supported'} (Holm p {x['holm_p']:.4f})" for h, t in hyp.items() for k, x in t.items())]
     return {"hypotheses_chartqa": hyp, "pairs": out, "uncertainty": unstable}, md
 
 

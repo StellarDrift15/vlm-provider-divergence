@@ -2,3 +2,4 @@ requests>=2.31
 pillow>=10.1
 datasets>=2.19
 pytest>=7
+numpy>=1.26

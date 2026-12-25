@@ -1,0 +1,16 @@
+400 simulated studies per world, 500 items, 300 resamples each, one-sided 5% test
+world                                excess img/text   u img/text   first draft*  two providers   noise-corrected   both needed
+null, mild gap in uncertainty           3.4 /  2.5   0.09 / 0.06            5%              6%                3%            3%
+null, big gap                           4.4 /  1.5   0.11 / 0.04            7%              6%                0%            0%
+null, big gap, near ties                3.9 /  1.3   0.11 / 0.04            7%              7%                2%            2%
+null, almost only images uncertain      4.7 /  1.5   0.14 / 0.04           10%              8%                0%            0%
+null, large provider shifts             5.6 /  1.8   0.04 / 0.01           42%             10%                1%            1%
+null, larger provider shifts            5.4 /  1.7   0.03 / 0.01           69%             42%                1%            1%
+null, wide margins, large shifts        5.5 /  0.8   0.05 / 0.01           69%             20%                0%            0%
+null, noisy repeats                     4.0 /  1.2   0.10 / 0.03           10%              4%                2%            2%
+null, 8-point gap in excess            10.2 /  1.0   0.10 / 0.01           49%             22%                0%            0%
+real, mild gap                          6.1 /  1.4   0.09 / 0.07           94%             95%               92%           92%
+real, no gap                            5.3 /  1.5   0.07 / 0.08           97%             97%               96%           96%
+real, smaller effect                    4.6 /  1.4   0.09 / 0.06           72%             73%               59%           59%
+real, big gap                           6.3 /  1.2   0.10 / 0.05           82%             84%               52%           52%
+* first draft: matching on u from one provider, with a bin edge at 0.2 in place of 0.3

@@ -7,7 +7,7 @@ below is sent. After the tag, only the Deviations section may change. This chang
 ## Why these tests
 
 The main study found a provider effect, and the text-only control found that part of it
-remains without images. An outside review of the results asked four questions this plan answers:
+remains without images. An AI-assisted review of the results raised the questions below.
 
 | test | question | type |
 |---|---|---|
@@ -15,9 +15,10 @@ remains without images. An outside review of the results asked four questions th
 | **B** | Does the effect appear between two endpoints of one company with different listed precision? | hypothesis |
 | **L** | Does the MMStar effect survive when replies are not cut off? | hypothesis |
 | **K** | How does switching provider compare with rewording the prompt? | estimate only |
-| **I** | Are the recorded disagreements real differences in meaning? | estimate only |
+| **M** | Do answers scored as different also differ in meaning, according to two AI judges? | exploratory |
+| **N** | Does the author, without seeing the providers, agree with the scoring? | optional check |
 
-J, B, L and K need paid calls. I uses saved replies.
+J, B, L, K and M need paid calls. N is free.
 
 ## What was already known when this was written
 
@@ -36,6 +37,23 @@ All replies of the main study and the text-only control had been collected and a
 - **B:** no reply from the second DeepInfra endpoint has been collected on the items B uses. Two
   test calls on pilot items are described under "Before freezing".
 - **K:** no reworded prompt has been sent.
+- **Right-to-wrong count:** already run on saved replies (`results/main/right_to_wrong.json`).
+  The change in correctness between providers exceeds each provider's own repeats by 1.8 points
+  for large, 2.0 for mid and 1.9 to 3.9 for the Gemma pairs. The paper reports these counts in
+  the main text, labelled exploratory. They are not a test in this plan.
+- **M and N:** the scored disagreements were known. No judge or author label had been collected.
+
+## Closest prior work
+
+- **The excess measure is not new.** Ning and Li (arXiv 2608.22856) also subtract same-state
+  repeat disagreement from cross-state disagreement, for retrieval systems. They average four
+  cross pairs per item; this study uses one. Higton, Tucker and Barrie (SocArXiv sr9hy) split
+  within-provider from between-provider variance for text. The paper will credit both.
+- **J:** Hoque, Ahon and Hakim (arXiv 2612.17862) compared a request typed into an image with the
+  same request as plain text. At a matched decision margin, 4-bit weights turned more safe
+  verdicts unsafe in the image version (matched odds ratio 1.62, one model). Their versions also
+  differ in wording. J therefore claims novelty only for hosting providers on standard
+  benchmarks, not for matching images and text on uncertainty in general.
 
 ## Common rules
 
@@ -59,27 +77,41 @@ All replies of the main study and the text-only control had been collected and a
 **Data.** The 500 ChartQA and 492 TextVQA items of the text-only control, with image and with
 text. Provider replies are reused: A1 and A2 (image), T1 and T2 (text).
 
-**New calls.** Ten replies per item and version at temperature 1, for large, mid and gemma, all
-on DeepInfra, the one provider that serves all three. Draw k (1 to 10) sends seed 2027 + k,
-because one fixed seed could return the same reply ten times. The study seed stays 2027.
+**New calls.** Ten replies per item and version at temperature 1. ChartQA is sampled on both
+providers of each Qwen pair. TextVQA is sampled on DeepInfra only and is descriptive. Gemma is not
+sampled. Draw k (1 to 10) sends seed 2027 + k, because one fixed seed could return the same reply
+ten times. The study seed stays 2027.
 
 | condition | what | calls |
 |---|---|---|
-| **U1** | image version | 29,760 |
-| **U2** | text version | 29,760 |
+| **U1** | image version | 29,840 |
+| **U2** | text version | 29,840 |
 
-**Uncertainty.** `u_i` is the share of the 45 pairs among the ten replies that disagree, by the
-main study's agreement rule. It is computed separately for each model, item and version. Items
-with fewer than 8 valid replies in either version are dropped.
+**Uncertainty.** `u` is the share of the 45 pairs among the ten replies that disagree, by the main
+study's agreement rule. It is computed for each provider, item and version. An item needs at least 8
+valid replies in both versions on every sampled provider. Otherwise it is dropped.
 
-**Matching.** `u` is cut into four fixed bins: 0; above 0 to 0.2; above 0.2 to 0.5; above 0.5.
-In each bin, take the mean image excess minus the mean text excess. The matched difference is
-the weighted mean over bins, where a bin's weight is the average of its share of image items
-and its share of text items. A bin with fewer than 10 items in either version is merged with
-the bin below it (the lowest bin merges upward). Merging is decided once on the full data. The
-bootstrap resamples items and keeps both versions of an item together.
+**Estimate 1, matched.** Each item's `u` is the mean over the sampled providers. It is cut into four
+fixed bins: 0; above 0 to 0.3; above 0.3 to 0.5; above 0.5. In each bin, take the mean image excess
+minus the mean text excess. The matched difference is the weighted mean over bins, where a bin's
+weight is the average of its share of image items and its share of text items. A bin with fewer than
+10 items in either version is merged with the bin below it (the lowest bin merges upward). Merging
+is decided once on the full data.
 
-- **J-H1:** on ChartQA, the matched image-minus-text excess is above 0 (two Qwen pairs).
+**Estimate 2, noise-corrected.** Ten draws measure `u` with noise, so items in the same bin can still
+differ in true uncertainty. Estimate 2 allows for that:
+
+- `slope = cov(excess, mean u) / cov(u on provider 1, u on provider 2)`, where each covariance is
+  taken within a version and then summed over the two versions. The draws of the two providers are
+  independent, so their noise does not flatten this slope.
+- `corrected difference = (mean image excess - mean text excess) - slope * (mean image u - mean text u)`
+
+It assumes a straight-line relation between uncertainty and excess. It needs both providers, so it
+exists for ChartQA only. Both bootstraps resample items and keep the versions of an item together.
+
+- **J-H1:** on ChartQA, the image-minus-text excess at equal uncertainty is above 0 (two Qwen
+  pairs). **Both estimates must be above 0:** the p-value is the larger of the two, and Holm is
+  applied to it.
 - **J-H2:** on ChartQA, items with `u > 0` have a larger excess than items with `u = 0`,
   averaged over the two versions (two Qwen pairs).
 
@@ -88,15 +120,30 @@ bootstrap resamples items and keeps both versions of an item together.
 | supported | at equal measured uncertainty, provider disagreement is larger with the image |
 | not supported | no evidence that images add disagreement beyond measured uncertainty |
 
-**Descriptive:** the same for TextVQA and for the ten Gemma pairs; excess by bin; the
+**Descriptive:** both estimates on their own; estimate 1 for TextVQA; excess by bin; the
 correlation of `u` with instability at temperature 0.
 
-**Power.** If matching leaves the standard error near its raw value (about 1.3 points for large
-and 1.4 for mid), a true difference of 3.5 points is detected about 85% of the time for large,
-and 3.1 points about 70% for mid, before Holm correction.
+**Why both estimates.** The rule was chosen by simulation (`scripts/sim_matched_uncertainty.py`,
+output in `prereg/followup_j_simulation.txt`). In nine made-up worlds where images change only
+uncertainty, a 5% test passed this often:
 
-**Limit.** `u` is measured on one provider of each pair, so it may fit that provider better.
-Matching on `u` does not match prompt length, wording or run day.
+| rule | false passes |
+|---|---|
+| estimate 1 with one provider sampled (first draft of this plan) | 5% to 69% |
+| estimate 1 with both providers sampled | 4% to 42% |
+| both estimates required | 0% to 3% |
+
+The simulation gives each item two possible answers and ideal draws, so real rates may differ.
+
+**Power.** This is lower than for estimate 1 alone. In the simulation, before Holm correction,
+requiring both estimates found a real difference in raw excess of 4 to 5 points 92% to 96% of the time when
+uncertainty differed little between the versions, one of about 3 points 59% of the time, and
+one of about 5 points 52% of the time when uncertainty differed a lot. For mid, estimate 1 alone has about 60% power after Holm
+correction for the 3.1 points seen earlier. A miss would therefore say little.
+
+**Limits.** Because `u` is noisy, matching may be incomplete, which would bias J-H1 upward. Estimate 2
+is meant to remove that bias, but only as far as its straight line holds. Matching on `u` does not
+match prompt length, wording or run day.
 
 ## B. One company, two listed precisions
 
@@ -108,8 +155,8 @@ replies of conditions K0 and K0b below.
 
 | condition | what | calls |
 |---|---|---|
-| **B1** | all items on `deepinfra/turbo`, in the same session as K0 | 2,400 |
-| **B2** | B1 again, 2.5 to 4 hours after B1 starts, in the same session as K0b | 2,400 |
+| **B1** | all items on `deepinfra/turbo`, mixed with K0 | 2,400 |
+| **B2** | B1 again, mixed with K0b, 2.5 to 4 hours later | 2,400 |
 
 - **B-H1:** mean excess between the two endpoints is above 0.
 - If B-H1 is not supported, a TOST at ±2 points decides whether the effect is called negligible.
@@ -122,9 +169,10 @@ detectable with 80% power is about 1.2 points.
 
 **Limit.** The two endpoints may differ in more than precision, such as software or hardware.
 Listed precision is self-reported. A positive result shows that two endpoints of one company
-differ. It does not show that precision is the reason. OpenRouter reports only the company that
-answered, not the endpoint. As a check, the share of replies billed at each endpoint's listed
-price is reported.
+differ. It does not show that precision is the reason: Hoque et al. found that random weight
+noise of the same size flipped about as many verdicts as 4-bit weights did. OpenRouter reports
+only the company that answered, not the endpoint. As a check, the share of replies billed at each
+endpoint's listed price is reported.
 
 ## L. MMStar without cut-off replies
 
@@ -145,8 +193,9 @@ brackets (`read_letter` in `src/vpd/followup.py`):
    a period, colon or closing bracket;
 3. otherwise the reply is unread.
 
-Under rule 1, "A" does not count when an ordinary lower-case word follows it ("the answer is A
-trapezoid").
+Under rule 1, "A" does not count when a lower-case word follows it ("the answer is A trapezoid"),
+unless that word is because, since, as, and, so, but, which, due, based or not ("the answer is A
+because ...").
 
 - **L-H1:** mean MMStar excess is above 0 (two Qwen pairs), on items where all four replies
   could be read.
@@ -157,7 +206,8 @@ change from the 32-token result, without a test. If more than 10% of a pair's it
 unread replies, L-H1 is called inconclusive for that pair.
 
 **Power.** The smallest effect detectable with 80% power is about 2.9 points for large and 3.5
-for mid, using the 32-token standard errors.
+for mid, using the 32-token standard errors. For mid, the 3.2 points seen earlier on uncut replies
+would be found only about 60% of the time after Holm correction, so a miss there would say little.
 
 ## K. Rewording as a yardstick
 
@@ -166,16 +216,20 @@ for mid, using the 32-token standard errors.
 | condition | what | calls |
 |---|---|---|
 | **K0** | original prompts | 7,200 |
-| **K1** | rewording 1, same session as K0 | 7,200 |
-| **K2** | rewording 2, same session as K0 | 7,200 |
+| **K1** | rewording 1 | 7,200 |
+| **K2** | rewording 2 | 7,200 |
 | **K0b** | original prompts again, 2.5 to 4 hours after K0 starts | 7,200 |
+
+K0, K1, K2 and B1 are sent as one stage (S1) in a single random order fixed by the study seed, so time
+of day cannot look like a rewording or endpoint effect. K0b and B2 are sent as a second stage (S2) in
+the same relative order.
 
 Only the instruction line changes. The question, image and required answer format stay the same.
 
 | task | original | rewording 1 | rewording 2 |
 |---|---|---|---|
 | OCRBench | Answer with the text only, no explanation. | Reply with only the text and no explanation. | Give just the text as your answer, without explaining. |
-| TextVQA | Answer the question using a single word or phrase. | Reply to the question with one word or a short phrase. | Use a single word or phrase as your answer to the question. |
+| TextVQA | Answer the question using a single word or phrase. | Reply to the question with one word or a phrase. | Use a single word or phrase as your answer to the question. |
 | ChartQA | Answer with a single word or number only. | Reply with one word or one number only. | Give only a single word or number as your answer. |
 | RefCOCO, first line | Locate the object described by: "{question}". | Find the object that matches this description: "{question}". | Identify where this object is in the image: "{question}". |
 
@@ -191,72 +245,102 @@ include 0 and lie within ±2 points. Otherwise the comparison is called unclear.
 
 **Limit.** Two rewordings do not represent all harmless rewordings. The yardstick subtracts one
 endpoint's own repeat noise, while the provider excess subtracts the mean of two. The provider
-replies are from 2026-12-23.
+replies are from 2026-12-23. Published paraphrase rates, such as 8-23% of answers in Zhang et al.
+(arXiv 2610.26805), are raw flips on multiple-choice pathology questions, so they are not
+compared with the noise-corrected excess here.
 
-## I. Checking disagreements by hand
+## M. Do the disagreements differ in meaning? (exploratory)
 
-**Sample.** Drawn with seed 2027 from A1 replies to OCRBench, TextVQA and ChartQA, where a pair's
-answers were scored as different: 100 from the two Qwen pairs (50 each) and 100 from the ten
-Gemma pairs (10 each). Another 40 are controls, scored as the same although the raw texts
-differ. No item appears twice. RefCOCO is left out because its rule is geometric.
+**Data.** Every pair of non-identical replies in A1 and A2 on OCRBench, TextVQA and ChartQA, both
+across providers (all 12 pairs) and within one provider's repeats. RefCOCO boxes and MMStar letters
+are left out. The same two texts on the same item are judged once: 1,350 text pairs.
 
-**Rating.** Two people rate all 240 separately. They see the image, the question and the two
-answers in random order. They do not see the provider, the model, the scoring or which rows are
-controls. Labels: *same meaning*, *different meaning*, *cannot tell*.
+**Judges.** GPT-6.1 Terra (OpenAI) and Mistral Large 4 (Mistral). Judges from Alibaba and Google are
+left out because they made the studied models, and Claude is left out because it helped build the
+study. Each judge labels all 1,350 text pairs once at temperature 0: 2,700 calls. OpenRouter does not
+list a temperature setting for GPT-6.1 Terra, so that judge may ignore it.
 
-**Reported:** Cohen's kappa; the share of scored disagreements that both raters call different,
-with a 95% interval, for Qwen and Gemma separately; the share of controls that both call the
-same. Rows on which the raters differ are discussed, and both the first and the agreed labels
-are published.
+**What a judge sees.** The question and the two replies in random order (`prompts/tasks/judge.txt`). It
+is not told the providers, whether the pair is a repeat, or the reference answer. It does not see the
+image. It answers SAME or DIFFERENT.
 
-If fewer than 80% of scored disagreements are real in either family, the paper gives the
-adjusted effect next to the headline number: the excess multiplied by the share that is real.
-This assumes that disagreements within a provider are real equally often.
+**Estimate.** Two replies count as different in meaning only if **both** judges say DIFFERENT. Identical
+replies count as the same. A pair without a readable label from both judges counts as not different, and
+the number of such pairs is reported. The excess is then recomputed with this rule, using the same formula
+and 95% CIs, per provider pair and benchmark, next to the excess under the main study's rule. Also
+reported: the share of scored disagreements that both judges call different, pairs called different that
+the main rule scored as the same, and the judges' agreement (percent and Cohen's kappa).
+
+**Limit.** No hypothesis is tested. Two language models can share the same mistakes. No independent
+person verified the labels, and the paper will say so.
+
+## N. Author check (optional)
+
+The author labels 50 A1 answer pairs as same meaning, different meaning or cannot tell, on a page that
+shows the image, the question and the two answers with the providers hidden. The sample is drawn once
+with the study seed: 44 scored disagreements (12 from each Qwen pair, 2 from each Gemma pair) and 6
+controls whose texts differ but were scored as the same (3 from each Qwen pair).
+
+The author labels before seeing any result of M. The analysis script of M refuses to run until the
+labels are in, unless it is told that the check was not done.
+
+Reported: the share of disagreements labelled different, with a 95% Wilson interval, for the Qwen and
+Gemma rows separately; the controls labelled the same; and how often the author and the judges agree. The
+paper calls this an author check, not an independent rating. If it is not done, the paper says so.
 
 ## Schedule and budget
 
-1. **Session 1:** K0, K1, K2, B1, L1.
-2. **Session 2,** starting 2.5 to 4 hours after session 1 starts: K0b, B2, L2.
-3. **Any time after the tag:** U1, U2 and the hand check.
+| order | stage | holds | when |
+|---|---|---|---|
+| 1 | **S1** | K0, K1, K2, B1 (mixed) | after the tag |
+| 2 | **L1** | L1 | after S1 |
+| 3 | **S2** | K0b, B2 (mixed) | 2.5 to 4 hours after S1 starts |
+| 4 | **L2** | L2 | 2.5 to 4 hours after L1 starts |
+| 5 | **U1**, then **U2** | J | any time after the tag |
+| 6 | **M** | M | any time after the tag |
 
-Target: data complete by 2027-01-10.
+N can be labelled any time after the tag, before M is analysed. Target: data complete by 2027-01-10.
 
-| test | calls | expected cost |
-|---|---|---|
-| J | 59,520 | about $4.10 |
-| K | 28,800 | about $2.40 |
-| B | 4,800 | about $0.25 |
-| L | 9,000 | about $2 (at most about $4.10) |
-| **total** | **102,120** | **about $9** |
+| test | calls | expected cost | if every reply used its full limit |
+|---|---|---|---|
+| J | 59,680 | about $4.30 | $6.40 |
+| K and B | 33,600 | about $2.65 | $3.85 |
+| L | 9,000 | about $2 | $4.10 |
+| M | 2,700 | about $1 | $5.35 |
+| **total** | **104,980** | **about $10** | **about $19.70** |
 
-Costs use the token counts of earlier runs and prices listed on 2026-12-25. If every reply used
-its full token limit, the total would be about $13.60. The author approves
-each paid stage. The guards of 60,000 new calls and $20 per stage apply.
+Expected costs use the token counts of earlier runs and prices listed on 2026-12-25. For M there is no
+earlier run, so its figure is a rough guess. The author approves each paid stage. The guards of 60,000 new
+calls and $20 apply to each stage separately. U1 and U2 are separate stages.
 
 ## Before freezing
 
-1. The author reads this and settles the open decisions below.
+1. The author reads this and settles the open decision below.
 2. Test calls: done 2026-12-25, $0.0001. Two pilot items, which are not used in B, were sent to
    `deepinfra/turbo`. It read both images correctly, returned no reasoning tokens and billed at
    its listed price. B stays in the plan.
-3. Code: done 2026-12-25. `src/vpd/followup.py`, `src/vpd/handcheck.py`, `configs/followup.toml`,
-   `pilot_experiments/09_followup_analyze.py` and `10_handcheck.py`, with tests and a mock run.
+3. Code: done 2026-12-25. `src/vpd/followup.py`, `src/vpd/judge.py`, `src/vpd/handcheck.py`,
+   `configs/followup.toml` and scripts `09` to `11` in `pilot_experiments/`, with tests and a mock run.
    `03_run.py` refuses a real run without the tag, without that day's endpoint snapshot, if an
    endpoint's listing no longer fits this plan, or if a repeat is too early.
-4. The eight reworded prompts are in `prompts/MANIFEST.json`. The existing prompts are
-   byte-identical, and the addition is recorded in the Deviations of the earlier plans. Every
-   new condition has its own run tag, so no saved reply is reused by mistake.
-5. Commit, then tag `vlm-prereg-followup`.
+4. The nine new prompts (eight rewordings and the judge prompt) are in `prompts/MANIFEST.json`. The
+   prompts of the earlier studies are byte-identical, and the additions are recorded in the Deviations
+   of the earlier plans. Every new condition has its own run tag, so no saved reply is reused by mistake.
+5. Judge test calls: one per judge on 2026-12-25, on a pilot item not used in M. GPT-6.1 Terra gave a
+   readable label ($0.0001). **Mistral Large 4 rejected the request**, because it does not support turning
+   reasoning off. No label came back. **Open:** its reasoning setting must be changed and tested again.
+6. Commit, then tag `vlm-prereg-followup`.
 
-**Open decisions for the author:**
+**Open decision for the author:**
 
-- **Who rates (I)?** Two people are needed. If the author is one of them, the paper will say so.
 - **Second repeat for K:** K0b also serves B. Dropping it for large and mid saves about $0.35, but
   would mean using older repeats as the noise floor. Recommended: keep it.
-- **Mentor feedback:** wait for it before freezing, or freeze now? Recommended: wait a few
-  days, because the plan cannot change after the tag.
 
 ## Not included
+
+A draft of this plan had two independent people check disagreements by hand. The author dropped it before
+freezing. M and N partly replace it, but no independent person has verified that scored disagreements are
+differences in meaning. The paper will list this as a limitation.
 
 Running a model ourselves (test A) needs its own plan once a GPU is confirmed. More models,
 longer answers, default routing and a repeat after several weeks are not planned here.

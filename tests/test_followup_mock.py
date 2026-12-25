@@ -1,4 +1,4 @@
-"""Follow-up tests J, B, L and K end to end with fake replies, next to mock earlier studies."""
+"""Follow-up tests J, B, L, K and M end to end with fake replies, next to mock earlier studies."""
 
 import json
 import os
@@ -40,9 +40,9 @@ def test_mock_end_to_end():
         for c in ("T1", "T2"):
             ok("03_run.py", "textonly", "--condition", c)
         ok("08_textonly_analyze.py", "textonly")
-        assert _run(ex + "03_run.py", "--condition", "K0", *flag["main"]).returncode != 0              # wrong config
+        assert _run(ex + "03_run.py", "--condition", "S1", *flag["main"]).returncode != 0              # wrong config
         assert _run(ex + "03_run.py", "--condition", "A1", *flag["followup"]).returncode != 0
-        for c in ("U1", "K0", "K1", "K2", "B1", "L1", "K0b", "B2", "L2"):
+        for c in ("U1", "S1", "L1", "S2", "L2"):
             ok("03_run.py", "followup", "--condition", c)
         early = _run(ex + "09_followup_analyze.py", "--test", "J", *flag["followup"])
         assert early.returncode != 0 and "U2 is incomplete" in early.stderr
@@ -52,12 +52,16 @@ def test_mock_end_to_end():
         res = ROOT / "results" / "futest_mock"
         J, B, L, K = (json.loads((res / f"{t}.json").read_text()) for t in "JBLK")
         qwen = {"large@ProvA vs ProvB", "mid@ProvA vs ProvC"}
-        assert set(J["pairs"]) == set(L["pairs"]) and len(J["pairs"]) == 5 and qwen < set(J["pairs"])
-        assert all(v["chartqa"]["n"] > 0 for v in J["pairs"].values())
+        assert set(J["pairs"]) == qwen < set(L["pairs"]) and len(L["pairs"]) == 5
+        assert all(v["chartqa"]["n"] > 0 and "both" in v["chartqa"] and "both" not in v["textvqa"] for v in J["pairs"].values())
         assert B["endpoints"] == ["gemma@ProvA", "gemma@ProvA/turbo"] and B["excess"]["n"] > 0
         assert set(L["L-H1"]["confirmatory"]) == qwen and all(v["lost_to_unread"] == 0 for v in L["pairs"].values())
         assert len(K["pairs"]) == 4 and all(v["reword_excess"]["n"] > 0 for v in K["pairs"].values())
         assert all((res / f"{t}.md").read_text().startswith("# Follow-up test") for t in "JBLK")
+        ok("11_judge.py", "followup", "run")
+        assert _run(ex + "11_judge.py", "analyze", *flag["followup"]).returncode != 0        # author check not done yet
+        ok("11_judge.py", "followup", "analyze", "--no-author-check")
+        assert len(json.loads((res / "M.json").read_text())["pairs"]) == 5
     finally:
         for p in cfgs.values():
             p.unlink(missing_ok=True)

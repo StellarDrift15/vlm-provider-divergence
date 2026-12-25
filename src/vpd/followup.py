@@ -6,8 +6,10 @@ B1  the Gemma part of K0 on the same company's second endpoint           B2   th
 L1  MMStar on the nine paired endpoints with a 512-token limit           L2   the same again
 U1  ten temperature-1 draws per item with the image                      U2   with text instead
 
-K0b, B2 and L2 are repeat 1 and start 2.5 to 4 h after K0, B1 and L1. Every condition has its
-own run tag, so no reply of an earlier study can be reused by mistake. J compares provider
+Requests are sent in stages. S1 holds K0, K1, K2 and B1 in one random order, and S2 holds K0b and
+B2 in the same relative order, so time of day cannot look like a rewording or endpoint effect.
+L1, L2, U1 and U2 are stages of their own. S2 and L2 are repeat 1 and start 2.5 to 4 h after S1
+and L1. Every condition has its own run tag, so no reply of an earlier study can be reused by mistake. J compares provider
 replies that already exist (A1/A2 and T1/T2) at equal uncertainty.
 """
 
@@ -23,6 +25,8 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from . import prompts, stats
 from . import textonly as tx
 from .analysis import _agree, _index
@@ -34,7 +38,8 @@ from .scoring import score
 
 CONDITIONS = ("K0", "K1", "K2", "K0b", "B1", "B2", "L1", "L2", "U1", "U2")
 REPEAT_OF = {"K0b": "K0", "B2": "B1", "L2": "L1"}
-SAME_SESSION = {"K1": "K0", "K2": "K0", "B1": "K0", "B2": "K0b"}
+STAGES = {"S1": ("K0", "K1", "K2", "B1"), "S2": ("K0b", "B2"), "L1": ("L1",), "L2": ("L2",), "U1": ("U1",), "U2": ("U2",)}
+REPEAT_STAGE = {"S2": "S1", "L2": "L1"}
 NEEDS = {"J": ("U1", "U2"), "B": ("K0", "K0b", "B1", "B2"), "L": ("L1", "L2"), "K": ("K0", "K1", "K2", "K0b")}
 TAG = "vlm-prereg-followup"
 PREREG = "prereg/prereg_followup.md"
@@ -78,6 +83,8 @@ def provider_pairs(cfg: dict[str, Any]) -> list[tuple[str, str]]:
 def endpoints_for(cfg: dict[str, Any], condition: str) -> list[dict[str, Any]]:
     if condition[0] == "L":
         return endpoint_list(cfg)
+    if condition[0] == "U":
+        return [e for e in endpoint_list(cfg) if e["model_key"] in cfg["analysis"]["confirmatory_models"]]
     return [second_endpoint(cfg)] if condition[0] == "B" else single_endpoints(cfg)
 
 
@@ -85,6 +92,11 @@ def items_for(condition: str, items: list[dict[str, Any]]) -> list[dict[str, Any
     if condition[0] == "U":
         return [i for i in items if "context" in i]
     return [i for i in items if (i["benchmark"] == "mmstar" if condition[0] == "L" else i["benchmark"] in FINE)]
+
+
+def sampled(cfg: dict[str, Any], ep: dict[str, Any], item: dict[str, Any]) -> bool:
+    """J draws ChartQA on both providers of a Qwen pair, and TextVQA (descriptive) on one."""
+    return item["benchmark"] == "chartqa" or ep["endpoint"] in {e["endpoint"] for e in single_endpoints(cfg)}
 
 
 def render_prompt(item: dict[str, Any], condition: str) -> str:
@@ -103,6 +115,8 @@ def build(cfg: dict[str, Any], condition: str, items: list[dict[str, Any]]) -> l
     for ep in endpoints_for(cfg, condition):
         pin, pout = price(cfg, ep["endpoint"])
         for it in items_for(condition, items):
+            if condition[0] == "U" and not sampled(cfg, ep, it):
+                continue
             prompt = render_prompt(it, condition)
             mt = int(f["mcq_max_tokens"] if condition[0] == "L" else cfg["run"]["max_tokens"][it["task"]])
             if condition == "U2":
@@ -122,38 +136,44 @@ def build(cfg: dict[str, Any], condition: str, items: list[dict[str, Any]]) -> l
     return reqs
 
 
+def build_stage(cfg: dict[str, Any], stage: str, items: list[dict[str, Any]]) -> list[Request]:
+    """All requests of a stage in sending order."""
+    reqs = [r for c in STAGES[stage] for r in build(cfg, c, items)]
+    if stage not in ("S1", "S2"):
+        return reqs
+    s1 = reqs if stage == "S1" else [r for c in STAGES["S1"] for r in build(cfg, c, items)]
+    keys = [(r.condition, r.endpoint, r.item_id) for r in s1]
+    random.Random(int(cfg["run"]["seed"])).shuffle(keys)
+    place = {k: n for n, k in enumerate(keys)}
+    return sorted(reqs, key=lambda r: place[REPEAT_OF.get(r.condition, r.condition), r.endpoint, r.item_id])
+
+
 # ------------------------------------------------------------------------- checks before spending
-def timing_problems(cfg: dict[str, Any], condition: str, times: dict[str, list[datetime]],
+def timing_problems(cfg: dict[str, Any], stage: str, times: dict[str, list[datetime]],
                     now: datetime) -> tuple[list[str], list[str]]:
-    """(reasons to refuse, notes). `times` holds the reply times so far, by condition."""
+    """(reasons to refuse, notes). `times` holds the reply times so far, by stage."""
     lo, hi = (timedelta(hours=h) for h in cfg["followup"]["gap_hours"])
     stop, notes = [], []
-    if times.get(condition):
-        if now - min(times[condition]) > timedelta(hours=24):
-            notes.append("more than 24 h since this condition started: a retry now needs a Deviations entry")
+    if times.get(stage):
+        if now - min(times[stage]) > timedelta(hours=24):
+            notes.append("more than 24 h since this stage started: a retry now needs a Deviations entry")
         return stop, notes
-    if (first := REPEAT_OF.get(condition)):
+    if (first := REPEAT_STAGE.get(stage)):
         if not times.get(first):
             stop.append(f"no {first} replies yet: run {first} first")
         elif now - min(times[first]) < lo:
-            stop.append(f"{condition} may start at {(min(times[first]) + lo).isoformat(timespec='seconds')} "
+            stop.append(f"{stage} may start at {(min(times[first]) + lo).isoformat(timespec='seconds')} "
                         f"({lo.total_seconds() / 3600:g} h after {first} started)")
         elif now - min(times[first]) > hi:
-            notes.append(f"{first} started more than {hi.total_seconds() / 3600:g} h ago: starting {condition} "
+            notes.append(f"{first} started more than {hi.total_seconds() / 3600:g} h ago: starting {stage} "
                          "now needs a Deviations entry")
-    if (base := SAME_SESSION.get(condition)):
-        if not times.get(base):
-            stop.append(f"no {base} replies yet: {condition} belongs to the same session, so run {base} first")
-        elif now - min(times[base]) > lo:
-            notes.append(f"{base} started more than {lo.total_seconds() / 3600:g} h ago: {condition} is no longer "
-                         "in the same session and needs a Deviations entry")
     return stop, notes
 
 
-def listing_problems(cfg: dict[str, Any], condition: str, snap: dict[str, Any]) -> list[str]:
-    """Every endpoint the condition uses must be listed, with the precision B's design assumes."""
+def listing_problems(cfg: dict[str, Any], stage: str, snap: dict[str, Any]) -> list[str]:
+    """Every endpoint the stage uses must be listed, with the precision B's design assumes."""
     out = []
-    for ep in endpoints_for(cfg, condition):
+    for ep in {e["endpoint"]: e for c in STAGES[stage] for e in endpoints_for(cfg, c)}.values():
         rows = [e for e in ((snap["raw"].get(ep["model"]) or {}).get("data") or {}).get("endpoints") or []
                 if (e.get("tag") == ep["tag"] if ep["tag"]
                     else str(e.get("provider_name", "")).lower() == ep["provider"].lower())]
@@ -165,16 +185,17 @@ def listing_problems(cfg: dict[str, Any], condition: str, snap: dict[str, Any]) 
     return out
 
 
-def preflight(cfg: dict[str, Any], condition: str, responses: Path, mock: bool) -> tuple[list[str], list[str]]:
+def preflight(cfg: dict[str, Any], stage: str, responses: Path, mock: bool) -> tuple[list[str], list[str]]:
     if mock:
         return [], []
     now = datetime.now(timezone.utc)
-    stop, notes = timing_problems(cfg, condition, {c: tx._times(responses / f"{c}.jsonl") for c in CONDITIONS}, now)
+    stop, notes = timing_problems(cfg, stage, {s: [t for c in cs for t in tx._times(responses / f"{c}.jsonl")]
+                                               for s, cs in STAGES.items()}, now)
     if (p := tx.prereg_problem(PREREG, TAG)):
         stop.append(p)
     snap = DATA / "endpoints" / f"{now:%Y-%m-%d}.json"
     if snap.exists():
-        stop += listing_problems(cfg, condition, json.loads(snap.read_text()))
+        stop += listing_problems(cfg, stage, json.loads(snap.read_text()))
     else:
         stop.append(f"no endpoint snapshot for {now:%Y-%m-%d} (UTC): run pilot_experiments/00_snapshot_endpoints.py "
                     "--config configs/main.toml (free; the main config lists every model)")
@@ -183,7 +204,7 @@ def preflight(cfg: dict[str, Any], condition: str, responses: Path, mock: bool) 
 
 # ------------------------------------------------------------------------- scoring
 # "A" can be a word, so it is not read as an answer when an ordinary lower-case word follows it.
-_L = r"(?:[BCD]\b|A\b(?!\s+(?!(?:because|since|as|and)\b)[a-z]))"
+_L = r"(?:[BCD]\b|A\b(?!\s+(?!(?:because|since|as|and|so|but|which|due|based|not)\b)[a-z]))"
 _STATED = re.compile(r"(?i:\b(?:answer|option|choice)\s*(?:is|:)\s*:?\s*(?:(?:option|choice)\s+)?)[(\[]?(" + _L + ")"
                      r"|\\boxed\{\s*(?:\\text\{\s*)?[(\[]?([A-D])\b")
 _LINE = re.compile(r"^[(\[]?([A-D])(?:[.:)\]]|\s*$)")
@@ -312,6 +333,52 @@ def matched_test(image: dict[str, float], text: dict[str, float], u_image: dict[
             "raw": mean([image[i] - text[i] for i in ids]),
             "by_bin": {v: {str(g): {"n": sum(r[c] == g for r in rows), "excess": mean([r[c - 1] for r in rows if r[c] == g])}
                            for g in sorted(set(m))} for v, c in (("image", 1), ("text", 4))}}
+
+
+def noise_corrected(image: dict[str, float], text: dict[str, float], u_image: list[dict[str, float]],
+                    u_text: list[dict[str, float]], n_boot: int, seed: int) -> dict[str, Any]:
+    """Image minus text after a straight-line adjustment for uncertainty that allows for noise in u.
+
+    u is an unbiased but noisy measure. The slope of excess on u is estimated within each version as
+    cov(excess, u) / cov(u on one provider, u on the other): noise in the two providers' draws is
+    independent, so it does not flatten the slope the way it does in bins."""
+    ids = sorted(set(image) & set(text) & set(u_image[0]) & set(u_image[1]) & set(u_text[0]) & set(u_text[1]))
+    if not ids:
+        return {"n": 0, "diff": None, "p_one_sided": None}
+    n = len(ids)
+    v = [[np.array([d[i] for i in ids], float) for d in (e, *u)] for e, u in ((image, u_image), (text, u_text))]
+    cols = np.stack([c for e, a, b in v for c in (e, a, b, e * (a + b) / 2, a * b)], axis=1)
+    rng = np.random.default_rng(seed)
+    means = np.stack([cols.mean(0)] + [cols[rng.integers(0, n, n)].mean(0) for _ in range(n_boot)])
+    (ei, ai, bi, xi, yi), (et, at, bt, xt, yt) = means[:, :5].T, means[:, 5:].T
+    num = xi - ei * (ai + bi) / 2 + xt - et * (at + bt) / 2
+    den = yi - ai * bi + yt - at * bt
+    ok = den > 1e-12
+    slope = np.where(ok, num / np.where(ok, den, 1), np.nan)
+    d = ei - et - slope * ((ai + bi) - (at + bt)) / 2
+    b = np.sort(d[1:][ok[1:]])
+    if not ok[0] or not len(b):
+        return {"n": n, "diff": None, "p_one_sided": None}
+    return {"n": n, "diff": float(d[0]), "slope": float(slope[0]), "ci_lo": float(b[int(math.floor(.025 * (len(b) - 1)))]),
+            "ci_hi": float(b[int(math.ceil(.975 * (len(b) - 1)))]),
+            "p_one_sided": max(float((b <= 0).mean()), 1 / len(b)), "undefined_resamples": int(n_boot - len(b))}
+
+
+def mean_u(us: list[dict[str, float]]) -> dict[str, float]:
+    """Mean uncertainty over the sampled providers, for items measured on all of them."""
+    return {i: sum(u[i] for u in us) / len(us) for i in us[0] if all(i in u for u in us)}
+
+
+def image_effect(image, text, u_image: list[dict[str, float]], u_text: list[dict[str, float]], edges: list[float],
+                 least: int, n_boot: int, seed: int) -> dict[str, Any]:
+    """The matched test, plus the noise-corrected one when both providers were sampled. J-H1 needs
+    both, so its p-value is the larger of the two."""
+    r = matched_test(image, text, mean_u(u_image), mean_u(u_text), edges, least, n_boot, seed)
+    if r["n"] and len(u_image) == 2:
+        c = r["noise_corrected"] = noise_corrected(image, text, u_image, u_text, n_boot, seed)
+        ps = (r["matched"]["p_one_sided"], c["p_one_sided"])
+        r["both"] = {"p_one_sided": None if None in ps else max(ps)}
+    return r
 
 
 def pearson(x: list[float], y: list[float]) -> float | None:

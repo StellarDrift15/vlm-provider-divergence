@@ -21,18 +21,33 @@ box = 64
 [followup]
 image_run = "main"         # items, and the provider replies A1/A2
 text_run = "textonly"      # text versions, and the provider replies T1/T2
-provider = "DeepInfra"     # serves all three models: J sampling, K and B
+provider = "DeepInfra"     # serves all three models: K, B and the TextVQA part of J
 second_tag = "deepinfra/turbo"      # B: DeepInfra's second Gemma endpoint
 listed = { "deepinfra/fp8" = "fp8", "deepinfra/turbo" = "fp4" }   # B stops if the listing changes
 mcq_max_tokens = 512       # L
 draws = 10                 # J: draw k sends seed 2027 + k
 draw_temperature = 1.0     # J
 min_draws = 8              # J: fewer valid draws in either version drops the item
-bins = [0.0, 0.2, 0.5]     # J: u = 0; (0, 0.2]; (0.2, 0.5]; above 0.5
+bins = [0.0, 0.3, 0.5]     # J: u = 0; (0, 0.3]; (0.3, 0.5]; above 0.5
 min_bin = 10               # J: smaller bins are merged with the bin below
 margin = 0.02              # B: TOST; K: "about as many"
 max_unread = 0.10          # L: more items lost than this = inconclusive
-gap_hours = [2.5, 4.0]     # K0b after K0, B2 after B1, L2 after L1
+gap_hours = [2.5, 4.0]     # S2 after S1, L2 after L1
+
+# M: two judges from outside the Qwen and Gemma families. Claude is left out because it helped
+# build the study. Prices and tags from the 2026-12-25 public list.
+[judge]
+max_tokens = 512
+[judge.models.terra]
+model = "openai/gpt-6.1-terra"
+provider = "OpenAI"
+tag = "openai"
+extra = { reasoning = { effort = "low" } }
+[judge.models.mistral]
+model = "mistralai/mistral-large-4-0"
+provider = "Mistral"
+tag = "mistral/zdr"
+extra = { reasoning = { enabled = false } }
 
 [models]
 large = "qwen/qwen3-vl-235b-a22b-instruct"
@@ -58,6 +73,8 @@ gemma = ["Featherless", "Parasail", "DeepInfra", "PrimeIntellect", "SiliconFlow"
 reasoning = { enabled = false }
 
 [prices]
+"terra@OpenAI" = { in = 1.0, out = 5.0 }
+"mistral@Mistral" = { in = 0.70, out = 2.10 }
 "gemma@DeepInfra/turbo" = { in = 0.135, out = 0.51 }   # 2026-12-25 listing
 "large@Parasail" = { in = 0.21, out = 1.90 }
 "large@DeepInfra" = { in = 0.20, out = 0.88 }

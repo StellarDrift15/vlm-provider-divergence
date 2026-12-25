@@ -1,2 +1,2 @@
 {question}
-Reply to the question with one word or a short phrase.
+Reply to the question with one word or a phrase.

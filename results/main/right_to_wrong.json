@@ -1,0 +1,410 @@
+{
+ "large@DeepInfra vs Parasail": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 1.33,
+   "wrong_at_first_right_at_second": 1.04,
+   "own_repeat_changes": [
+    0.62,
+    0.62
+   ],
+   "excess": {
+    "pts": 1.75,
+    "ci": [
+     1.23,
+     2.29
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 22,
+    "right_at_second_only": 17
+   },
+   "scored_disagreements": {
+    "n": 144,
+    "one_right": 36.1,
+    "both_wrong": 39.6,
+    "both_right": 24.3
+   }
+  },
+  "without refcoco": {
+   "n": 131,
+   "one_right": 34.4,
+   "both_wrong": 40.5,
+   "both_right": 25.2
+  }
+ },
+ "mid@DeepInfra vs SiliconFlow": {
+  "fine-grained": {
+   "n": 2383,
+   "right_at_first_wrong_at_second": 1.64,
+   "wrong_at_first_right_at_second": 1.64,
+   "own_repeat_changes": [
+    0.97,
+    1.59
+   ],
+   "excess": {
+    "pts": 1.99,
+    "ci": [
+     1.38,
+     2.69
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 25,
+    "right_at_second_only": 22
+   },
+   "scored_disagreements": {
+    "n": 159,
+    "one_right": 46.5,
+    "both_wrong": 31.4,
+    "both_right": 22.0
+   }
+  },
+  "without refcoco": {
+   "n": 149,
+   "one_right": 43.0,
+   "both_wrong": 33.6,
+   "both_right": 23.5
+  }
+ },
+ "gemma@DeepInfra vs Featherless": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 1.71,
+   "wrong_at_first_right_at_second": 1.54,
+   "own_repeat_changes": [
+    0.12,
+    0.29
+   ],
+   "excess": {
+    "pts": 3.04,
+    "ci": [
+     2.35,
+     3.73
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 39,
+    "right_at_second_only": 36
+   },
+   "scored_disagreements": {
+    "n": 197,
+    "one_right": 37.1,
+    "both_wrong": 51.8,
+    "both_right": 11.2
+   }
+  },
+  "without refcoco": {
+   "n": 182,
+   "one_right": 33.0,
+   "both_wrong": 54.9,
+   "both_right": 12.1
+  }
+ },
+ "gemma@DeepInfra vs Parasail": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 1.33,
+   "wrong_at_first_right_at_second": 0.79,
+   "own_repeat_changes": [
+    0.12,
+    0.29
+   ],
+   "excess": {
+    "pts": 1.92,
+    "ci": [
+     1.38,
+     2.5
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 29,
+    "right_at_second_only": 19
+   },
+   "scored_disagreements": {
+    "n": 140,
+    "one_right": 34.3,
+    "both_wrong": 52.1,
+    "both_right": 13.6
+   }
+  },
+  "without refcoco": {
+   "n": 128,
+   "one_right": 30.5,
+   "both_wrong": 54.7,
+   "both_right": 14.8
+  }
+ },
+ "gemma@DeepInfra vs PrimeIntellect": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 2.21,
+   "wrong_at_first_right_at_second": 0.71,
+   "own_repeat_changes": [
+    0.12,
+    1.04
+   ],
+   "excess": {
+    "pts": 2.33,
+    "ci": [
+     1.75,
+     2.94
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 33,
+    "right_at_second_only": 17
+   },
+   "scored_disagreements": {
+    "n": 151,
+    "one_right": 44.4,
+    "both_wrong": 46.4,
+    "both_right": 9.3
+   }
+  },
+  "without refcoco": {
+   "n": 134,
+   "one_right": 38.8,
+   "both_wrong": 50.7,
+   "both_right": 10.4
+  }
+ },
+ "gemma@DeepInfra vs SiliconFlow": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 2.5,
+   "wrong_at_first_right_at_second": 1.83,
+   "own_repeat_changes": [
+    0.12,
+    1.08
+   ],
+   "excess": {
+    "pts": 3.73,
+    "ci": [
+     2.92,
+     4.54
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 50,
+    "right_at_second_only": 42
+   },
+   "scored_disagreements": {
+    "n": 234,
+    "one_right": 42.7,
+    "both_wrong": 47.0,
+    "both_right": 10.3
+   }
+  },
+  "without refcoco": {
+   "n": 210,
+   "one_right": 39.5,
+   "both_wrong": 50.0,
+   "both_right": 10.5
+  }
+ },
+ "gemma@Featherless vs Parasail": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 1.79,
+   "wrong_at_first_right_at_second": 1.42,
+   "own_repeat_changes": [
+    0.29,
+    0.29
+   ],
+   "excess": {
+    "pts": 2.92,
+    "ci": [
+     2.27,
+     3.6
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 38,
+    "right_at_second_only": 33
+   },
+   "scored_disagreements": {
+    "n": 177,
+    "one_right": 39.0,
+    "both_wrong": 49.7,
+    "both_right": 11.3
+   }
+  },
+  "without refcoco": {
+   "n": 160,
+   "one_right": 34.4,
+   "both_wrong": 53.1,
+   "both_right": 12.5
+  }
+ },
+ "gemma@Featherless vs PrimeIntellect": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 2.75,
+   "wrong_at_first_right_at_second": 1.42,
+   "own_repeat_changes": [
+    0.29,
+    1.04
+   ],
+   "excess": {
+    "pts": 3.5,
+    "ci": [
+     2.77,
+     4.27
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 47,
+    "right_at_second_only": 33
+   },
+   "scored_disagreements": {
+    "n": 212,
+    "one_right": 43.4,
+    "both_wrong": 44.3,
+    "both_right": 12.3
+   }
+  },
+  "without refcoco": {
+   "n": 192,
+   "one_right": 39.6,
+   "both_wrong": 46.9,
+   "both_right": 13.5
+  }
+ },
+ "gemma@Featherless vs SiliconFlow": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 2.29,
+   "wrong_at_first_right_at_second": 1.79,
+   "own_repeat_changes": [
+    0.29,
+    1.08
+   ],
+   "excess": {
+    "pts": 3.4,
+    "ci": [
+     2.6,
+     4.15
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 46,
+    "right_at_second_only": 38
+   },
+   "scored_disagreements": {
+    "n": 241,
+    "one_right": 37.8,
+    "both_wrong": 51.0,
+    "both_right": 11.2
+   }
+  },
+  "without refcoco": {
+   "n": 221,
+   "one_right": 35.3,
+   "both_wrong": 52.9,
+   "both_right": 11.8
+  }
+ },
+ "gemma@Parasail vs PrimeIntellect": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 1.75,
+   "wrong_at_first_right_at_second": 0.79,
+   "own_repeat_changes": [
+    0.29,
+    1.04
+   ],
+   "excess": {
+    "pts": 1.88,
+    "ci": [
+     1.31,
+     2.48
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 25,
+    "right_at_second_only": 19
+   },
+   "scored_disagreements": {
+    "n": 146,
+    "one_right": 40.4,
+    "both_wrong": 47.9,
+    "both_right": 11.6
+   }
+  },
+  "without refcoco": {
+   "n": 129,
+   "one_right": 34.9,
+   "both_wrong": 51.9,
+   "both_right": 13.2
+  }
+ },
+ "gemma@Parasail vs SiliconFlow": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 2.12,
+   "wrong_at_first_right_at_second": 2.0,
+   "own_repeat_changes": [
+    0.29,
+    1.08
+   ],
+   "excess": {
+    "pts": 3.44,
+    "ci": [
+     2.62,
+     4.23
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 44,
+    "right_at_second_only": 43
+   },
+   "scored_disagreements": {
+    "n": 228,
+    "one_right": 41.2,
+    "both_wrong": 47.8,
+    "both_right": 11.0
+   }
+  },
+  "without refcoco": {
+   "n": 206,
+   "one_right": 38.3,
+   "both_wrong": 50.0,
+   "both_right": 11.7
+  }
+ },
+ "gemma@PrimeIntellect vs SiliconFlow": {
+  "fine-grained": {
+   "n": 2400,
+   "right_at_first_wrong_at_second": 2.04,
+   "wrong_at_first_right_at_second": 2.88,
+   "own_repeat_changes": [
+    1.04,
+    1.08
+   ],
+   "excess": {
+    "pts": 3.85,
+    "ci": [
+     3.02,
+     4.69
+    ]
+   },
+   "stable": {
+    "right_at_first_only": 42,
+    "right_at_second_only": 52
+   },
+   "scored_disagreements": {
+    "n": 251,
+    "one_right": 44.6,
+    "both_wrong": 46.6,
+    "both_right": 8.8
+   }
+  },
+  "without refcoco": {
+   "n": 225,
+   "one_right": 40.4,
+   "both_wrong": 50.2,
+   "both_right": 9.3
+  }
+ }
+}

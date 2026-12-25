@@ -270,6 +270,27 @@ From `scripts/review_checks.py`; all numbers are in `review_checks.json`. No API
   pairs. Image minus text, matched on this measure: ChartQA +3.5 [1.1, 6.0] (large) and +3.1
   [0.4, 5.7] (mid); TextVQA -2.4 [-6.1, 1.4] and -2.3 [-5.8, 1.2]. The measure is crude.
 
+## Right answers turned wrong (exploratory, 2026-12-25)
+
+From `scripts/right_to_wrong.py`; all numbers are in `right_to_wrong.json`. No API calls. Added
+after reading Sun et al. (arXiv 2503.06794). Fine-grained items with all four replies.
+
+| | large | mid | Gemma (10 pairs) |
+|---|---|---|---|
+| right at the first provider, wrong at the second, % of items | 1.3 | 1.6 | 1.3 to 2.8 |
+| the reverse, % of items | 1.0 | 1.6 | 0.7 to 2.9 |
+| changes in correctness beyond own repeats, pts [95% CI] | +1.8 [1.2, 2.3] | +2.0 [1.4, 2.7] | +1.9 to +3.9, all intervals above 0 |
+| items right twice at one provider and wrong twice at the other | 39 of 2,400 | 47 of 2,383 | 44 to 94 of 2,400 |
+
+First provider: DeepInfra for large and mid. The two directions mostly cancel, which is why
+accuracy moves so little.
+
+**Are the disagreements real?** No person checked them. Of the answers scored as different, one
+was graded right and the other wrong in 36% (large), 47% (mid) and 34 to 45% (Gemma). Both were
+graded right in 24%, 22% and 9 to 14%; these may be wording differences. Both were graded wrong
+in the rest, which says nothing either way. The correctness row above is therefore the safer
+number: it is smaller than the headline excess, and wording alone rarely changes a grade.
+
 ## Wording
 
 Report a "provider effect", never a "quantization effect": providers may differ in hardware,

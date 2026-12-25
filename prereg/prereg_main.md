@@ -290,3 +290,7 @@ The main study has no go/no-go gate.
   `*_r2.txt` are the reworded prompts of the follow-up tests (`prereg/prereg_followup.md`). The
   prompts of this study are byte-identical, and all of its replies were collected before the
   change. Only the manifest digest differs.
+- **2026-12-25: one more prompt file, and one reworded prompt changed.** `prompts/tasks/judge.txt`
+  belongs to follow-up test M, and `prompts/tasks/vqa_r1.txt` was changed before any use, so that it keeps
+  the meaning of the original. The prompts of this study are byte-identical, and all of its replies were
+  collected before the change. Only the manifest digest differs.

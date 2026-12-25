@@ -1,0 +1,10 @@
+Two replies were given to the same question about an image.
+
+Question: {question}
+
+Reply 1: {first}
+
+Reply 2: {second}
+
+Do the two replies mean the same thing as answers to this question? Ignore capital letters, punctuation, spacing, units left out and extra words that do not change the answer. Numbers must have the same value. Do not judge whether either reply is correct.
+Answer with one word: SAME or DIFFERENT.

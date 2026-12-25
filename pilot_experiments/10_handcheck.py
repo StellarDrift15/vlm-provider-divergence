@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Follow-up test I: check scored disagreements by hand (no API calls).
+"""Follow-up test N: the author checks 50 answer pairs with the providers hidden (no API calls).
 
     python pilot_experiments/10_handcheck.py --config configs/followup.toml make
-    python pilot_experiments/10_handcheck.py --config configs/followup.toml analyze labels_1.csv labels_2.csv [agreed.csv]
+    python pilot_experiments/10_handcheck.py --config configs/followup.toml analyze author_labels.csv
 
-`make` writes rater_1.html, rater_2.html and key.json to data/handcheck/ (not committed: the pages
-hold benchmark images). Raters must not open key.json. `analyze` writes results/<run>/I.json.
+`make` writes check.html and key.json to data/handcheck/ (not committed: the page holds benchmark
+images). Do not open key.json before labelling. `analyze` writes results/<run>/N.json.
 """
 
 import json
@@ -38,20 +38,16 @@ if args.action == "make":
     eps = [e["endpoint"] for e in endpoint_list(cfg)]
     seed = int(cfg["run"]["seed"])
     rows = hc.sample(items, {e: fu.by_item(main, "A1", e) for e in eps}, fu.provider_pairs(cfg), seed)
-    pages = {r: hc.page(rows, items, r, seed, lambda p: hc.jpeg(to_abs(p))) for r in ("1", "2")}
     out.mkdir(parents=True, exist_ok=True)
-    for r, text in pages.items():
-        (out / f"rater_{r}.html").write_text(text)
+    (out / "check.html").write_text(hc.page(rows, items, lambda p: hc.jpeg(to_abs(p))))
     (out / "key.json").write_text(hc.dumps(rows))
-    print(f"wrote {len(rows)} rows to {rel(out)}/rater_1.html and rater_2.html")
+    print(f"wrote {len(rows)} rows to {rel(out)}/check.html")
 else:
-    if len(args.labels) not in (2, 3):
-        sys.exit("give the two raters' CSV files, and optionally the agreed labels")
-    labels = [hc.read_labels(f) for f in args.labels]
+    if len(args.labels) != 1:
+        sys.exit("give the CSV file with your labels")
+    labels = hc.read_labels(args.labels[0])
     key = json.loads((out / "key.json").read_text())
-    res = hc.analyse(key, *labels)
-    hidden = ("left_text", "right_text")
-    res["rows"] = [{**{k: v for k, v in r.items() if k not in hidden}, "rater_1": labels[0][r["code"]],
-                    "rater_2": labels[1][r["code"]], **({"agreed": labels[2].get(r["code"])} if len(labels) == 3 else {})} for r in key]
-    (paths["results"] / "I.json").write_text(hc.dumps(res))
+    res = hc.analyse(key, labels)
+    res["rows"] = [{**{k: v for k, v in r.items() if k not in ("left_text", "right_text")}, "author": labels[r["code"]]} for r in key]
+    (paths["results"] / "N.json").write_text(hc.dumps(res))
     print(json.dumps({k: v for k, v in res.items() if k != "rows"}, indent=1))

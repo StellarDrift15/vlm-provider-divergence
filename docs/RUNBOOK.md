@@ -252,30 +252,35 @@ Then redact the account ID from error messages and run the analysis once (free):
 python pilot_experiments/08_textonly_analyze.py --config configs/textonly.toml
 ```
 
-### 4d. Follow-up tests J, K, B, L and I (after their prereg is tagged `vlm-prereg-followup`)
+### 4d. Follow-up tests J, K, B, L, M and N (after their prereg is tagged `vlm-prereg-followup`)
 
-**[PAID, about $9 in total]** The author runs these. Each condition asks before it spends. Take the
+**[PAID, about $10 in total]** The author runs these. Each stage asks before it spends. Take the
 snapshot first on every UTC day with paid calls.
 
 ```
 [ -f data/endpoints/$(date -u +%F).json ] || python pilot_experiments/00_snapshot_endpoints.py --config configs/main.toml
-# session 1
-for c in K0 K1 K2 B1 L1; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
-# session 2: K0b, B2 and L2 each start 2.5 to 4 hours after K0, B1 and L1 started
-for c in K0b B2 L2; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
+# session 1 (S1 = K0, K1, K2 and B1 mixed)
+for c in S1 L1; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
+# session 2: S2 (K0b and B2 mixed) starts 2.5 to 4 hours after S1 started, and L2 2.5 to 4 hours after L1 started
+for c in S2 L2; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
 # any time after the tag
 for c in U1 U2; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
+python pilot_experiments/11_judge.py --config configs/followup.toml run
+```
+
+Author check (free, optional). Do it before analysing M, and do not open `key.json`:
+
+```
+python pilot_experiments/10_handcheck.py --config configs/followup.toml make      # then open data/handcheck/check.html
+python pilot_experiments/10_handcheck.py --config configs/followup.toml analyze ~/Downloads/author_labels.csv
 ```
 
 Then redact the account ID from error messages and analyse each test once (free):
 
 ```
 python pilot_experiments/09_followup_analyze.py --config configs/followup.toml --test J   # then B, L, K
+python pilot_experiments/11_judge.py --config configs/followup.toml analyze               # M; --no-author-check if N was skipped
 ```
-
-Hand check (free): `python pilot_experiments/10_handcheck.py --config configs/followup.toml make` writes one
-page per rater to `data/handcheck/`. Raters must not open `key.json` there. Then `analyze labels_1.csv
-labels_2.csv`.
 
 ---
 
@@ -305,7 +310,8 @@ labels_2.csv`.
 | text-only T1 + T2 | ~$1.15 | $0.57 | 2026-12-25 |
 | drift A6 | dropped | – | |
 | test calls to `deepinfra/turbo` | <$0.01 | $0.0001 | 2026-12-25 |
-| follow-up K, B, L, J | ~$9 | | |
+| test calls to the two judges (Mistral's was rejected) | <$0.01 | $0.0001 | 2026-12-25 |
+| follow-up K, B, L, J, M | ~$10 | | |
 | **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
 ## 7. Quick reference
