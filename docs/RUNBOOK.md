@@ -250,9 +250,10 @@ result (with TOST equivalence per pair).
 | pilot A1–A3 | ~$2 (cap $4) | $0.731 | 2026-12-22 |
 | Gemma probes (reasoning) | <$0.01 | $0.0024 | 2026-12-22 |
 | main day 1 (A1–A5, A7) | $10.45 (cap $20 per stage) | $6.91 | 2026-12-23 |
-| main A2b (day-apart repeat) | ~$4 | | |
+| main A2b (day-apart repeat) | $4.22 | $2.76 | 2026-12-24 |
+| retry of gemma@Featherless A3–A5 | ~$0.06 | $0.02 | 2026-12-24/25 |
 | drift A6 | dropped | – | |
-| **total** | ≤ $40 | | |
+| **total so far** | ≤ $40 | $10.43 | 2026-12-25 |
 
 ## 7. Quick reference
 

@@ -262,4 +262,23 @@ The main study has no go/no-go gate.
 
 ## Deviations
 
-None yet.
+- **2026-12-24: late retry of gemma@Featherless in A3, A4 and A5.** The plan runs these
+  conditions on day 1. On 2026-12-23 all 600 gemma@Featherless calls in them failed with
+  HTTP 429 (rate limited), so that endpoint had no canary, blank-image or JPEG data. The
+  same requests were sent again between 2026-12-24 21:06 and 2026-12-25 01:52 UTC, after
+  the A2b results had been seen. 586 succeeded; 14 canary calls were rate limited again
+  and stay missing.
+  - Every reply that had succeeded on day 1 is unchanged.
+  - Prompts, images and settings are unchanged. Only the date differs, so comparisons
+    between Featherless and other providers in A3, and between its A5 and A1 replies,
+    span one to two days instead of hours.
+  - H1, H2, H3 and the A2b robustness check do not use A3, A4 or A5.
+- **2026-12-25: no endpoint snapshot on 2026-12-24.** The plan takes a snapshot on every
+  day with paid calls. None was taken on 2026-12-24 (UTC), when A2b and the A3 part of the
+  retry above ran. This was an oversight, found on 2026-12-25. A snapshot was taken that
+  day at about 01:56 UTC, minutes after the retry ended
+  (`data/endpoints/2026-12-25.json`), and also covers the A4 and A5 retries.
+  - All ten pinned endpoints have the same listed quantization, status and supported
+    parameters as in the 2026-12-23 snapshot. The only listed change among them is a lower
+    price for gemma@PrimeIntellect.
+  - A change that appeared and was reversed between the two snapshots would not be seen.

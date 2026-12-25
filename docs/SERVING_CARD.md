@@ -22,8 +22,8 @@ model name alone does not say which service produced the answers.
 
 ## Example: the main study's two Qwen pairs
 
-Day 1 values, from `results/main/summary.json`, `results/main/exploratory.json` and
-`data/endpoints/2026-12-23.json`. The day-apart repeat is not in yet.
+Values from `results/main/summary.json`, `results/main/exploratory.json` and
+`data/endpoints/2026-12-23.json`.
 
 | field | large (Qwen3-VL 235B-A22B) | mid (Qwen3-VL 30B-A3B) |
 |---|---|---|
@@ -31,13 +31,15 @@ Day 1 values, from `results/main/summary.json`, `results/main/exploratory.json` 
 | Providers | DeepInfra, Parasail | DeepInfra, SiliconFlow |
 | Listed quantization | fp8, fp8 | fp8, fp8 |
 | Fallbacks | off | off |
-| Dates | 2026-12-23 | 2026-12-23 |
+| Dates (UTC) | 2026-12-23 to 2026-12-24 | 2026-12-23 to 2026-12-24 |
 | Decoding | temperature 0, seed 2027, 32 or 64 tokens | same; SiliconFlow does not list seed support |
 | Image input | PNG, longest side at most 1,024 px, SHA-256 logged | same |
 | Image tokens (1,024 px canary, with prompt) | 1,048 on both | 1,048 on both |
 | Failures (A1) | none | SiliconFlow: 17 images rejected as too small |
 | Repeat noise, about 3 h apart | 1.8%, 1.8% | 2.1%, 4.3% |
-| Provider effect | +4.2 points [3.4, 5.1] | +3.5 points [2.7, 4.3] |
+| Repeat noise, about 38 h apart | 1.7%, 1.5% | 2.1%, 4.1% |
+| Provider effect, 3 h repeats | +4.2 points [3.4, 5.1] | +3.5 points [2.7, 4.3] |
+| Provider effect, 38 h repeats | +4.4 points [3.6, 5.3] | +3.6 points [2.7, 4.4] |
 
 Repeat noise and the provider effect are for the fine-grained pool (OCRBench, TextVQA,
 ChartQA, RefCOCO).

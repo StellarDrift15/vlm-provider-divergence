@@ -778,9 +778,50 @@
         "median_ratio_p_over_q": 1.0
       },
       "canary_agreement": {
-        "n": 0,
-        "agreement": NaN,
-        "by_cell": {}
+        "n": 186,
+        "agreement": 0.9838709677419355,
+        "by_cell": {
+          "c1024_f10": 0.95,
+          "c1024_f16": 1.0,
+          "c1024_f32": 1.0,
+          "c1024_f64": 1.0,
+          "c2048_f16": 0.8947368421052632,
+          "c2048_f32": 1.0,
+          "c2048_f64": 1.0,
+          "c512_f12": 1.0,
+          "c512_f24": 1.0,
+          "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2224,
+        "excess": 0.07508992805755396,
+        "ci_lo": 0.06407374100719425,
+        "ci_hi": 0.08633093525179857,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 483,
+          "excess": 0.08695652173913043
+        },
+        "mmstar": {
+          "n": 470,
+          "excess": 0.1595744680851064
+        },
+        "ocrbench": {
+          "n": 820,
+          "excess": 0.07378048780487804
+        },
+        "refcoco": {
+          "n": 427,
+          "excess": 0.01990632318501171
+        },
+        "textvqa": {
+          "n": 494,
+          "excess": 0.11336032388663968
+        }
       }
     },
     "gemma: DeepInfra vs Parasail": {
@@ -1120,6 +1161,36 @@
           "c512_f12": 1.0,
           "c512_f24": 1.0,
           "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.051041666666666666,
+        "ci_lo": 0.042291666666666665,
+        "ci_hi": 0.060208333333333336,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.064
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.118
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.05277777777777778
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.022
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.064
         }
       }
     },
@@ -1461,6 +1532,36 @@
           "c512_f24": 1.0,
           "c512_f48": 1.0
         }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.04875,
+        "ci_lo": 0.04020833333333333,
+        "ci_hi": 0.057708333333333334,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.074
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.119
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.041666666666666664
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.028
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.057
+        }
       }
     },
     "gemma: DeepInfra vs SiliconFlow": {
@@ -1801,6 +1902,36 @@
           "c512_f24": 1.0,
           "c512_f48": 1.0
         }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.07854166666666666,
+        "ci_lo": 0.06770833333333333,
+        "ci_hi": 0.08979166666666667,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.1
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.176
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.07111111111111111
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.037
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.112
+        }
       }
     },
     "gemma: Featherless vs Parasail": {
@@ -2127,9 +2258,50 @@
         "median_ratio_p_over_q": 1.0
       },
       "canary_agreement": {
-        "n": 0,
-        "agreement": NaN,
-        "by_cell": {}
+        "n": 186,
+        "agreement": 0.9946236559139785,
+        "by_cell": {
+          "c1024_f10": 1.0,
+          "c1024_f16": 1.0,
+          "c1024_f32": 1.0,
+          "c1024_f64": 1.0,
+          "c2048_f16": 0.9473684210526315,
+          "c2048_f32": 1.0,
+          "c2048_f64": 1.0,
+          "c512_f12": 1.0,
+          "c512_f24": 1.0,
+          "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2224,
+        "excess": 0.06722122302158273,
+        "ci_lo": 0.0568794964028777,
+        "ci_hi": 0.07756294964028777,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 483,
+          "excess": 0.08178053830227744
+        },
+        "mmstar": {
+          "n": 470,
+          "excess": 0.1148936170212766
+        },
+        "ocrbench": {
+          "n": 820,
+          "excess": 0.05853658536585366
+        },
+        "refcoco": {
+          "n": 427,
+          "excess": 0.02576112412177986
+        },
+        "textvqa": {
+          "n": 494,
+          "excess": 0.10323886639676114
+        }
       }
     },
     "gemma: Featherless vs PrimeIntellect": {
@@ -2456,9 +2628,50 @@
         "median_ratio_p_over_q": 1.0
       },
       "canary_agreement": {
-        "n": 0,
-        "agreement": NaN,
-        "by_cell": {}
+        "n": 186,
+        "agreement": 0.9838709677419355,
+        "by_cell": {
+          "c1024_f10": 0.95,
+          "c1024_f16": 1.0,
+          "c1024_f32": 0.9444444444444444,
+          "c1024_f64": 1.0,
+          "c2048_f16": 0.9473684210526315,
+          "c2048_f32": 1.0,
+          "c2048_f64": 1.0,
+          "c512_f12": 1.0,
+          "c512_f24": 1.0,
+          "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2224,
+        "excess": 0.07464028776978417,
+        "ci_lo": 0.06384892086330936,
+        "ci_hi": 0.08543165467625899,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 483,
+          "excess": 0.10144927536231885
+        },
+        "mmstar": {
+          "n": 470,
+          "excess": 0.13829787234042554
+        },
+        "ocrbench": {
+          "n": 820,
+          "excess": 0.07195121951219512
+        },
+        "refcoco": {
+          "n": 427,
+          "excess": 0.02576112412177986
+        },
+        "textvqa": {
+          "n": 494,
+          "excess": 0.0951417004048583
+        }
       }
     },
     "gemma: Featherless vs SiliconFlow": {
@@ -2785,9 +2998,50 @@
         "median_ratio_p_over_q": 1.0
       },
       "canary_agreement": {
-        "n": 0,
-        "agreement": NaN,
-        "by_cell": {}
+        "n": 186,
+        "agreement": 0.9946236559139785,
+        "by_cell": {
+          "c1024_f10": 0.95,
+          "c1024_f16": 1.0,
+          "c1024_f32": 1.0,
+          "c1024_f64": 1.0,
+          "c2048_f16": 1.0,
+          "c2048_f32": 1.0,
+          "c2048_f64": 1.0,
+          "c512_f12": 1.0,
+          "c512_f24": 1.0,
+          "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2224,
+        "excess": 0.08318345323741007,
+        "ci_lo": 0.07149280575539568,
+        "ci_hi": 0.09487410071942447,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 483,
+          "excess": 0.10041407867494824
+        },
+        "mmstar": {
+          "n": 470,
+          "excess": 0.1595744680851064
+        },
+        "ocrbench": {
+          "n": 820,
+          "excess": 0.07804878048780488
+        },
+        "refcoco": {
+          "n": 427,
+          "excess": 0.02459016393442623
+        },
+        "textvqa": {
+          "n": 494,
+          "excess": 0.12550607287449392
+        }
       }
     },
     "gemma: Parasail vs PrimeIntellect": {
@@ -3127,6 +3381,36 @@
           "c512_f12": 1.0,
           "c512_f24": 1.0,
           "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.04645833333333333,
+        "ci_lo": 0.03833333333333333,
+        "ci_hi": 0.05541666666666667,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.058
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.099
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.04111111111111111
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.026
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.065
         }
       }
     },
@@ -3468,6 +3752,36 @@
           "c512_f24": 1.0,
           "c512_f48": 1.0
         }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.07583333333333334,
+        "ci_lo": 0.065,
+        "ci_hi": 0.086875,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.082
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.178
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.07277777777777777
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.031
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.12
+        }
       }
     },
     "gemma: PrimeIntellect vs SiliconFlow": {
@@ -3807,6 +4121,36 @@
           "c512_f12": 1.0,
           "c512_f24": 1.0,
           "c512_f48": 1.0
+        }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.07854166666666666,
+        "ci_lo": 0.06791666666666667,
+        "ci_hi": 0.08979166666666667,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.104
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.159
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.07277777777777777
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.035
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.107
         }
       }
     },
@@ -4148,6 +4492,36 @@
           "c512_f24": 1.0,
           "c512_f48": 0.45
         }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2400,
+        "excess": 0.04416666666666667,
+        "ci_lo": 0.036041666666666666,
+        "ci_hi": 0.052708333333333336,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.061
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.061
+        },
+        "ocrbench": {
+          "n": 900,
+          "excess": 0.04
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.019
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.06
+        }
       }
     },
     "mid: DeepInfra vs SiliconFlow": {
@@ -4488,6 +4862,36 @@
           "c512_f24": 1.0,
           "c512_f48": 0.45
         }
+      },
+      "H1_excess_fine_A2b_floor": {
+        "n": 2383,
+        "excess": 0.03566932438103231,
+        "ci_lo": 0.027276542173730593,
+        "ci_hi": 0.044481745698699116,
+        "p_one_sided": 0.0001,
+        "run_tag": "a2b-20261224"
+      },
+      "excess_by_benchmark_A2b_floor": {
+        "chartqa": {
+          "n": 500,
+          "excess": 0.069
+        },
+        "mmstar": {
+          "n": 500,
+          "excess": 0.074
+        },
+        "ocrbench": {
+          "n": 883,
+          "excess": 0.030577576443941108
+        },
+        "refcoco": {
+          "n": 500,
+          "excess": 0.006
+        },
+        "textvqa": {
+          "n": 500,
+          "excess": 0.041
+        }
       }
     }
   },
@@ -4514,10 +4918,25 @@
       }
     },
     "gemma@Featherless": {
-      "easy_acc": NaN,
-      "n_easy": 0,
-      "cell_acc": {},
-      "smallest_legible_font_px": {}
+      "easy_acc": 1.0,
+      "n_easy": 51,
+      "cell_acc": {
+        "c512_f12": 1.0,
+        "c512_f24": 1.0,
+        "c512_f48": 1.0,
+        "c1024_f10": 0.95,
+        "c1024_f16": 1.0,
+        "c1024_f32": 1.0,
+        "c1024_f64": 1.0,
+        "c2048_f16": 0.5263157894736842,
+        "c2048_f32": 1.0,
+        "c2048_f64": 1.0
+      },
+      "smallest_legible_font_px": {
+        "canvas_512": 12,
+        "canvas_1024": 10,
+        "canvas_2048": 32
+      }
     },
     "gemma@Parasail": {
       "easy_acc": 1.0,
@@ -4718,7 +5137,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.007083333333333333
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.014
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.076
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.0077777777777777776
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.0
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.006
+          }
+        }
+      }
     },
     "gemma@Featherless": {
       "A2_short_range": {
@@ -4749,7 +5195,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2224,
+          "rate": 0.011241007194244604
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 483,
+            "rate": 0.014492753623188406
+          },
+          "mmstar": {
+            "n": 470,
+            "rate": 0.07234042553191489
+          },
+          "ocrbench": {
+            "n": 820,
+            "rate": 0.00975609756097561
+          },
+          "refcoco": {
+            "n": 427,
+            "rate": 0.0117096018735363
+          },
+          "textvqa": {
+            "n": 494,
+            "rate": 0.010121457489878543
+          }
+        }
+      }
     },
     "gemma@Parasail": {
       "A2_short_range": {
@@ -4780,7 +5253,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.0075
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.018
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.084
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.0044444444444444444
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.004
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.006
+          }
+        }
+      }
     },
     "gemma@PrimeIntellect": {
       "A2_short_range": {
@@ -4811,7 +5311,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.02125
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.034
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.058
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.022222222222222223
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.012
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.016
+          }
+        }
+      }
     },
     "gemma@SiliconFlow": {
       "A2_short_range": {
@@ -4842,7 +5369,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.030833333333333334
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.054
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.092
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.023333333333333334
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.022
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.03
+          }
+        }
+      }
     },
     "large@DeepInfra": {
       "A2_short_range": {
@@ -4873,7 +5427,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.016666666666666666
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.02
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.06
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.024444444444444446
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.008
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.008
+          }
+        }
+      }
     },
     "large@Parasail": {
       "A2_short_range": {
@@ -4904,7 +5485,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.015
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.026
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.034
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.008888888888888889
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.006
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.024
+          }
+        }
+      }
     },
     "mid@DeepInfra": {
       "A2_short_range": {
@@ -4935,7 +5543,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2400,
+          "rate": 0.02125
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.03
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.112
+          },
+          "ocrbench": {
+            "n": 900,
+            "rate": 0.025555555555555557
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.01
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.016
+          }
+        }
+      }
     },
     "mid@SiliconFlow": {
       "A2_short_range": {
@@ -4966,7 +5601,34 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2383,
+          "rate": 0.04112463281577843
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 500,
+            "rate": 0.076
+          },
+          "mmstar": {
+            "n": 500,
+            "rate": 0.096
+          },
+          "ocrbench": {
+            "n": 883,
+            "rate": 0.03397508493771234
+          },
+          "refcoco": {
+            "n": 500,
+            "rate": 0.018
+          },
+          "textvqa": {
+            "n": 500,
+            "rate": 0.042
+          }
+        }
+      }
     },
     "small@Parasail": {
       "A2_short_range": {
@@ -4997,10 +5659,39 @@
           }
         }
       },
-      "A2b_day_apart": null
+      "A2b_day_apart": {
+        "fine_pooled": {
+          "n": 2153,
+          "rate": 0.007895959126799815
+        },
+        "by_benchmark": {
+          "chartqa": {
+            "n": 478,
+            "rate": 0.01882845188284519
+          },
+          "mmstar": {
+            "n": 497,
+            "rate": 0.006036217303822937
+          },
+          "ocrbench": {
+            "n": 885,
+            "rate": 0.006779661016949152
+          },
+          "refcoco": {
+            "n": 299,
+            "rate": 0.0
+          },
+          "textvqa": {
+            "n": 491,
+            "rate": 0.004073319755600814
+          }
+        }
+      }
     }
   },
-  "a2b_run_tags": [],
+  "a2b_run_tags": [
+    "a2b-20261224"
+  ],
   "blank_control_A4": {
     "gemma@DeepInfra": {
       "n": 300,
@@ -5008,9 +5699,9 @@
       "acc_blank_image": 0.02666666666666667
     },
     "gemma@Featherless": {
-      "n": 0,
-      "acc_real_image": NaN,
-      "acc_blank_image": NaN
+      "n": 300,
+      "acc_real_image": 0.76,
+      "acc_blank_image": 0.02666666666666667
     },
     "gemma@Parasail": {
       "n": 300,
@@ -5059,8 +5750,8 @@
       "flip_rate": 0.12
     },
     "gemma@Featherless": {
-      "n": 0,
-      "flip_rate": NaN
+      "n": 100,
+      "flip_rate": 0.08
     },
     "gemma@Parasail": {
       "n": 100,
@@ -6518,10 +7209,10 @@
     },
     "gemma@Featherless": {
       "n": 6000,
-      "errors": 200,
+      "errors": 14,
       "provider_mismatch": 0,
       "truncated": 317,
-      "bad_share": 0.03333333333333333,
+      "bad_share": 0.0023333333333333335,
       "usable": true
     },
     "gemma@Parasail": {
@@ -6591,83 +7282,83 @@
   },
   "health_all_conditions": {
     "gemma@DeepInfra": {
-      "n": 6400,
+      "n": 9300,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 319,
+      "truncated": 478,
       "bad_share": 0.0,
       "usable": true
     },
     "gemma@Featherless": {
-      "n": 6400,
-      "errors": 600,
+      "n": 9300,
+      "errors": 220,
       "provider_mismatch": 0,
-      "truncated": 317,
-      "bad_share": 0.09375,
+      "truncated": 466,
+      "bad_share": 0.023655913978494623,
       "usable": true
     },
     "gemma@Parasail": {
-      "n": 6400,
+      "n": 9300,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 318,
+      "truncated": 478,
       "bad_share": 0.0,
       "usable": true
     },
     "gemma@PrimeIntellect": {
-      "n": 6400,
+      "n": 9300,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 355,
+      "truncated": 520,
       "bad_share": 0.0,
       "usable": true
     },
     "gemma@SiliconFlow": {
-      "n": 6400,
+      "n": 9300,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 300,
+      "truncated": 449,
       "bad_share": 0.0,
       "usable": true
     },
     "large@DeepInfra": {
-      "n": 6400,
+      "n": 9300,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 53,
+      "truncated": 78,
       "bad_share": 0.0,
       "usable": true
     },
     "large@Parasail": {
-      "n": 8800,
+      "n": 11700,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 70,
+      "truncated": 102,
       "bad_share": 0.0,
       "usable": true
     },
     "mid@DeepInfra": {
-      "n": 6400,
+      "n": 9300,
       "errors": 0,
       "provider_mismatch": 0,
-      "truncated": 223,
+      "truncated": 334,
       "bad_share": 0.0,
       "usable": true
     },
     "mid@SiliconFlow": {
-      "n": 6400,
-      "errors": 38,
+      "n": 9300,
+      "errors": 55,
       "provider_mismatch": 0,
-      "truncated": 184,
-      "bad_share": 0.0059375,
+      "truncated": 275,
+      "bad_share": 0.005913978494623656,
       "usable": true
     },
     "small@Parasail": {
-      "n": 6400,
-      "errors": 0,
+      "n": 9300,
+      "errors": 250,
       "provider_mismatch": 0,
-      "truncated": 21,
-      "bad_share": 0.0,
+      "truncated": 31,
+      "bad_share": 0.026881720430107527,
       "usable": true
     }
   },
@@ -6727,7 +7418,7 @@
   },
   "endpoint_parameters": {
     "gemma@DeepInfra": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "reasoning",
         "include_reasoning",
@@ -6750,7 +7441,7 @@
       "top_logprobs": false
     },
     "gemma@Featherless": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "reasoning",
         "include_reasoning",
@@ -6774,7 +7465,7 @@
       "top_logprobs": false
     },
     "gemma@Parasail": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "reasoning",
         "include_reasoning",
@@ -6800,7 +7491,7 @@
       "top_logprobs": true
     },
     "gemma@PrimeIntellect": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "reasoning",
         "include_reasoning",
@@ -6827,7 +7518,7 @@
       "top_logprobs": true
     },
     "gemma@SiliconFlow": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "reasoning",
         "include_reasoning",
@@ -6846,7 +7537,7 @@
       "top_logprobs": false
     },
     "large@DeepInfra": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "max_tokens",
         "temperature",
@@ -6869,7 +7560,7 @@
       "top_logprobs": false
     },
     "large@Parasail": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "structured_outputs",
         "response_format",
@@ -6893,7 +7584,7 @@
       "top_logprobs": true
     },
     "mid@DeepInfra": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "max_tokens",
         "temperature",
@@ -6916,7 +7607,7 @@
       "top_logprobs": false
     },
     "mid@SiliconFlow": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "structured_outputs",
         "response_format",
@@ -6933,7 +7624,7 @@
       "top_logprobs": false
     },
     "small@Parasail": {
-      "snapshot": "2026-12-23.json",
+      "snapshot": "2026-12-25.json",
       "supported_parameters": [
         "max_tokens",
         "temperature",
@@ -6957,5 +7648,5 @@
       "top_logprobs": true
     }
   },
-  "spend_usd_reported": 6.8406
+  "spend_usd_reported": 9.5794
 }

@@ -1,11 +1,13 @@
-# Main study summary: VLM provider divergence (day 1, run 2026-12-23)
+# Main study summary: VLM provider divergence (run 2026-12-23 to 2026-12-25)
 
 For whoever analyses these outputs next (a person or an agent). Pre-registered statistics
 are in `summary.json`; if this file disagrees with it, the JSON is right. Items marked
 **exploratory** were not pre-registered; those computed directly from `scored.jsonl` say so.
 
-**Status:** day 1 is complete (A1, A2, A3, A4, A5, A7). The day-apart repeat (A2b) has
-**not** been run, so the pre-registered H1 robustness check is still open.
+**Status:** all pre-registered conditions are complete. A1-A5 and A7 ran on 2026-12-23, and
+the day-apart repeat (A2b) on 2026-12-24. The failed gemma@Featherless calls in A3-A5 were
+retried on 2026-12-24/25. That late retry and a missed endpoint snapshot are recorded under
+Deviations in the prereg.
 
 ## What was run
 
@@ -15,10 +17,12 @@ are in `summary.json`; if this file disagrees with it, the JSON is right. Items 
 - **Models:** Qwen3-VL large (235B), mid (30B) and small (8B, one provider, no pair), and
   Gemma 4 31B on five providers. Temperature 0, seed 2027, one pinned provider per
   request, no fallbacks. No reply came from a provider other than the one requested.
-- **Conditions:** A1 main run, A2 repeat (noise floor), A3 canaries, A4 blank image,
+- **Conditions:** A1 main run, A2 repeat about 3 h later (noise floor), A2b repeat about
+  38 h after A1 (day-apart noise floor), A3 canaries, A4 blank image,
   A5 JPEG, A7 logprobs on large@Parasail.
-- **Size and cost:** 66,400 responses; $6.91 summed over the stage logs
-  (`run_*_run_meta.json`), $6.84 summed over the responses (`spend_usd_reported`).
+- **Size and cost:** 95,400 responses; $9.69 summed over the stage logs, $9.58 summed over
+  the responses (`spend_usd_reported`). The retry overwrote the A3-A5 stage logs, so the
+  day 1 originals are kept as `day1_run_*_run_meta.json`; count both.
 - **Metric:** `excess_i = cross_i - rep_i`, where `cross_i` is 1 if the two providers
   disagree in A1 and `rep_i` is the mean of their own A1-vs-A2 disagreements.
 
@@ -48,6 +52,45 @@ Confirmatory family: the two Qwen pairs. Replication family (secondary): the ten
 
 All Holm-corrected p-values for H1 are 0.001 or less, and for H2 below 1e-30. The accuracy
 difference is first-named provider minus second. n = 2,400 per pair, except mid (2,383).
+
+**H1 robustness check (pre-registered): day-apart noise floor.** The same test with each
+provider's own repeats taken about 38 hours after A1 (A2b) instead of about 3 hours (A2).
+The effect stays above zero in all 12 pairs (every uncorrected one-sided p = 0.0001, the
+smallest value 10,000 resamples can give).
+
+| pair | A2 floor, pts [95% CI] | A2b floor, pts [95% CI] | n, A2b |
+|---|---|---|---|
+| large: DeepInfra vs Parasail | +4.2 [+3.4, +5.1] | +4.4 [+3.6, +5.3] | 2,400 |
+| mid: DeepInfra vs SiliconFlow | +3.5 [+2.7, +4.3] | +3.6 [+2.7, +4.4] | 2,383 |
+| gemma: DeepInfra vs Featherless | +7.3 [+6.2, +8.4] | +7.5 [+6.4, +8.6] | 2,224 |
+| gemma: DeepInfra vs Parasail | +4.9 [+4.0, +5.8] | +5.1 [+4.2, +6.0] | 2,400 |
+| gemma: DeepInfra vs PrimeIntellect | +4.9 [+4.1, +5.8] | +4.9 [+4.0, +5.8] | 2,400 |
+| gemma: DeepInfra vs SiliconFlow | +7.7 [+6.6, +8.8] | +7.9 [+6.8, +9.0] | 2,400 |
+| gemma: Featherless vs Parasail | +6.4 [+5.4, +7.4] | +6.7 [+5.7, +7.8] | 2,224 |
+| gemma: Featherless vs PrimeIntellect | +7.5 [+6.4, +8.5] | +7.5 [+6.4, +8.5] | 2,224 |
+| gemma: Featherless vs SiliconFlow | +8.0 [+6.9, +9.1] | +8.3 [+7.1, +9.5] | 2,224 |
+| gemma: Parasail vs PrimeIntellect | +4.6 [+3.8, +5.6] | +4.6 [+3.8, +5.5] | 2,400 |
+| gemma: Parasail vs SiliconFlow | +7.4 [+6.3, +8.4] | +7.6 [+6.5, +8.7] | 2,400 |
+| gemma: PrimeIntellect vs SiliconFlow | +7.9 [+6.8, +9.1] | +7.9 [+6.8, +9.0] | 2,400 |
+
+Fine-grained disagreement of each endpoint with its own A1 replies (%):
+
+| endpoint | A2, about 3 h | A2b, about 38 h | n, A2b |
+|---|---|---|---|
+| gemma@DeepInfra | 0.9 | 0.7 | 2,400 |
+| gemma@Featherless | 0.9 | 1.1 | 2,224 |
+| gemma@Parasail | 1.0 | 0.8 | 2,400 |
+| gemma@PrimeIntellect | 1.8 | 2.1 | 2,400 |
+| gemma@SiliconFlow | 3.2 | 3.1 | 2,400 |
+| large@DeepInfra | 1.8 | 1.7 | 2,400 |
+| large@Parasail | 1.8 | 1.5 | 2,400 |
+| mid@DeepInfra | 2.1 | 2.1 | 2,400 |
+| mid@SiliconFlow | 4.3 | 4.1 | 2,383 |
+| small@Parasail | 0.3 | 0.8 | 2,153 |
+
+Repeats a day and a half apart are about as noisy as repeats three hours apart, so change
+over that period does not explain the provider effect. This says nothing about longer
+periods. The small@Parasail and gemma@Featherless A2b rates leave out rate-limited items.
 
 **Excess by benchmark (points):**
 
@@ -111,7 +154,8 @@ token at least 8 times in a row, and those containing the "ze" loop:
 | mid@SiliconFlow | 0 | 0 |
 | small@Parasail | 0 | 0 |
 
-On gemma@PrimeIntellect, 27 items loop in A1 and 10 in A2; 5 loop in both.
+On gemma@PrimeIntellect, 27 items loop in A1 and 10 in A2; 5 loop in both. 12 replies loop in
+A2b, again only on this endpoint.
 Cut-off replies account for about half of its accuracy gap to gemma@DeepInfra: +1.5 points on
 all items, +0.7 on the 2,362 items where neither reply was cut off. On ChartQA alone the
 gap goes from +3.6 to +1.6 (487 items). The cause is not known. The provider effect does not
@@ -144,7 +188,7 @@ comparisons select on the outcome and are only indicative. H1-H3 do not use MMSt
 - **Blank image (A4):** accuracy falls from 74-87% to 2-11%, so answers depend on the image.
 - **JPEG vs PNG (A5):** re-encoding alone flips 4-16% of answers (about 100 items per
   endpoint, OCRBench and ChartQA only). Useful as a scale for the provider effect.
-- **Canaries (A3):** providers of the same model agree on 97-99% of canaries for Gemma,
+- **Canaries (A3):** providers of the same model agree on 97.0-99.5% of canaries for Gemma,
   85.5% for large and 88% for mid. Qwen fails on large fonts on every provider, as in the
   pilot. Descriptive only.
 - **Logprobs (A7, exploratory):** on large@Parasail the median first-token margin is 3.0 on
@@ -153,22 +197,27 @@ comparisons select on the outcome and are only indicative. H1-H3 do not use MMSt
 
 ## Data problems
 
-1. **gemma@Featherless has no A3, A4 or A5 data.** All 600 calls returned HTTP 429 (rate
-   limited). Its A1 and A2 are complete, so H1-H3 are unaffected.
-2. **mid@SiliconFlow rejects 17 OCRBench images** in both A1 and A2 (HTTP 400: Qwen3-VL
+1. **gemma@Featherless A3-A5 were collected late.** All 600 calls failed on day 1 (HTTP 429,
+   rate limited). A retry on 2026-12-24/25 recovered 586; 14 canary calls are still missing.
+   Its A3-A5 replies are therefore one to two days later than the other endpoints'.
+2. **mid@SiliconFlow rejects 17 OCRBench images** in A1, A2 and A2b (HTTP 400: Qwen3-VL
    images there must be larger than 28 px per side). They are dropped, not imputed.
    The same error appears on 3 A4 calls and 1 A5 call.
-3. **No endpoint is unusable** under the 20% health rule. The worst is gemma@Featherless at
-   3.3%, all from A3.
-4. **Two MMStar items are duplicated** in the item list (disclosed in the prereg).
-5. **A connection loss after A2** meant A3-A7 were started separately later the same day.
-6. **Account ID removed.** The OpenRouter account ID inside error messages was replaced
+3. **A2b has 473 failed calls out of 29,000.** 250 on small@Parasail and 206 on
+   gemma@Featherless were rate limited; 17 are the images above. They were not retried and
+   not imputed. The four Featherless pairs use 2,224 of 2,400 items for the A2b check.
+4. **No endpoint is unusable** under the 20% health rule (A1-A3). The worst is
+   mid@SiliconFlow at 0.6%.
+5. **No endpoint snapshot was taken on 2026-12-24.** The snapshot of 2026-12-25 shows the
+   same quantization, status and parameters for all ten pinned endpoints as day 1.
+6. **Two MMStar items are duplicated** in the item list (disclosed in the prereg).
+7. **A connection loss after A2** meant A3-A7 were started separately later the same day.
+8. **Account ID removed.** The OpenRouter account ID inside error messages was replaced
    with `user_REDACTED`. Nothing else in the responses was changed.
 
 ## Still to do
 
-- A2b, at least 24 hours after A2 (which ended 2026-12-23 08:32 UTC), then re-run the analysis.
-- Decide whether to retry gemma@Featherless A3-A5. A later retry needs a Deviations entry.
+- Text-only control (`prereg/prereg_textonly.md`): draft, not frozen, nothing run yet.
 
 ## Wording
 

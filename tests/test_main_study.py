@@ -178,6 +178,11 @@ def test_mock_main_with_a2b_and_a7():
             assert r.returncode == 0, r.stderr
         r = _run("pilot_experiments/03_run.py", "--condition", "A2b", *flags)
         assert r.returncode != 0                                   # needs a run tag
+        # mock replies may come from an older cache; date A2 now so that the 24 h rule applies
+        a2 = ROOT / "results" / f"{name}_mock" / "responses" / "A2.jsonl"
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        a2.write_text("".join(json.dumps({**json.loads(ln), "utc_time": now}) + "\n"
+                              for ln in a2.read_text().splitlines()))
         r = _run("pilot_experiments/03_run.py", "--condition", "A2b", "--run-tag", "a2b-test", *flags)
         assert r.returncode == 0 and "24 h rule not enforced" in r.stdout, r.stderr
         for script in ["04_score.py", "05_analyze.py", "06_check_gate.py"]:
