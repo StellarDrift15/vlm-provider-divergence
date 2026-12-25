@@ -251,6 +251,25 @@ way (-3.0 [-6.6, +0.5]). Gemma is mixed (-4.0 to +7.6). Report this next to the 
 show that the vision encoder is the cause. Text-only accuracy is lower: for large, 81% vs
 89-90% on ChartQA and 42% vs 83% on TextVQA. OCR tokens are a weak substitute for the photo.
 
+## Checks after an outside review (exploratory, 2026-12-25)
+
+From `scripts/review_checks.py`; all numbers are in `review_checks.json`. No API calls.
+
+- **MMStar and cut-off replies:** on items where none of the four replies was cut off, the
+  excess falls from +7.4 to +6.2 (large), +7.4 to +3.2 (mid), and from +10.1 to +17.9 down to
+  +2.3 to +8.6 (Gemma pairs). This selects on the outcome and is only indicative.
+- **RefCOCO and the agreement rule:** boxes agree at IoU >= 0.5. At IoU >= 0.9 the excess is
+  +5.4 (large), +0.9 (mid) and +3.8 to +11.8 (Gemma). Do not rank benchmarks by sensitivity.
+- **Rankings:** fine-grained accuracy is 89.0-89.3 (large), 86.8-86.9 (mid), 84.9 (small) and
+  77.2-78.7 (Gemma). The smallest gap between models (1.9) exceeds the largest provider shift
+  (1.5), so unchanged rankings were an easy test.
+- **Missing A2b repeats:** counting every missing repeat as a disagreement, the four
+  Featherless pairs still show +2.8 to +4.3, all intervals above zero.
+- **Uncertainty:** an item is "uncertain" if the two other models disagree on it. On ChartQA
+  and TextVQA together the excess is 8.5 to 17.5 points larger on uncertain items, in 12 of 12
+  pairs. Image minus text, matched on this measure: ChartQA +3.5 [1.1, 6.0] (large) and +3.1
+  [0.4, 5.7] (mid); TextVQA -2.4 [-6.1, 1.4] and -2.3 [-5.8, 1.2]. The measure is crude.
+
 ## Wording
 
 Report a "provider effect", never a "quantization effect": providers may differ in hardware,

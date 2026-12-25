@@ -137,6 +137,9 @@ evaluations**, not "trust calibration".
   the fine-grained excess, and MMStar shows excess too.
 - Treat canaries as descriptive only, or redefine "easy" given caveat 1.
 
+**Edit on 2026-12-25:** the OpenRouter account ID inside error messages was replaced with
+`user_REDACTED` here and in `results/pilot_reanalysis/`. Nothing else in the data changed.
+
 ## Files in this folder
 
 | file | contents |

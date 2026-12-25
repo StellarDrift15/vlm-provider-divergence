@@ -189,25 +189,25 @@
       "endpoint": "mid@SiliconFlow",
       "item_id": "ocrbench_000006",
       "condition": "A1",
-      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(60) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(60) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_REDACTED\"}"
     },
     {
       "endpoint": "mid@SiliconFlow",
       "item_id": "ocrbench_000924",
       "condition": "A1",
-      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(112) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(112) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_REDACTED\"}"
     },
     {
       "endpoint": "mid@SiliconFlow",
       "item_id": "ocrbench_000006",
       "condition": "A2",
-      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(60) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(60) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_REDACTED\"}"
     },
     {
       "endpoint": "mid@SiliconFlow",
       "item_id": "ocrbench_000924",
       "condition": "A2",
-      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(112) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_3EmVXNso2GI7uK8e5JmXL8sJ2fl\"}"
+      "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"code\\\":20015,\\\"message\\\":\\\"height(23) or width(112) must be larger than 28 for Qwen 3 VL models.\\\",\\\"data\\\":null}\",\"provider_name\":\"SiliconFlow\",\"is_byok\":false}},\"user_id\":\"user_REDACTED\"}"
     }
   ]
 }
