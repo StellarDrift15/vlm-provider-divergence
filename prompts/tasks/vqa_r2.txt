@@ -1,0 +1,2 @@
+{question}
+Use a single word or phrase as your answer to the question.

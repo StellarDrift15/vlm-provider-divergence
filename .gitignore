@@ -10,6 +10,9 @@ data/canaries/
 # pilot_experiments/07_textonly_items.py; only IDs and hashes are committed)
 data/text/
 
+# hand-check pages (they hold benchmark images) and their answer key
+data/handcheck/
+
 # left over from the shelved provenance-laundering project, if present locally
 data/memsyco/
 

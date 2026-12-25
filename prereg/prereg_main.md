@@ -286,3 +286,7 @@ The main study has no go/no-go gate.
   `prompts/tasks/vqa_text.txt` belong to the text-only control
   (`prereg/prereg_textonly.md`). The six prompts of this study are byte-identical, and all of
   its replies were collected before the change. Only the manifest digest differs.
+- **2026-12-25: eight prompt files added to the manifest.** The files `prompts/tasks/*_r1.txt` and
+  `*_r2.txt` are the reworded prompts of the follow-up tests (`prereg/prereg_followup.md`). The
+  prompts of this study are byte-identical, and all of its replies were collected before the
+  change. Only the manifest digest differs.

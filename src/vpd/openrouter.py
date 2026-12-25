@@ -61,12 +61,14 @@ class Request:
     top_logprobs: int = 0            # A7 only: > 0 asks for logprobs of the generated tokens
     provider_tag: str = ""           # pin one endpoint of a provider (e.g. "deepinfra/fp8"); "" = by name
     extra_body: dict[str, Any] = field(default_factory=dict)   # per-model request fields (e.g. reasoning)
+    seed: int | None = None          # None = the run's seed; set only for the temperature-1 draws (U1, U2)
 
     def key_fields(self, mock: bool, seed: int) -> dict[str, Any]:
         k = {"model": self.model, "provider": self.provider, "image_sha256": self.image_sha256,
              "image_format": self.image_format, "prompt": self.prompt,
              "temperature": self.temperature, "max_tokens": self.max_tokens,
-             "repeat": self.repeat, "run_tag": self.run_tag, "seed": seed, "mock": mock}
+             "repeat": self.repeat, "run_tag": self.run_tag,
+             "seed": seed if self.seed is None else self.seed, "mock": mock}
         if self.top_logprobs:        # only when set, so every earlier cache key is unchanged
             k["top_logprobs"] = self.top_logprobs
         if self.provider_tag:
@@ -234,7 +236,7 @@ class Client:
             "messages": [{"role": "user", "content": content}],
             "temperature": req.temperature,
             "max_tokens": req.max_tokens,
-            "seed": self.seed,
+            "seed": self.seed if req.seed is None else req.seed,
             "provider": {"order": [req.provider_tag or req.provider], "allow_fallbacks": False},
             "usage": {"include": True},
         }

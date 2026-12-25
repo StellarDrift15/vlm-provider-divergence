@@ -233,14 +233,14 @@ def _git(*args: str) -> str | None:
     return r.stdout if r.returncode == 0 else None
 
 
-def prereg_problem() -> str | None:
+def prereg_problem(prereg: str = PREREG, tag: str = TAG) -> str | None:
     """The pre-registration must be tagged, and unchanged since then outside its Deviations."""
-    frozen = _git("show", f"{TAG}:{PREREG}")
+    frozen = _git("show", f"{tag}:{prereg}")
     if frozen is None:
-        return f"{PREREG} is not frozen: tag {TAG} does not exist"
+        return f"{prereg} is not frozen: tag {tag} does not exist"
     body = lambda s: s.split("\n## Deviations", 1)[0]  # noqa: E731
-    if body(frozen) != body((ROOT / PREREG).read_text()):
-        return f"{PREREG} changed after tag {TAG} (outside Deviations)"
+    if body(frozen) != body((ROOT / prereg).read_text()):
+        return f"{prereg} changed after tag {tag} (outside Deviations)"
     return None
 
 

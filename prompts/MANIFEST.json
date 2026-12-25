@@ -1,10 +1,18 @@
 {
   "tasks/box.txt": "f8d702e417607f1ca18a55d41b122e1620292a0985a788e4e89b99254df48dc0",
+  "tasks/box_r1.txt": "c397091802997a8e116cc5a2e203fe7c4a89869de3c0edcabbb2853bff13f78b",
+  "tasks/box_r2.txt": "ff5848ecde6924bad2da499d9fff1d3d901a3d51080b7d3dff8e34851fd5804e",
   "tasks/canary.txt": "b2521012ccba84c96e8dca02b74777e6f0db4fad86377cfb5c05298ccae37425",
   "tasks/chart.txt": "fcd89b4a93ebd597d7bc66104c9353cfa22bb01c29292e06ae6fcae3a9a26e8b",
+  "tasks/chart_r1.txt": "4472fbe1ec281f2f55e2ddee66abb7ffbe6c2db525692e345165f6ee2467230f",
+  "tasks/chart_r2.txt": "559efed4eac0609561c03f9327702f496b9026a83e94a1728cfdefedfc4e8710",
   "tasks/chart_text.txt": "7c4174af0b73bb7499c33ee76b391943441a464e828691f12585ce2271993160",
   "tasks/mcq.txt": "e24e9e782fe2fdb71068132a6387ec789bd85c2eeecfbe4d78d2c20110b28016",
   "tasks/ocr.txt": "337f6ffb5ccf74cc94ab1d2c0611f1e4c7d75d8062f7050783477f151f55bbb5",
+  "tasks/ocr_r1.txt": "92cef459661bf4cc9382775b34ddf147bacf41edfe58c8f14a5c23ad031bc5e3",
+  "tasks/ocr_r2.txt": "3d14485ff4a53c6c0bdcc5e4322b727c38fa5a38828cdb1366e343d83089d4a0",
   "tasks/vqa.txt": "38898c913aae3ae2521e745571097d0b755f51f7c6e04e0f66d234334154f042",
+  "tasks/vqa_r1.txt": "002482db2ca9b599451aa45fb9d49994c28874f836afd62b010badddf744df81",
+  "tasks/vqa_r2.txt": "5c51bfe3d7178ad0a0252a894b03cf6c7112983bc8519930789c3a312cc183a0",
   "tasks/vqa_text.txt": "4fd090866c5cb1d42b5fa5886ff329444aec1981dcca38f457acbd015cd34291"
 }

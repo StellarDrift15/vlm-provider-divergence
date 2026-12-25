@@ -1,0 +1,76 @@
+# Follow-up tests J, B, L and K (prereg/prereg_followup.md). Everything below that also exists
+# in configs/main.toml has the same value there (tests/test_followup.py checks this), except
+# the MMStar reply limit, which is [followup].mcq_max_tokens.
+
+[run]
+name = "followup"
+seed = 2027
+temperature = 0.0
+concurrency = 6
+max_new_calls = 60000      # guard per stage run
+max_usd = 20.0             # guard per stage run
+box_format = "rel1000"
+box_format_by_model = { gemma = "rel1000_yx" }
+
+[run.max_tokens]
+ocr = 64
+vqa = 32
+chart = 32
+box = 64
+
+[followup]
+image_run = "main"         # items, and the provider replies A1/A2
+text_run = "textonly"      # text versions, and the provider replies T1/T2
+provider = "DeepInfra"     # serves all three models: J sampling, K and B
+second_tag = "deepinfra/turbo"      # B: DeepInfra's second Gemma endpoint
+listed = { "deepinfra/fp8" = "fp8", "deepinfra/turbo" = "fp4" }   # B stops if the listing changes
+mcq_max_tokens = 512       # L
+draws = 10                 # J: draw k sends seed 2027 + k
+draw_temperature = 1.0     # J
+min_draws = 8              # J: fewer valid draws in either version drops the item
+bins = [0.0, 0.2, 0.5]     # J: u = 0; (0, 0.2]; (0.2, 0.5]; above 0.5
+min_bin = 10               # J: smaller bins are merged with the bin below
+margin = 0.02              # B: TOST; K: "about as many"
+max_unread = 0.10          # L: more items lost than this = inconclusive
+gap_hours = [2.5, 4.0]     # K0b after K0, B2 after B1, L2 after L1
+
+[models]
+large = "qwen/qwen3-vl-235b-a22b-instruct"
+mid = "qwen/qwen3-vl-30b-a3b-instruct"
+gemma = "google/gemma-4-31b-it"
+
+[providers]
+large = ["Parasail", "DeepInfra"]
+mid = ["DeepInfra", "SiliconFlow"]
+gemma = ["Featherless", "Parasail", "DeepInfra", "PrimeIntellect", "SiliconFlow"]   # all listed fp8
+
+# Exact endpoint to pin where a provider lists several for one model (DeepInfra lists four
+# for Gemma 4, one of them fp4). Requests use provider.order = [tag]. Tags from the
+# 2026-12-22 endpoint list; re-check with `make endpoints` before the tag.
+[provider_tags]
+"gemma@Featherless" = "featherless/fp8"
+"gemma@Parasail" = "parasail/fp8"
+"gemma@DeepInfra" = "deepinfra/fp8"
+"gemma@PrimeIntellect" = "primeintellect/fp8"
+"gemma@SiliconFlow" = "siliconflow/fp8"
+
+[request_extra.gemma]
+reasoning = { enabled = false }
+
+[prices]
+"gemma@DeepInfra/turbo" = { in = 0.135, out = 0.51 }   # 2026-12-25 listing
+"large@Parasail" = { in = 0.21, out = 1.90 }
+"large@DeepInfra" = { in = 0.20, out = 0.88 }
+"mid@DeepInfra" = { in = 0.15, out = 0.60 }
+"mid@SiliconFlow" = { in = 0.29, out = 1.00 }
+"gemma@Featherless" = { in = 0.108, out = 0.324 }
+"gemma@Parasail" = { in = 0.15, out = 0.40 }
+"gemma@DeepInfra" = { in = 0.20, out = 0.40 }
+"gemma@PrimeIntellect" = { in = 0.195, out = 0.327 }
+"gemma@SiliconFlow" = { in = 0.75, out = 1.00 }
+default = { in = 0.30, out = 1.50 }
+
+[analysis]
+confirmatory_models = ["large", "mid"]
+replication_models = ["gemma"]
+n_boot = 10000

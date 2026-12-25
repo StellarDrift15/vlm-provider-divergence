@@ -1,0 +1,2 @@
+{question}
+Give only a single word or number as your answer.

@@ -252,6 +252,31 @@ Then redact the account ID from error messages and run the analysis once (free):
 python pilot_experiments/08_textonly_analyze.py --config configs/textonly.toml
 ```
 
+### 4d. Follow-up tests J, K, B, L and I (after their prereg is tagged `vlm-prereg-followup`)
+
+**[PAID, about $9 in total]** The author runs these. Each condition asks before it spends. Take the
+snapshot first on every UTC day with paid calls.
+
+```
+[ -f data/endpoints/$(date -u +%F).json ] || python pilot_experiments/00_snapshot_endpoints.py --config configs/main.toml
+# session 1
+for c in K0 K1 K2 B1 L1; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
+# session 2: K0b, B2 and L2 each start 2.5 to 4 hours after K0, B1 and L1 started
+for c in K0b B2 L2; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
+# any time after the tag
+for c in U1 U2; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
+```
+
+Then redact the account ID from error messages and analyse each test once (free):
+
+```
+python pilot_experiments/09_followup_analyze.py --config configs/followup.toml --test J   # then B, L, K
+```
+
+Hand check (free): `python pilot_experiments/10_handcheck.py --config configs/followup.toml make` writes one
+page per rater to `data/handcheck/`. Raters must not open `key.json` there. Then `analyze labels_1.csv
+labels_2.csv`.
+
 ---
 
 ## 5. Paper (after results exist)
@@ -279,6 +304,7 @@ python pilot_experiments/08_textonly_analyze.py --config configs/textonly.toml
 | retry of gemma@Featherless A3–A5 | ~$0.06 | $0.02 | 2026-12-24/25 |
 | text-only T1 + T2 | ~$1.15 | $0.57 | 2026-12-25 |
 | drift A6 | dropped | – | |
+| follow-up K, B, L, J | ~$9 | | |
 | **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
 ## 7. Quick reference
