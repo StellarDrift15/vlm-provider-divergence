@@ -7,7 +7,8 @@ are in `summary.json`; if this file disagrees with it, the JSON is right. Items 
 **Status:** all pre-registered conditions are complete. A1-A5 and A7 ran on 2026-12-23, and
 the day-apart repeat (A2b) on 2026-12-24. The failed gemma@Featherless calls in A3-A5 were
 retried on 2026-12-24/25. That late retry and a missed endpoint snapshot are recorded under
-Deviations in the prereg.
+Deviations in the prereg. The separate text-only control ran on 2026-12-25 and has its own
+section near the end.
 
 ## What was run
 
@@ -215,9 +216,40 @@ comparisons select on the outcome and are only indicative. H1-H3 do not use MMSt
 8. **Account ID removed.** The OpenRouter account ID inside error messages was replaced
    with `user_REDACTED`. Nothing else in the responses was changed.
 
-## Still to do
+## Text-only control (separate pre-registration)
 
-- Text-only control (`prereg/prereg_textonly.md`): frozen 2026-12-25, not run yet.
+The ChartQA and TextVQA questions were asked again with the image replaced by text (the
+chart's data table, or OCR tokens). Plan: `prereg/prereg_textonly.md`, tag
+`vlm-prereg-textonly`. All numbers: `results/textonly/summary.json`; full tables:
+`results/textonly/SUMMARY.md`.
+
+**Run:** 2026-12-25 UTC. T1 and T2 have 8,928 replies each, with no errors and no provider
+mismatches. T2 started 2 h 42 min after T1 (planned: 2.5 to 4 h). $0.57 in total. No
+deviations. The image arm reuses A1 and A2.
+
+**Hypotheses (ChartQA, 500 items).** Excess in points, 95% CI:
+
+| pair | text only | image | image minus text | T-H1 Holm p | T-H2 Holm p |
+|---|---|---|---|---|---|
+| large: DeepInfra vs Parasail | +2.0 [+0.5, +3.6] | +5.8 [+3.7, +8.0] | +3.8 [+1.3, +6.4] | 0.0048 | 0.0032 |
+| mid: DeepInfra vs SiliconFlow | +2.9 [+1.3, +4.5] | +6.5 [+4.2, +8.8] | +3.6 [+0.9, +6.3] | 0.0002 | 0.0044 |
+
+- **Both hypotheses are supported for both pairs.** The reading fixed in advance: part of the
+  effect appears without images, and it is larger with them.
+- **Gemma replication:** the text-only effect is supported in 10 of 10 pairs (+1.3 to +5.3).
+  "Larger with images" is supported in 7 of 10. In the other three (DeepInfra vs Parasail,
+  DeepInfra vs PrimeIntellect, Parasail vs PrimeIntellect) the difference is about +2 and
+  inconclusive.
+- **Secondary:** resampling charts instead of items gives nearly the same intervals. In the
+  text arm, 2-vs-2 splits follow the provider in 11 of 11 cases (large) and 10 of 11 (mid).
+
+**TextVQA (descriptive, 492 items) does not show the same pattern.** For large the effect is
+bigger with text only (+11.0 vs +6.3; image minus text -4.7 [-8.4, -0.9]). Mid leans the same
+way (-3.0 [-6.6, +0.5]). Gemma is mixed (-4.0 to +7.6). Report this next to the ChartQA result.
+
+**Limits.** The arms also differ in difficulty, prompt wording and run day, so this does not
+show that the vision encoder is the cause. Text-only accuracy is lower: for large, 81% vs
+89-90% on ChartQA and 42% vs 83% on TextVQA. OCR tokens are a weak substitute for the photo.
 
 ## Wording
 

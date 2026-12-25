@@ -229,6 +229,9 @@ result (with TOST equivalence per pair).
 
 ### 4c. Text-only control (after its prereg is tagged `vlm-prereg-textonly`)
 
+**Done 2026-12-25 (UTC).** Results: `results/textonly/SUMMARY.md`. The prereg allows one
+analysis, so do not collect T1 or T2 again.
+
 Free, once per machine (rebuilds the texts and checks them against the frozen hashes):
 
 ```
@@ -274,9 +277,9 @@ python pilot_experiments/08_textonly_analyze.py --config configs/textonly.toml
 | main day 1 (A1–A5, A7) | $10.45 (cap $20 per stage) | $6.91 | 2026-12-23 |
 | main A2b (day-apart repeat) | $4.22 | $2.76 | 2026-12-24 |
 | retry of gemma@Featherless A3–A5 | ~$0.06 | $0.02 | 2026-12-24/25 |
-| text-only T1 + T2 | ~$1.15 | | |
+| text-only T1 + T2 | ~$1.15 | $0.57 | 2026-12-25 |
 | drift A6 | dropped | – | |
-| **total so far** | ≤ $40 | $10.43 | 2026-12-25 |
+| **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
 ## 7. Quick reference
 
