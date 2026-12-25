@@ -217,7 +217,7 @@ comparisons select on the outcome and are only indicative. H1-H3 do not use MMSt
 
 ## Still to do
 
-- Text-only control (`prereg/prereg_textonly.md`): draft, not frozen, nothing run yet.
+- Text-only control (`prereg/prereg_textonly.md`): frozen 2026-12-25, not run yet.
 
 ## Wording
 

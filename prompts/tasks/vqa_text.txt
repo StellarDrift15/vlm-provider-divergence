@@ -1,0 +1,6 @@
+Here is the text found in an image:
+
+{context}
+
+{question}
+Answer the question using a single word or phrase.

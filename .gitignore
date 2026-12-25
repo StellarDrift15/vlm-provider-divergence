@@ -6,6 +6,10 @@
 data/images/
 data/canaries/
 
+# text that replaces the images in the text-only control (rebuilt by
+# pilot_experiments/07_textonly_items.py; only IDs and hashes are committed)
+data/text/
+
 # left over from the shelved provenance-laundering project, if present locally
 data/memsyco/
 

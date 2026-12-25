@@ -4,6 +4,7 @@
     python pilot_experiments/03_run.py --condition A1
     python pilot_experiments/03_run.py --condition A6 --run-tag drift-20270115
     python pilot_experiments/03_run.py --condition A2b --run-tag a2b-20270107   (>= 24 h after A2)
+    python pilot_experiments/03_run.py --config configs/textonly.toml --condition T1   (then T2)
 
 Shows the number of uncached calls and an estimated cost, asks before spending,
 then writes every response (with provider served, usage and cost) to
@@ -17,7 +18,7 @@ from dataclasses import asdict
 
 from _common import setup
 
-from vpd import conditions
+from vpd import conditions, textonly
 from vpd.config import write_run_meta
 from vpd.io import confirm_spend, read_jsonl, rel, stage_args, write_jsonl
 from vpd.openrouter import make_client
@@ -25,7 +26,7 @@ from vpd.prompts import verify_all
 
 
 def extra(ap):
-    ap.add_argument("--condition", required=True, choices=["A1", "A2", "A2b", "A3", "A4", "A5", "A6", "A7"])
+    ap.add_argument("--condition", required=True, choices=["A1", "A2", "A2b", "A3", "A4", "A5", "A6", "A7", "T1", "T2"])
     ap.add_argument("--run-tag", default="", help="required for A2b (day-apart repeat) and A6 (drift rerun)")
 
 
@@ -44,9 +45,21 @@ if args.condition == "A2b":
         print(f"[A2b] mock run: 24 h rule not enforced ({problem})")
     elif problem:
         sys.exit(f"A2b refused: {problem}")
-items = read_jsonl(paths["items"])
-canaries = read_jsonl(paths["canaries"]) if paths["canaries"].exists() else []
-reqs = conditions.build(cfg, args.condition, items, canaries, run, args.run_tag)
+if (args.condition in textonly.CONDITIONS) != ("textonly" in cfg):
+    sys.exit("T1 and T2 run with --config configs/textonly.toml, and only they do")
+if args.condition in textonly.CONDITIONS:
+    if args.run_tag:
+        sys.exit("T1 and T2 take no --run-tag")
+    stop_for, notes = textonly.preflight(cfg, args.condition, paths["responses"], args.mock)
+    for n in notes:
+        print(f"[{args.condition}] NOTE: {n}")
+    if stop_for:
+        sys.exit(f"{args.condition} refused:\n  " + "\n  ".join(stop_for))
+    reqs = textonly.build(cfg, args.condition, textonly.load_items(cfg, args.mock))
+else:
+    items = read_jsonl(paths["items"])
+    canaries = read_jsonl(paths["canaries"]) if paths["canaries"].exists() else []
+    reqs = conditions.build(cfg, args.condition, items, canaries, run, args.run_tag)
 client = make_client(cfg, args.mock)
 todo = list({client.key(r): r for r in reqs if not client.is_cached(r)}.values())  # unique inputs
 confirm_spend(len(todo), sum(r.est_usd for r in todo), f"{args.condition}", args.mock, args.yes)

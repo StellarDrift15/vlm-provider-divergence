@@ -227,6 +227,28 @@ author's design decisions (which models, which resolutions, budget). **Stop and 
 the author before writing any of it.** The NO-GO pilot itself is still a reportable
 result (with TOST equivalence per pair).
 
+### 4c. Text-only control (after its prereg is tagged `vlm-prereg-textonly`)
+
+Free, once per machine (rebuilds the texts and checks them against the frozen hashes):
+
+```
+python pilot_experiments/07_textonly_items.py --config configs/textonly.toml
+```
+
+**[PAID, ~$0.60 each]** The author runs T1, then the same lines with `T2` 2.5 to 4 hours after
+T1 started. Take the snapshot before both: the UTC day may have changed.
+
+```
+python pilot_experiments/00_snapshot_endpoints.py --config configs/main.toml
+caffeinate -i python pilot_experiments/03_run.py --config configs/textonly.toml --condition T1
+```
+
+Then redact the account ID from error messages and run the analysis once (free):
+
+```
+python pilot_experiments/08_textonly_analyze.py --config configs/textonly.toml
+```
+
 ---
 
 ## 5. Paper (after results exist)
@@ -252,6 +274,7 @@ result (with TOST equivalence per pair).
 | main day 1 (A1–A5, A7) | $10.45 (cap $20 per stage) | $6.91 | 2026-12-23 |
 | main A2b (day-apart repeat) | $4.22 | $2.76 | 2026-12-24 |
 | retry of gemma@Featherless A3–A5 | ~$0.06 | $0.02 | 2026-12-24/25 |
+| text-only T1 + T2 | ~$1.15 | | |
 | drift A6 | dropped | – | |
 | **total so far** | ≤ $40 | $10.43 | 2026-12-25 |
 

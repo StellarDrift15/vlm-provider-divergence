@@ -1,0 +1,63 @@
+# Text-only control (prereg/prereg_textonly.md). The main study's ChartQA and TextVQA
+# questions with the image replaced by text. Conditions T1 and T2 only, 17,856 calls.
+# Everything below that also exists in configs/main.toml has the same value there
+# (tests/test_textonly.py checks this).
+
+[run]
+name = "textonly"
+seed = 2027
+temperature = 0.0
+concurrency = 6
+max_new_calls = 60000      # guard per stage run
+max_usd = 20.0             # guard per stage run
+
+[run.max_tokens]
+vqa = 32
+chart = 32
+
+[textonly]
+image_run = "main"         # the image arm: this run's items and its A1/A2 replies
+benchmarks = ["chartqa", "textvqa"]
+image_snapshot = "data/endpoints/2026-12-23.json"   # endpoint list on the image arm's run day
+negligible_margin = 0.02   # TOST margin for calling the text-only effect negligible
+t2_gap_hours = [2.5, 4.0]  # T2 starts this long after T1 starts
+
+[models]
+large = "qwen/qwen3-vl-235b-a22b-instruct"
+mid = "qwen/qwen3-vl-30b-a3b-instruct"
+gemma = "google/gemma-4-31b-it"
+
+[providers]
+large = ["Parasail", "DeepInfra"]
+mid = ["DeepInfra", "SiliconFlow"]
+gemma = ["Featherless", "Parasail", "DeepInfra", "PrimeIntellect", "SiliconFlow"]   # all listed fp8
+
+# Exact endpoint to pin where a provider lists several for one model (DeepInfra lists four
+# for Gemma 4, one of them fp4). Requests use provider.order = [tag]. Tags from the
+# 2026-12-22 endpoint list; re-check with `make endpoints` before the tag.
+[provider_tags]
+"gemma@Featherless" = "featherless/fp8"
+"gemma@Parasail" = "parasail/fp8"
+"gemma@DeepInfra" = "deepinfra/fp8"
+"gemma@PrimeIntellect" = "primeintellect/fp8"
+"gemma@SiliconFlow" = "siliconflow/fp8"
+
+[request_extra.gemma]
+reasoning = { enabled = false }
+
+[prices]
+"large@Parasail" = { in = 0.21, out = 1.90 }
+"large@DeepInfra" = { in = 0.20, out = 0.88 }
+"mid@DeepInfra" = { in = 0.15, out = 0.60 }
+"mid@SiliconFlow" = { in = 0.29, out = 1.00 }
+"gemma@Featherless" = { in = 0.108, out = 0.324 }
+"gemma@Parasail" = { in = 0.15, out = 0.40 }
+"gemma@DeepInfra" = { in = 0.20, out = 0.40 }
+"gemma@PrimeIntellect" = { in = 0.195, out = 0.327 }
+"gemma@SiliconFlow" = { in = 0.75, out = 1.00 }
+default = { in = 0.30, out = 1.50 }
+
+[analysis]
+confirmatory_models = ["large", "mid"]
+replication_models = ["gemma"]
+n_boot = 10000

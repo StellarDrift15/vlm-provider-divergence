@@ -282,3 +282,7 @@ The main study has no go/no-go gate.
     parameters as in the 2026-12-23 snapshot. The only listed change among them is a lower
     price for gemma@PrimeIntellect.
   - A change that appeared and was reversed between the two snapshots would not be seen.
+- **2026-12-25: two prompt files added to the manifest.** `prompts/tasks/chart_text.txt` and
+  `prompts/tasks/vqa_text.txt` belong to the text-only control
+  (`prereg/prereg_textonly.md`). The six prompts of this study are byte-identical, and all of
+  its replies were collected before the change. Only the manifest digest differs.

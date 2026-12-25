@@ -1,0 +1,6 @@
+Here is the data table of a chart:
+
+{context}
+
+{question}
+Answer with a single word or number only.

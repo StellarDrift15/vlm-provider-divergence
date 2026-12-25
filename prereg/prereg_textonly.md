@@ -1,7 +1,7 @@
 # Pre-registration: text-only control
 
-**Status: DRAFT for the author's review.** Not frozen, no tag, nothing run. This is a
-follow-up to `prereg/prereg_main.md` (tag `vlm-prereg-main`) and changes nothing in it.
+**Status: FROZEN 2026-12-25 (UTC)** at git tag `vlm-prereg-textonly`, before any text-only
+request was sent. Only the Deviations section may change after the tag. This is a follow-up to `prereg/prereg_main.md` (tag `vlm-prereg-main`) and changes nothing in it.
 
 ## Question
 
@@ -15,8 +15,9 @@ questions with the image replaced by text that holds the same information.
 
 ## What was already known when this was written
 
-This design was written **after** seeing the main study's day 1 results (2026-12-23), so the
-image-arm numbers below are known. No text-only request has been sent.
+This design was written **after** seeing the main study's day 1 results (2026-12-23), and the
+day-apart repeat (A2b) came in before it was frozen, so the image-arm numbers below are
+known. No text-only request has been sent.
 
 - Image-arm excess on ChartQA: large +5.8 points, mid +6.5 points (500 items each).
 - Providers in every pair billed identical prompt tokens for the same image request, which
@@ -31,7 +32,9 @@ data table for each chart (`ahmed-masry/ChartQA` on Hugging Face, file
 
 - Checked 2026-12-23: all 500 items match exactly one chart by question type, question and
   label, and all 500 charts have a table. There are 457 distinct tables.
-- Tables have a median of 166 characters and a maximum of 843.
+- Tables have a median of 164.5 characters and a maximum of 842.
+- The table is sent as the CSV text of the release. Only the line endings are changed to `\n`
+  and whitespace is stripped at both ends.
 - The reference answer appears literally in the table for 399 items. Many of the others need
   counting or arithmetic. Some questions ask about colour or layout, which a table cannot
   answer. They are kept, because this study compares providers with each other and does not
@@ -138,7 +141,8 @@ a modest reduction.
 - TextVQA alone, and ChartQA and TextVQA pooled.
 - 2-vs-2 splits that follow the provider, in the text arm.
 - Accuracy per endpoint in both arms.
-- Bootstrap resampling charts instead of items, because some charts have several questions.
+- Bootstrap resampling charts (for TextVQA, photos) instead of items, because some have several
+  questions.
 - Repetition loops and cut-off replies per endpoint, in particular on gemma@PrimeIntellect.
 
 ## Limits on interpretation
@@ -165,18 +169,21 @@ a modest reduction.
 ## Budget
 
 17,856 calls. At the configured prices, with every reply using its full token limit, the
-estimate is about $1.05. The author approves each paid stage. The existing guards of 60,000
+estimate is about $1.15. The author approves each paid stage. The existing guards of 60,000
 new calls and $20 per stage apply.
 
 ## Before freezing
 
-1. The author reviews this draft line by line. The design decisions below are settled.
-2. Code: text-only requests, T1 and T2, the two prompt files, the item list with table hashes,
-   the paired image-minus-text analysis, and tests with mock replies.
-3. Adding the two prompt files changes `prompts/MANIFEST.json`. The six existing prompts stay
+1. The author read the draft and approved it on 2026-12-25 (UTC).
+2. Code: done 2026-12-25. `src/vpd/textonly.py`, `configs/textonly.toml`,
+   `pilot_experiments/07_textonly_items.py` and `08_textonly_analyze.py`, and
+   `tests/test_textonly.py`. `03_run.py` refuses a real T1 or T2 without the tag, without that
+   day's endpoint snapshot, or if T2 is too early. The analysis refuses until T2 is complete.
+3. The two new prompt files change `prompts/MANIFEST.json`. The six existing prompts are
    byte-identical, and the addition is recorded under Deviations in `prereg_main.md`.
-4. Check the licence before committing any table text. The dataset card lists GPL-3.0. The
-   default is to commit only IDs and hashes, and rebuild the tables from source.
+4. Licence: the dataset card lists GPL-3.0, so no table text is committed.
+   `data/items/textonly.jsonl` holds IDs, chart names and hashes, and the texts are rebuilt from
+   source and checked against the hashes.
 5. Commit, then tag `vlm-prereg-textonly` before the first paid call.
 
 **Decisions made by the author (2026-12-23):**

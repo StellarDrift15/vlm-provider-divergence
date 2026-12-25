@@ -49,7 +49,7 @@ class Request:
     item_id: str
     condition: str             # A1..A6 (logged; not part of the cache key)
     prompt: str
-    image_path: str            # encoded image bytes on disk
+    image_path: str            # encoded image bytes on disk; "" = text-only request (T1, T2)
     image_sha256: str
     image_format: str = "png"
     max_tokens: int = 48
@@ -223,12 +223,15 @@ class Client:
 
     def build_body(self, req: Request) -> dict[str, Any]:
         """The JSON body sent to OpenRouter for one request."""
-        img = to_abs(req.image_path).read_bytes()
+        content: list[dict[str, Any]] = [{"type": "text", "text": req.prompt}]
+        if req.image_path:
+            img = to_abs(req.image_path).read_bytes()
+            content.insert(0, {"type": "image_url", "image_url": {"url": data_url(img, req.image_format)}})
+        elif req.image_sha256 or req.image_format != "none":
+            raise ValueError(f"{req.item_id}: request has no image path but is not marked text-only")
         body: dict[str, Any] = {
             "model": req.model,
-            "messages": [{"role": "user", "content": [
-                {"type": "image_url", "image_url": {"url": data_url(img, req.image_format)}},
-                {"type": "text", "text": req.prompt}]}],
+            "messages": [{"role": "user", "content": content}],
             "temperature": req.temperature,
             "max_tokens": req.max_tokens,
             "seed": self.seed,
