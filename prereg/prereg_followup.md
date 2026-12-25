@@ -33,7 +33,8 @@ All replies of the main study and the text-only control had been collected and a
   explained answers. In A1 it read no letter in 126 to 134 of 500 replies per Gemma endpoint, 72
   and 88 for mid, and 16 and 20 for large. In up to 20 more per endpoint the letter came from
   mid-sentence, sometimes the word "A". H1-H3 of the main study do not use MMStar.
-- **B:** no reply from the second DeepInfra endpoint has been collected.
+- **B:** no reply from the second DeepInfra endpoint has been collected on the items B uses. Two
+  test calls on pilot items are described under "Before freezing".
 - **K:** no reworded prompt has been sent.
 
 ## Common rules
@@ -235,9 +236,9 @@ each paid stage. The guards of 60,000 new calls and $20 per stage apply.
 ## Before freezing
 
 1. The author reads this and settles the open decisions below.
-2. **[PAID, under $0.01]** Two test calls confirm that `deepinfra/turbo` accepts images and returns
-   no reasoning tokens. The listing shows image support per model, not per endpoint. If it
-   rejects images, B is dropped before the tag.
+2. Test calls: done 2026-12-25, $0.0001. Two pilot items, which are not used in B, were sent to
+   `deepinfra/turbo`. It read both images correctly, returned no reasoning tokens and billed at
+   its listed price. B stays in the plan.
 3. Code: done 2026-12-25. `src/vpd/followup.py`, `src/vpd/handcheck.py`, `configs/followup.toml`,
    `pilot_experiments/09_followup_analyze.py` and `10_handcheck.py`, with tests and a mock run.
    `03_run.py` refuses a real run without the tag, without that day's endpoint snapshot, if an

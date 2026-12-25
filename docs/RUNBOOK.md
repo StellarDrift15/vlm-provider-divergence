@@ -304,6 +304,7 @@ labels_2.csv`.
 | retry of gemma@Featherless A3–A5 | ~$0.06 | $0.02 | 2026-12-24/25 |
 | text-only T1 + T2 | ~$1.15 | $0.57 | 2026-12-25 |
 | drift A6 | dropped | – | |
+| test calls to `deepinfra/turbo` | <$0.01 | $0.0001 | 2026-12-25 |
 | follow-up K, B, L, J | ~$9 | | |
 | **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
