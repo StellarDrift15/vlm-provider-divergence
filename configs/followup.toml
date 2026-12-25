@@ -47,7 +47,7 @@ extra = { reasoning = { effort = "low" } }
 model = "mistralai/mistral-large-4-0"
 provider = "Mistral"
 tag = "mistral/zdr"
-extra = { reasoning = { enabled = false } }
+extra = { reasoning = { effort = "low" } }   # it cannot be turned off
 
 [models]
 large = "qwen/qwen3-vl-235b-a22b-instruct"

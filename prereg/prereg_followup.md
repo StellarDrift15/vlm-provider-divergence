@@ -1,8 +1,8 @@
 # Pre-registration: follow-up tests
 
-**Status: DRAFT, not frozen.** To be frozen at git tag `vlm-prereg-followup` before any request
-below is sent. After the tag, only the Deviations section may change. This changes nothing in
-`prereg_main.md` or `prereg_textonly.md`.
+**Status: FROZEN 2026-12-25 (UTC)** at git tag `vlm-prereg-followup`, before any request of the
+conditions below was sent. Only the Deviations section may change after the tag. This changes nothing
+in `prereg_main.md` or `prereg_textonly.md`.
 
 ## Why these tests
 
@@ -257,7 +257,8 @@ are left out. The same two texts on the same item are judged once: 1,350 text pa
 
 **Judges.** GPT-6.1 Terra (OpenAI) and Mistral Large 4 (Mistral). Judges from Alibaba and Google are
 left out because they made the studied models, and Claude is left out because it helped build the
-study. Each judge labels all 1,350 text pairs once at temperature 0: 2,700 calls. OpenRouter does not
+study. Each judge labels all 1,350 text pairs once at temperature 0, with low
+reasoning effort: 2,700 calls. OpenRouter does not
 list a temperature setting for GPT-6.1 Terra, so that judge may ignore it.
 
 **What a judge sees.** The question and the two replies in random order (`prompts/tasks/judge.txt`). It
@@ -309,13 +310,13 @@ N can be labelled any time after the tag, before M is analysed. Target: data com
 | M | 2,700 | about $1 | $5.35 |
 | **total** | **104,980** | **about $10** | **about $19.70** |
 
-Expected costs use the token counts of earlier runs and prices listed on 2026-12-25. For M there is no
-earlier run, so its figure is a rough guess. The author approves each paid stage. The guards of 60,000 new
+Expected costs use the token counts of earlier runs and prices listed on 2026-12-25. For M there is
+only one test call per judge, so its figure is a rough guess. The author approves each paid stage. The guards of 60,000 new
 calls and $20 apply to each stage separately. U1 and U2 are separate stages.
 
 ## Before freezing
 
-1. The author reads this and settles the open decision below.
+1. The author approved this plan and settled the decision below on 2026-12-25.
 2. Test calls: done 2026-12-25, $0.0001. Two pilot items, which are not used in B, were sent to
    `deepinfra/turbo`. It read both images correctly, returned no reasoning tokens and billed at
    its listed price. B stays in the plan.
@@ -326,15 +327,13 @@ calls and $20 apply to each stage separately. U1 and U2 are separate stages.
 4. The nine new prompts (eight rewordings and the judge prompt) are in `prompts/MANIFEST.json`. The
    prompts of the earlier studies are byte-identical, and the additions are recorded in the Deviations
    of the earlier plans. Every new condition has its own run tag, so no saved reply is reused by mistake.
-5. Judge test calls: one per judge on 2026-12-25, on a pilot item not used in M. GPT-6.1 Terra gave a
-   readable label ($0.0001). **Mistral Large 4 rejected the request**, because it does not support turning
-   reasoning off. No label came back. **Open:** its reasoning setting must be changed and tested again.
+5. Judge test calls: done 2026-12-25, $0.0004, on a pilot item not used in M. Both judges gave a readable
+   label. Mistral Large 4 first rejected the request, because its reasoning cannot be turned off. It was
+   then set to low, the same setting as GPT-6.1 Terra, and answered.
 6. Commit, then tag `vlm-prereg-followup`.
 
-**Open decision for the author:**
-
-- **Second repeat for K:** K0b also serves B. Dropping it for large and mid saves about $0.35, but
-  would mean using older repeats as the noise floor. Recommended: keep it.
+**Decided by the author:** the second repeat for K (K0b) is kept. It also serves B. Dropping it for large
+and mid would have saved about $0.35, but would have meant using older repeats as the noise floor.
 
 ## Not included
 
