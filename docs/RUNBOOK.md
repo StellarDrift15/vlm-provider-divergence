@@ -311,7 +311,9 @@ python pilot_experiments/11_judge.py --config configs/followup.toml analyze     
 | drift A6 | dropped | – | |
 | test calls to `deepinfra/turbo` | <$0.01 | $0.0001 | 2026-12-25 |
 | test calls to the two judges (Mistral's first was rejected) | <$0.01 | $0.0004 | 2026-12-25 |
-| follow-up K, B, L, J, M | ~$10 | | |
+| follow-up S1 (K0, K1, K2, B1), with 39 retried calls | ~$1.95 | $2.01 | 2026-12-25/26 |
+| follow-up S2 (K0b, B2) | ~$0.70 | $0.77 | 2026-12-26 |
+| follow-up L, J, M | ~$7.30 | | |
 | **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
 ## 7. Quick reference

@@ -346,4 +346,21 @@ longer answers, default routing and a repeat after several weeks are not planned
 
 ## Deviations
 
-None yet.
+- **2026-12-26: S2 starts late.** S1 started at 21:49 UTC on 2026-12-25, so S2 was due to start between
+  00:19 and 01:49 UTC. The author missed that window, and S2 had not started by 03:22 UTC.
+  This was written before S2 was sent, and no result of K or B had been computed. S2 is run as soon
+  as possible, and its real start time is in the reply files. In the main study, repeats about 38 hours apart
+  were about as noisy as repeats about 3 hours apart, so a small effect is expected. S1 is not repeated.
+  Added after S2: it ran from 06:47 to 07:20 UTC on 2026-12-26, 9.0 hours after S1 started. The 39 failed
+  calls of S1 were retried just before it, within the 24 hours allowed, and all succeeded.
+- **2026-12-26: the `deepinfra/fp8` tag covers three listed endpoints.** Judging by billed cost, the Gemma
+  replies of S1 pinned to `deepinfra/fp8` were charged at the prices of `deepinfra/fp8/priority` (about 75%)
+  and `deepinfra/fp8/flex` (about 25%), and none at the plain `deepinfra/fp8` price. All three are listed as
+  fp8. The main study and the text-only control show similar mixes. The pin stays the same in S2.
+  - The planned check, the share billed at the listed price, is therefore 0% for this endpoint. The share
+    billed at any of the three fp8 prices is reported next to it.
+  - Of the 2,400 B1 replies pinned to `deepinfra/turbo`, 44 (1.8%) were charged at the `deepinfra/fp8/priority`
+    price and may have come from an fp8 endpoint. That would make the two sides more alike and B-H1 harder to
+    support. B is analysed as planned. A second version without items that have such a reply in B1 or B2 is
+    reported as a sensitivity check. Added after S2, before any analysis: in B2 the number is 221 of 2,400
+    (9.2%).
