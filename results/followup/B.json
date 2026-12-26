@@ -1,0 +1,126 @@
+{
+ "test": "B",
+ "run": "followup",
+ "mock": false,
+ "run_days_utc": [
+  "2026-12-25",
+  "2026-12-26"
+ ],
+ "spend_usd_reported": 1.511,
+ "endpoints": [
+  "gemma@DeepInfra",
+  "gemma@DeepInfra/turbo"
+ ],
+ "excess": {
+  "n": 2400,
+  "excess": 0.00020833333333333335,
+  "ci_lo": -0.0027083333333333334,
+  "ci_hi": 0.0033333333333333335,
+  "p_one_sided": 0.4693
+ },
+ "negligible": {
+  "equivalent": true,
+  "ci90_lo": -0.0022916666666666667,
+  "ci90_hi": 0.0027083333333333334,
+  "margin": 0.02,
+  "p_tost": 0.0001
+ },
+ "B-H1": {
+  "p": 0.4693,
+  "supported": false,
+  "usable": true
+ },
+ "accuracy_first_minus_second": {
+  "diff": 0.0,
+  "equivalent": true,
+  "ci90_lo": -0.00125,
+  "ci90_hi": 0.00125,
+  "margin": 0.02,
+  "p_tost": 0.0001
+ },
+ "excess_by_benchmark": {
+  "chartqa": {
+   "n": 500,
+   "excess": 0.0,
+   "ci_lo": -0.006,
+   "ci_hi": 0.006,
+   "p_one_sided": 0.558
+  },
+  "ocrbench": {
+   "n": 900,
+   "excess": 0.0038888888888888888,
+   "ci_lo": -0.0022222222222222222,
+   "ci_hi": 0.010555555555555556,
+   "p_one_sided": 0.1232
+  },
+  "refcoco": {
+   "n": 500,
+   "excess": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0,
+   "p_one_sided": 1.0
+  },
+  "textvqa": {
+   "n": 500,
+   "excess": -0.006,
+   "ci_lo": -0.014,
+   "ci_hi": 0.001,
+   "p_one_sided": 0.9707
+  }
+ },
+ "cross_company_excess_2026_12_23": {
+  "gemma@DeepInfra vs Featherless": 0.07291666666666667,
+  "gemma@DeepInfra vs Parasail": 0.048541666666666664,
+  "gemma@DeepInfra vs PrimeIntellect": 0.049166666666666664,
+  "gemma@DeepInfra vs SiliconFlow": 0.07666666666666666,
+  "gemma@Featherless vs Parasail": 0.06395833333333334,
+  "gemma@Featherless vs PrimeIntellect": 0.07458333333333333,
+  "gemma@Featherless vs SiliconFlow": 0.07958333333333334,
+  "gemma@Parasail vs PrimeIntellect": 0.04645833333333333,
+  "gemma@Parasail vs SiliconFlow": 0.07354166666666667,
+  "gemma@PrimeIntellect vs SiliconFlow": 0.07916666666666666
+ },
+ "health": {
+  "gemma@DeepInfra": {
+   "n": 4800,
+   "errors": 0,
+   "provider_mismatch": 0,
+   "truncated": 19,
+   "bad_share": 0.0,
+   "usable": true
+  },
+  "gemma@DeepInfra/turbo": {
+   "n": 4800,
+   "errors": 0,
+   "provider_mismatch": 0,
+   "truncated": 18,
+   "bad_share": 0.0,
+   "usable": true
+  }
+ },
+ "billed_at_listed_price": {
+  "gemma@DeepInfra": 0.0,
+  "gemma@DeepInfra/turbo": 0.936875
+ },
+ "billed_at_any_fp8_price": {
+  "gemma@DeepInfra": 1.0,
+  "gemma@DeepInfra/turbo": 0.05520833333333333
+ },
+ "sensitivity_without_turbo_items_billed_as_fp8": {
+  "items_left_out": 263,
+  "excess": {
+   "n": 2137,
+   "excess": 0.0007019185774450163,
+   "ci_lo": -0.0025737014506317267,
+   "ci_hi": 0.0039775386055217596,
+   "p_one_sided": 0.3603
+  },
+  "negligible": {
+   "equivalent": true,
+   "ci90_lo": -0.0021057557323350493,
+   "ci90_hi": 0.0035095928872250818,
+   "margin": 0.02,
+   "p_tost": 0.0001
+  }
+ }
+}

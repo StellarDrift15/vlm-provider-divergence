@@ -1,0 +1,20 @@
+{
+ "n": 2400,
+ "raw_text_differs_pct": {
+  "fp8 K0 vs fp8 K0b": 9.0,
+  "fp8 K0 vs turbo B1": 9.2,
+  "fp8 K0 vs turbo B2": 8.6,
+  "fp8 K0 vs fp8 main A1": 8.7,
+  "fp8 K0 vs Parasail main A1": 24.3,
+  "fp8 K0b vs turbo B1": 8.5,
+  "fp8 K0b vs turbo B2": 8.5,
+  "fp8 K0b vs fp8 main A1": 9.1,
+  "fp8 K0b vs Parasail main A1": 24.2,
+  "turbo B1 vs turbo B2": 8.8,
+  "turbo B1 vs fp8 main A1": 9.0,
+  "turbo B1 vs Parasail main A1": 24.5,
+  "turbo B2 vs fp8 main A1": 9.0,
+  "turbo B2 vs Parasail main A1": 23.7,
+  "fp8 main A1 vs Parasail main A1": 24.3
+ }
+}

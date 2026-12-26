@@ -254,3 +254,11 @@ def test_judges_are_blind_and_need_both_votes():
     d = ju.per_item(items, lab, a1["large@P"], a2["large@P"], a1["large@Q"], a2["large@Q"])
     assert {i: (v["rule"], v["meaning"]) for i, v in d.items()} == {"a": (.5, 0), "b": (1, 1), "c": (0, 0)}
     assert ju.agreement(list(lab.values()))["agree"] == .5
+
+
+def test_turbo_replies_billed_as_fp8_are_found():
+    row = {"error": None, "prompt_tokens": 300, "completion_tokens": 5}
+    cost = lambda a, b: {**row, "cost_usd": (300 * a + 5 * b) / 1e6}  # noqa: E731
+    assert [fu.billed_as_fp8(CFG, cost(*p)) for p in ((.16, .32), (.20, .40), (.30, .60), (.135, .51))] == [True, True, True, False]
+    assert not fu.billed_as_fp8(CFG, {**cost(.135, .51), "cost_usd": 300 * .075 / 1e6})     # turbo with cached input
+    assert not fu.billed_as_fp8(CFG, {**row, "cost_usd": None})

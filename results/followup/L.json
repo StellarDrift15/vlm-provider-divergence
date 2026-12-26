@@ -1,0 +1,438 @@
+{
+ "test": "L",
+ "run": "followup",
+ "mock": false,
+ "run_days_utc": [
+  "2026-12-26"
+ ],
+ "spend_usd_reported": 1.0068,
+ "L-H1": {
+  "confirmatory": {
+   "large@DeepInfra vs Parasail": {
+    "holm_p": 0.0006,
+    "supported": true
+   }
+  },
+  "replication": {
+   "gemma@DeepInfra vs Featherless": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@DeepInfra vs Parasail": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@DeepInfra vs PrimeIntellect": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@DeepInfra vs SiliconFlow": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@Featherless vs Parasail": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@Featherless vs PrimeIntellect": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@Featherless vs SiliconFlow": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@Parasail vs PrimeIntellect": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@Parasail vs SiliconFlow": {
+    "holm_p": 0.001,
+    "supported": true
+   },
+   "gemma@PrimeIntellect vs SiliconFlow": {
+    "holm_p": 0.001,
+    "supported": true
+   }
+  }
+ },
+ "pairs": {
+  "large@DeepInfra vs Parasail": {
+   "n_answered": 500,
+   "lost_to_unread": 0.028000000000000025,
+   "excess": {
+    "n": 486,
+    "excess": 0.03189300411522634,
+    "ci_lo": 0.013374485596707819,
+    "ci_hi": 0.051440329218107,
+    "p_one_sided": 0.0006
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.04,
+    "ci_lo": 0.021,
+    "ci_hi": 0.061,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.074,
+    "ci_lo": 0.052,
+    "ci_hi": 0.098,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "mid@DeepInfra vs SiliconFlow": {
+   "n_answered": 500,
+   "lost_to_unread": 0.10999999999999999,
+   "excess": {
+    "n": 445,
+    "excess": 0.04943820224719101,
+    "ci_lo": 0.028089887640449437,
+    "ci_hi": 0.07303370786516854,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.06,
+    "ci_lo": 0.038,
+    "ci_hi": 0.082,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.074,
+    "ci_lo": 0.046,
+    "ci_hi": 0.103,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": false
+  },
+  "gemma@DeepInfra vs Featherless": {
+   "n_answered": 500,
+   "lost_to_unread": 0.06999999999999995,
+   "excess": {
+    "n": 465,
+    "excess": 0.05591397849462366,
+    "ci_lo": 0.035483870967741936,
+    "ci_hi": 0.07741935483870968,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.059,
+    "ci_lo": 0.04,
+    "ci_hi": 0.08,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.17,
+    "ci_lo": 0.138,
+    "ci_hi": 0.203,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@DeepInfra vs Parasail": {
+   "n_answered": 500,
+   "lost_to_unread": 0.07199999999999995,
+   "excess": {
+    "n": 464,
+    "excess": 0.034482758620689655,
+    "ci_lo": 0.018318965517241378,
+    "ci_hi": 0.05172413793103448,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.035,
+    "ci_lo": 0.018,
+    "ci_hi": 0.053,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.122,
+    "ci_lo": 0.095,
+    "ci_hi": 0.151,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@DeepInfra vs PrimeIntellect": {
+   "n_answered": 500,
+   "lost_to_unread": 0.07599999999999996,
+   "excess": {
+    "n": 462,
+    "excess": 0.044372294372294376,
+    "ci_lo": 0.025974025974025976,
+    "ci_hi": 0.06493506493506493,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.046,
+    "ci_lo": 0.027,
+    "ci_hi": 0.066,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.131,
+    "ci_lo": 0.103,
+    "ci_hi": 0.16,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@DeepInfra vs SiliconFlow": {
+   "n_answered": 500,
+   "lost_to_unread": 0.07199999999999995,
+   "excess": {
+    "n": 464,
+    "excess": 0.07974137931034483,
+    "ci_lo": 0.05495689655172414,
+    "ci_hi": 0.10560344827586207,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.075,
+    "ci_lo": 0.05,
+    "ci_hi": 0.1,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.179,
+    "ci_lo": 0.146,
+    "ci_hi": 0.213,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@Featherless vs Parasail": {
+   "n_answered": 500,
+   "lost_to_unread": 0.06599999999999995,
+   "excess": {
+    "n": 467,
+    "excess": 0.034261241970021415,
+    "ci_lo": 0.017130620985010708,
+    "ci_hi": 0.05246252676659529,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.038,
+    "ci_lo": 0.021,
+    "ci_hi": 0.056,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.112,
+    "ci_lo": 0.084,
+    "ci_hi": 0.141,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@Featherless vs PrimeIntellect": {
+   "n_answered": 500,
+   "lost_to_unread": 0.06799999999999995,
+   "excess": {
+    "n": 466,
+    "excess": 0.04291845493562232,
+    "ci_lo": 0.023605150214592276,
+    "ci_hi": 0.06330472103004292,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.041,
+    "ci_lo": 0.022,
+    "ci_hi": 0.061,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.149,
+    "ci_lo": 0.12,
+    "ci_hi": 0.18,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@Featherless vs SiliconFlow": {
+   "n_answered": 500,
+   "lost_to_unread": 0.06599999999999995,
+   "excess": {
+    "n": 467,
+    "excess": 0.07066381156316917,
+    "ci_lo": 0.047109207708779445,
+    "ci_hi": 0.09528907922912205,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.07,
+    "ci_lo": 0.048,
+    "ci_hi": 0.094,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.161,
+    "ci_lo": 0.129,
+    "ci_hi": 0.194,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@Parasail vs PrimeIntellect": {
+   "n_answered": 500,
+   "lost_to_unread": 0.06999999999999995,
+   "excess": {
+    "n": 465,
+    "excess": 0.03118279569892473,
+    "ci_lo": 0.016129032258064516,
+    "ci_hi": 0.04838709677419355,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.031,
+    "ci_lo": 0.015,
+    "ci_hi": 0.049,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.101,
+    "ci_lo": 0.074,
+    "ci_hi": 0.129,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@Parasail vs SiliconFlow": {
+   "n_answered": 500,
+   "lost_to_unread": 0.06799999999999995,
+   "excess": {
+    "n": 466,
+    "excess": 0.07939914163090128,
+    "ci_lo": 0.05472103004291846,
+    "ci_hi": 0.10515021459227468,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.076,
+    "ci_lo": 0.052,
+    "ci_hi": 0.102,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.171,
+    "ci_lo": 0.138,
+    "ci_hi": 0.204,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  },
+  "gemma@PrimeIntellect vs SiliconFlow": {
+   "n_answered": 500,
+   "lost_to_unread": 0.07199999999999995,
+   "excess": {
+    "n": 464,
+    "excess": 0.0668103448275862,
+    "ci_lo": 0.04418103448275862,
+    "ci_hi": 0.09159482758620689,
+    "p_one_sided": 0.0001
+   },
+   "excess_unread_as_text": {
+    "n": 500,
+    "excess": 0.061,
+    "ci_lo": 0.039,
+    "ci_hi": 0.084,
+    "p_one_sided": 0.0001
+   },
+   "excess_32_tokens": {
+    "n": 500,
+    "excess": 0.16,
+    "ci_lo": 0.127,
+    "ci_hi": 0.193,
+    "p_one_sided": 0.0001
+   },
+   "conclusive": true
+  }
+ },
+ "endpoints": {
+  "gemma@DeepInfra": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 50,
+   "unread": 54,
+   "accuracy_L1": 0.718
+  },
+  "gemma@Featherless": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 53,
+   "unread": 52,
+   "accuracy_L1": 0.694
+  },
+  "gemma@Parasail": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 49,
+   "unread": 53,
+   "accuracy_L1": 0.708
+  },
+  "gemma@PrimeIntellect": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 54,
+   "unread": 55,
+   "accuracy_L1": 0.712
+  },
+  "gemma@SiliconFlow": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 47,
+   "unread": 50,
+   "accuracy_L1": 0.68
+  },
+  "large@DeepInfra": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 11,
+   "unread": 13,
+   "accuracy_L1": 0.708
+  },
+  "large@Parasail": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 15,
+   "unread": 21,
+   "accuracy_L1": 0.706
+  },
+  "mid@DeepInfra": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 87,
+   "unread": 92,
+   "accuracy_L1": 0.642
+  },
+  "mid@SiliconFlow": {
+   "n": 1000,
+   "errors": 0,
+   "cut_off": 65,
+   "unread": 66,
+   "accuracy_L1": 0.674
+  }
+ }
+}

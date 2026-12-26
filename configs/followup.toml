@@ -24,6 +24,7 @@ text_run = "textonly"      # text versions, and the provider replies T1/T2
 provider = "DeepInfra"     # serves all three models: K, B and the TextVQA part of J
 second_tag = "deepinfra/turbo"      # B: DeepInfra's second Gemma endpoint
 listed = { "deepinfra/fp8" = "fp8", "deepinfra/turbo" = "fp4" }   # B stops if the listing changes
+fp8_prices = [[0.16, 0.32], [0.20, 0.40], [0.30, 0.60]]   # B, see Deviations: DeepInfra's flex, plain and priority fp8 endpoints
 mcq_max_tokens = 512       # L
 draws = 10                 # J: draw k sends seed 2027 + k
 draw_temperature = 1.0     # J

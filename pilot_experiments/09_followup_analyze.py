@@ -116,9 +116,12 @@ def test_b(cfg, mock, items, rows, n_boot, seed):
     ex = fu.excess(I, p0, p1, q0, q1)
     acc = [p0[i]["correct"] - q0[i]["correct"] for i in I if i in p0 and i in q0]
     benches = sorted({i["benchmark"] for i in I.values()})
+    odd = {i for d in (q0, q1) for i, x in d.items() if fu.billed_as_fp8(cfg, x)}       # Deviations 2026-12-26
+    clean = [v for i, v in ex.items() if i not in odd]
     r = pool_map(b_part, [("excess", list(ex.values()), margin, n_boot, seed), ("tost", list(ex.values()), margin, n_boot, seed),
                           ("tost", acc, margin, n_boot, seed)]
-                 + [("excess", [v for i, v in ex.items() if I[i]["benchmark"] == b], margin, n_boot, seed) for b in benches])
+                 + [("excess", [v for i, v in ex.items() if I[i]["benchmark"] == b], margin, n_boot, seed) for b in benches]
+                 + [("excess", clean, margin, n_boot, seed), ("tost", clean, margin, n_boot, seed)])
     h = endpoint_health([x for x in rows if x["endpoint"] in (first, second) and x["condition"] in fu.NEEDS["B"]], conditions=None)
     main = earlier(cfg, mock, "image_run")
     cross = {}
@@ -130,14 +133,20 @@ def test_b(cfg, mock, items, rows, n_boot, seed):
     out = {"endpoints": [first, second], "excess": r[0], "negligible": r[1],
            "B-H1": {"p": r[0]["p_one_sided"], "supported": usable and r[0]["p_one_sided"] < 0.05, "usable": usable},
            "accuracy_first_minus_second": {"diff": sum(acc) / len(acc) if acc else None, **r[2]},
-           "excess_by_benchmark": dict(zip(benches, r[3:])), "cross_company_excess_2026_12_23": cross, "health": h,
-           "billed_at_listed_price": {e: fu.billed_like(cfg, rows, e) for e in (first, second)}}
+           "excess_by_benchmark": dict(zip(benches, r[3:-2])), "cross_company_excess_2026_12_23": cross, "health": h,
+           "billed_at_listed_price": {e: fu.billed_like(cfg, rows, e) for e in (first, second)},
+           "billed_at_any_fp8_price": {e: sum(fu.billed_as_fp8(cfg, x) for x in v) / len(v) if (v := [x for x in rows if x["endpoint"] == e and not x["error"]]) else None
+                                       for e in (first, second)},
+           "sensitivity_without_turbo_items_billed_as_fp8": {"items_left_out": len(odd), "excess": r[-2], "negligible": r[-1]}}
     md = [f"{first} vs {second}: excess {pct(r[0], 'excess')} points, one-sided p = {r[0]['p_one_sided']:.4f}. "
           f"B-H1 {'supported' if out['B-H1']['supported'] else 'not supported'}. "
           f"Negligible within ±{100 * margin:g} points: {'yes' if r[1]['equivalent'] else 'not shown'}.", "",
           "| benchmark | excess |", "|---|---|"] + [f"| {b} | {pct(x, 'excess')} |" for b, x in out["excess_by_benchmark"].items()]
     md += ["", "Replies billed at each endpoint's listed price: " + ", ".join(
-        f"{e} {'unknown' if v is None else f'{v:.0%}'}" for e, v in out["billed_at_listed_price"].items()) + "."]
+        f"{e} {'unknown' if v is None else f'{v:.0%}'}" for e, v in out["billed_at_listed_price"].items()) + ".",
+           "Replies billed at any fp8 price: " + ", ".join(f"{e} {'unknown' if v is None else f'{v:.0%}'}" for e, v in out["billed_at_any_fp8_price"].items()) + ".",
+           "", f"Sensitivity check (see Deviations): without the {len(odd)} items that have a turbo reply billed at an fp8 price, the excess is "
+           f"{pct(r[-2], 'excess')} points, one-sided p = {r[-2]['p_one_sided']:.4f}."]
     return out, md
 
 

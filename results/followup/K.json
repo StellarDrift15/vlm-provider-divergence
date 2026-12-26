@@ -1,0 +1,218 @@
+{
+ "test": "K",
+ "run": "followup",
+ "mock": false,
+ "run_days_utc": [
+  "2026-12-25",
+  "2026-12-26"
+ ],
+ "spend_usd_reported": 2.5379,
+ "pairs": {
+  "large@DeepInfra vs Parasail": {
+   "provider_excess": 0.042083333333333334,
+   "reword_excess": {
+    "n": 2400,
+    "mean": 0.033541666666666664,
+    "ci_lo": 0.025833333333333333,
+    "ci_hi": 0.04125
+   },
+   "each_rewording": [
+    {
+     "n": 2400,
+     "mean": 0.03375,
+     "ci_lo": 0.025416666666666667,
+     "ci_hi": 0.042083333333333334
+    },
+    {
+     "n": 2400,
+     "mean": 0.03333333333333333,
+     "ci_lo": 0.025,
+     "ci_hi": 0.041666666666666664
+    }
+   ],
+   "provider_minus_reword": {
+    "n": 2400,
+    "mean": 0.008541666666666666,
+    "ci_lo": -0.0008333333333333334,
+    "ci_hi": 0.018541666666666668
+   },
+   "verdict": "about as many as rewording"
+  },
+  "mid@DeepInfra vs SiliconFlow": {
+   "provider_excess": 0.03483004616030214,
+   "reword_excess": {
+    "n": 2400,
+    "mean": 0.035208333333333335,
+    "ci_lo": 0.0275,
+    "ci_hi": 0.043125
+   },
+   "each_rewording": [
+    {
+     "n": 2400,
+     "mean": 0.03833333333333333,
+     "ci_lo": 0.029583333333333333,
+     "ci_hi": 0.0475
+    },
+    {
+     "n": 2400,
+     "mean": 0.03208333333333333,
+     "ci_lo": 0.023333333333333334,
+     "ci_hi": 0.04083333333333333
+    }
+   ],
+   "provider_minus_reword": {
+    "n": 2383,
+    "mean": -0.000209819555182543,
+    "ci_lo": -0.010071338648762064,
+    "ci_hi": 0.009651699538396978
+   },
+   "verdict": "about as many as rewording"
+  },
+  "gemma@DeepInfra vs Featherless": {
+   "provider_excess": 0.07291666666666667,
+   "reword_excess": {
+    "n": 2400,
+    "mean": 0.055625,
+    "ci_lo": 0.04729166666666667,
+    "ci_hi": 0.06416666666666666
+   },
+   "each_rewording": [
+    {
+     "n": 2400,
+     "mean": 0.06666666666666667,
+     "ci_lo": 0.05625,
+     "ci_hi": 0.0775
+    },
+    {
+     "n": 2400,
+     "mean": 0.044583333333333336,
+     "ci_lo": 0.035833333333333335,
+     "ci_hi": 0.05375
+    }
+   ],
+   "provider_minus_reword": {
+    "n": 2400,
+    "mean": 0.017291666666666667,
+    "ci_lo": 0.006666666666666667,
+    "ci_hi": 0.028125
+   },
+   "verdict": "more than rewording"
+  },
+  "gemma@DeepInfra vs Parasail": {
+   "provider_excess": 0.048541666666666664,
+   "reword_excess": {
+    "n": 2400,
+    "mean": 0.055625,
+    "ci_lo": 0.04729166666666667,
+    "ci_hi": 0.06416666666666666
+   },
+   "each_rewording": [
+    {
+     "n": 2400,
+     "mean": 0.06666666666666667,
+     "ci_lo": 0.05625,
+     "ci_hi": 0.0775
+    },
+    {
+     "n": 2400,
+     "mean": 0.044583333333333336,
+     "ci_lo": 0.035833333333333335,
+     "ci_hi": 0.05375
+    }
+   ],
+   "provider_minus_reword": {
+    "n": 2400,
+    "mean": -0.007083333333333333,
+    "ci_lo": -0.016666666666666666,
+    "ci_hi": 0.0027083333333333334
+   },
+   "verdict": "about as many as rewording"
+  },
+  "gemma@DeepInfra vs PrimeIntellect": {
+   "provider_excess": 0.049166666666666664,
+   "reword_excess": {
+    "n": 2400,
+    "mean": 0.055625,
+    "ci_lo": 0.04729166666666667,
+    "ci_hi": 0.06416666666666666
+   },
+   "each_rewording": [
+    {
+     "n": 2400,
+     "mean": 0.06666666666666667,
+     "ci_lo": 0.05625,
+     "ci_hi": 0.0775
+    },
+    {
+     "n": 2400,
+     "mean": 0.044583333333333336,
+     "ci_lo": 0.035833333333333335,
+     "ci_hi": 0.05375
+    }
+   ],
+   "provider_minus_reword": {
+    "n": 2400,
+    "mean": -0.006458333333333333,
+    "ci_lo": -0.01625,
+    "ci_hi": 0.0035416666666666665
+   },
+   "verdict": "about as many as rewording"
+  },
+  "gemma@DeepInfra vs SiliconFlow": {
+   "provider_excess": 0.07666666666666666,
+   "reword_excess": {
+    "n": 2400,
+    "mean": 0.055625,
+    "ci_lo": 0.04729166666666667,
+    "ci_hi": 0.06416666666666666
+   },
+   "each_rewording": [
+    {
+     "n": 2400,
+     "mean": 0.06666666666666667,
+     "ci_lo": 0.05625,
+     "ci_hi": 0.0775
+    },
+    {
+     "n": 2400,
+     "mean": 0.044583333333333336,
+     "ci_lo": 0.035833333333333335,
+     "ci_hi": 0.05375
+    }
+   ],
+   "provider_minus_reword": {
+    "n": 2400,
+    "mean": 0.021041666666666667,
+    "ci_lo": 0.009166666666666667,
+    "ci_hi": 0.032916666666666664
+   },
+   "verdict": "more than rewording"
+  }
+ },
+ "health": {
+  "gemma@DeepInfra": {
+   "n": 9600,
+   "errors": 0,
+   "provider_mismatch": 0,
+   "truncated": 33,
+   "bad_share": 0.0,
+   "usable": true
+  },
+  "large@DeepInfra": {
+   "n": 9600,
+   "errors": 0,
+   "provider_mismatch": 0,
+   "truncated": 16,
+   "bad_share": 0.0,
+   "usable": true
+  },
+  "mid@DeepInfra": {
+   "n": 9600,
+   "errors": 0,
+   "provider_mismatch": 0,
+   "truncated": 20,
+   "bad_share": 0.0,
+   "usable": true
+  }
+ }
+}

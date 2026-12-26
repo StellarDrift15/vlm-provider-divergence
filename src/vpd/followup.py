@@ -421,6 +421,14 @@ def billed_like(cfg: dict[str, Any], rows: list[dict[str, Any]], endpoint: str) 
     return sum(fits) / len(fits) if fits else None
 
 
+def billed_as_fp8(cfg: dict[str, Any], r: dict[str, Any]) -> bool:
+    """Was this reply charged at the price of one of DeepInfra's fp8 endpoints, and not at turbo's? (Deviations)"""
+    if r["error"] or not r["cost_usd"] or not r["prompt_tokens"]:
+        return False
+    fits = lambda p: abs(r["cost_usd"] - (r["prompt_tokens"] * p[0] + r["completion_tokens"] * p[1]) / 1e6) <= .004 * r["cost_usd"]  # noqa: E731
+    return any(fits(p) for p in cfg["followup"]["fp8_prices"]) and not fits(price(cfg, second_endpoint(cfg)["endpoint"]))
+
+
 # ------------------------------------------------------------------------- shared
 def holm_family(tests: dict[str, dict[str, Any]], models: list[str], alpha: float = 0.05) -> dict[str, dict[str, Any]]:
     """Holm across the pairs of `models` that have a p-value."""
