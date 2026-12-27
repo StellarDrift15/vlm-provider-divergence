@@ -39,6 +39,8 @@ gap_hours = [2.5, 4.0]     # S2 after S1, L2 after L1
 # build the study. Prices and tags from the 2026-12-25 public list.
 [judge]
 max_tokens = 512
+retry_max_tokens = 2048    # see Deviations 2026-12-27: second try for empty or cut-off judge replies
+retry_max_usd = 1.10       # guard for that second try
 [judge.models.terra]
 model = "openai/gpt-6.1-terra"
 provider = "OpenAI"

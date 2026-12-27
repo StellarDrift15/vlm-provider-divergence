@@ -364,3 +364,12 @@ longer answers, default routing and a repeat after several weeks are not planned
     support. B is analysed as planned. A second version without items that have such a reply in B1 or B2 is
     reported as a sensitivity check. Added after S2, before any analysis: in B2 the number is 221 of 2,400
     (9.2%).
+- **2026-12-27: 233 judge replies in M were empty, and they are asked for again with a higher limit.** All came
+  from Mistral Large 4 (1,350 requests). GPT-6.1 Terra had none. The likely cause is the 512-token reply limit,
+  which also covers Mistral's reasoning: successful replies ran up to that limit, and the empty ones were mostly for longer
+  answers. Under this plan a pair without a readable label counts as not different, so the gap would push M toward
+  "same meaning".
+  - Every judge reply that was empty or cut off at the limit is requested once more with a limit of 2,048 tokens. The
+    prompt, judge and other settings are unchanged. The new reply replaces the old one. A pair still without a readable
+    label counts as not different, as planned.
+  - This was decided and written before any judge label was tabulated or compared with the scoring.

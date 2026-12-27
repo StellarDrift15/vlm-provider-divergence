@@ -266,6 +266,7 @@ for c in S2 L2; do caffeinate -i python pilot_experiments/03_run.py --config con
 # any time after the tag
 for c in U1 U2; do caffeinate -i python pilot_experiments/03_run.py --config configs/followup.toml --condition $c || break; done
 python pilot_experiments/11_judge.py --config configs/followup.toml run
+python pilot_experiments/11_judge.py --config configs/followup.toml retry     # empty or cut-off judge replies (Deviations 2026-12-27)
 ```
 
 Author check (free, optional). Do it before analysing M, and do not open `key.json`:
@@ -314,7 +315,9 @@ python pilot_experiments/11_judge.py --config configs/followup.toml analyze     
 | follow-up S1 (K0, K1, K2, B1), with 39 retried calls | ~$1.95 | $2.01 | 2026-12-25/26 |
 | follow-up S2 (K0b, B2) | ~$0.70 | $0.77 | 2026-12-26 |
 | follow-up L1 + L2 | ~$2 | $1.01 | 2026-12-26 |
-| follow-up J, M | ~$5.30 | | |
+| follow-up J (U1 + U2) | ~$4.30 | $3.52 | 2026-12-26/27 |
+| follow-up M, first run | ~$1 | $0.87 on saved replies; up to $1.35 more for 233 empty ones | 2026-12-27 |
+| follow-up M, second try | ~$0.40 (cap $1.10) | | |
 | **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
 ## 7. Quick reference

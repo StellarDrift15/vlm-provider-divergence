@@ -262,3 +262,23 @@ def test_turbo_replies_billed_as_fp8_are_found():
     assert [fu.billed_as_fp8(CFG, cost(*p)) for p in ((.16, .32), (.20, .40), (.30, .60), (.135, .51))] == [True, True, True, False]
     assert not fu.billed_as_fp8(CFG, {**cost(.135, .51), "cost_usd": 300 * .075 / 1e6})     # turbo with cached input
     assert not fu.billed_as_fp8(CFG, {**row, "cost_usd": None})
+
+
+def test_judge_second_try_covers_only_empty_or_cut_off_replies():
+    items = {"a": {"benchmark": "ocrbench", "question": "q"}}
+    pairs = [("a", "x", str(n)) for n in range(4)]
+    reqs = ju.build(CFG, items, pairs)
+    ep = reqs[0].endpoint
+    rows = [{"endpoint": r.endpoint, "item_id": r.item_id, "text": "SAME", "error": None, "finish_reason": "stop"} for r in reqs]
+    bad = [r for r in rows if r["endpoint"] == ep][:2]
+    bad[0].update(text="", error="empty completion", finish_reason=None)
+    bad[1].update(finish_reason="length")
+    again = ju.retry_requests(CFG, reqs, rows)
+    assert {(r.endpoint, r.item_id) for r in again} == {(r["endpoint"], r["item_id"]) for r in bad}
+    first = {(r.endpoint, r.item_id): r for r in reqs}
+    for r in again:
+        o = first[r.endpoint, r.item_id]
+        assert r.max_tokens == 2048 and r.prompt == o.prompt and r.extra_body == o.extra_body and r.temperature == o.temperature and r.est_usd > o.est_usd
+    new = [{**bad[0], "text": "DIFFERENT", "error": None}, {**bad[1], "text": "", "error": "empty completion"}]
+    merged = ju.merge_retry(rows, new)
+    assert len(merged) == len(rows) and sum(r["text"] == "DIFFERENT" for r in merged) == 1 and sum(bool(r["error"]) for r in merged) == 1

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import random
 import re
+from dataclasses import replace
 from typing import Any
 
 from . import prompts
@@ -54,6 +55,20 @@ def build(cfg: dict[str, Any], items: dict[str, dict[str, Any]], pairs: list[tup
                                run_tag="followup-M", est_usd=((len(prompt) / 3 + 20) * pin + mt * pout) / 1e6, extra_body=j["extra"],
                                mock_answer="DIFFERENT" if n % 4 else "SAME"))
     return out
+
+
+def retry_requests(cfg: dict[str, Any], reqs: list[Request], rows: list[dict[str, Any]]) -> list[Request]:
+    """Deviations 2026-12-27: the same requests with a higher limit, for replies that were empty or cut off."""
+    old, new = int(cfg["judge"]["max_tokens"]), int(cfg["judge"]["retry_max_tokens"])
+    again = {(r["endpoint"], r["item_id"]) for r in rows if r.get("error") or r.get("finish_reason") == "length"}
+    return [replace(r, max_tokens=new, run_tag="followup-M-retry", est_usd=r.est_usd + (new - old) * price(cfg, r.endpoint)[1] / 1e6)
+            for r in reqs if (r.endpoint, r.item_id) in again]
+
+
+def merge_retry(rows: list[dict[str, Any]], retry: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The second try replaces the first reply, whether or not it succeeded."""
+    new = {(r["endpoint"], r["item_id"]): r for r in retry}
+    return [new.get((r["endpoint"], r["item_id"]), r) for r in rows]
 
 
 def verdict(text: str | None) -> str | None:
