@@ -294,3 +294,18 @@ def test_judge_sensitivity_checks():
     assert get() == {"a": 0, "b": 1, "c": 0, "d": 0}                            # planned: no label = not different
     assert get(complete_only=True) == {"b": 1, "c": 0}                         # a missing repeat label also drops the item
     assert get(judges=(0,)) == get(judges=(0,), complete_only=True) == {"a": 1, "b": 1, "c": 0, "d": 0}
+
+
+def test_second_rater_page_is_blank_and_agreement_is_right():
+    page = hc.page([], {})
+    two = hc.second_page(page)
+    assert "handcheck-author" not in two and "author_labels.csv" not in two
+    assert two.replace("handcheck-second", "handcheck-author").replace("second_labels.csv", "author_labels.csv") == page
+    with pytest.raises(SystemExit):
+        hc.second_page(two)
+    key = [{"code": c} for c in "abcd"]
+    one = dict(zip("abcd", ("same", "different", "different", "cannot tell")))
+    other = dict(zip("abcd", ("same", "different", "same", "different")))
+    r = hc.compare(key, one, other)
+    assert r["all_rows"]["agree"] == .5 and r["all_rows"]["kappa"] == pytest.approx((.5 - 6 / 16) / (10 / 16))
+    assert r["both_decided"]["n"] == 3 and r["both_decided"]["agree"] == pytest.approx(2 / 3) and r["both_decided"]["kappa"] == pytest.approx(.4)

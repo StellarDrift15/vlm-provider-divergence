@@ -90,6 +90,28 @@ def page(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]], image=jpe
     return PAGE.replace("__ROWS__", "\n".join(out))
 
 
+def second_page(text: str) -> str:
+    """The author's page for a second rater: same rows, own browser storage and file name, so no label carries over."""
+    for old, new in (("'handcheck-author'", "'handcheck-second'"), ("'author_labels.csv'", "'second_labels.csv'")):
+        if text.count(old) != 1:
+            raise SystemExit(f"check.html does not look as expected: {old}")
+        text = text.replace(old, new)
+    return text
+
+
+def compare(key: list[dict[str, Any]], one: dict[str, str], two: dict[str, str]) -> dict[str, Any]:
+    """How often two raters agree: on all rows (three labels), and on rows where both chose same or different."""
+    def agree(codes):
+        n = len(codes)
+        if not n:
+            return {"n": 0, "agree": None, "kappa": None}
+        po = sum(one[c] == two[c] for c in codes) / n
+        pe = sum(sum(one[c] == v for c in codes) * sum(two[c] == v for c in codes) for v in LABELS) / n ** 2
+        return {"n": n, "agree": po, "kappa": (po - pe) / (1 - pe) if pe < 1 else None}
+    codes = [r["code"] for r in key]
+    return {"all_rows": agree(codes), "both_decided": agree([c for c in codes if "cannot tell" not in (one[c], two[c])])}
+
+
 def analyse(key: list[dict[str, Any]], labels: dict[str, str]) -> dict[str, Any]:
     codes = {r["code"] for r in key}
     if (bad := [c for c in codes if labels.get(c) not in LABELS]) or set(labels) - codes:

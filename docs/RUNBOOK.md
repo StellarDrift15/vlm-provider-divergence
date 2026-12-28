@@ -274,13 +274,15 @@ Author check (free, optional). Do it before analysing M, and do not open `key.js
 ```
 python pilot_experiments/10_handcheck.py --config configs/followup.toml make      # then open data/handcheck/check.html
 python pilot_experiments/10_handcheck.py --config configs/followup.toml analyze ~/Downloads/author_labels.csv
+python pilot_experiments/10_handcheck.py --config configs/followup.toml make-second   # blank page for the second rater (Deviations 2026-12-28)
+python pilot_experiments/10_handcheck.py --config configs/followup.toml analyze-second ~/Downloads/second_labels.csv
 ```
 
 Then redact the account ID from error messages and analyse each test once (free):
 
 ```
 python pilot_experiments/09_followup_analyze.py --config configs/followup.toml --test J   # then B, L, K
-python pilot_experiments/11_judge.py --config configs/followup.toml analyze               # M; --no-author-check if N was skipped
+python pilot_experiments/11_judge.py --config configs/followup.toml analyze               # M; --no-author-check if N was skipped, --no-second-rater if only the author labelled
 ```
 
 ---

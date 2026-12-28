@@ -385,3 +385,15 @@ longer answers, default routing and a repeat after several weeks are not planned
   - Check 2 uses GPT-6.1 Terra's labels alone.
   - M stays exploratory. Both checks were decided and written before any judge label was tabulated or compared with the
     scoring.
+- **2026-12-28: a second person labels the 50 rows of N.** A family member of the author labels the same 50 rows, on a blank
+  copy of the same page with the same instructions, without seeing the author's labels, the providers or any result.
+  - The author's labels were finished first and stay the planned check. SHA-256 of that file:
+    `f05ac17c8825349d8969733f47c07b09259592a968207646f8003957a1033b6a`.
+  - Reported separately: the second rater's shares, computed as for the author; how often the two raters agree, with
+    Cohen's kappa, on all 50 rows (three labels) and on the rows where neither chose cannot tell; and how often the
+    second rater and the judges agree. Disagreements are not discussed or resolved, and no label is changed.
+  - The paper calls this person a second rater who is a family member of the author, not an independent expert. This
+    partly fills the gap named under "Not included".
+  - M is analysed after both sets of labels are in. If the second set is not done, the paper says so.
+  - Written before the author's labels were scored, before the second rater started and before any judge label was
+    tabulated.
