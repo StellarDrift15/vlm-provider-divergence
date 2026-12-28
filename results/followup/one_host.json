@@ -1,0 +1,1236 @@
+{
+ "exploratory": true,
+ "n_boot": 10000,
+ "pairs": {
+  "large@DeepInfra vs Parasail, chartqa": {
+   "large@DeepInfra, 10 samples": {
+    "n": 500,
+    "n_flagged": 64,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 12.8,
+     "ci": [
+      10.0,
+      15.8
+     ]
+    },
+    "excess_flagged": {
+     "est": 35.2,
+     "ci": [
+      22.2,
+      48.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.5,
+     "ci": [
+      0.5,
+      2.8
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 33.7,
+     "ci": [
+      20.8,
+      46.6
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 77.6,
+     "ci": [
+      60.0,
+      92.7
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 81.0,
+     "ci": [
+      68.0,
+      92.3
+     ]
+    }
+   },
+   "large@DeepInfra, 5 samples": {
+    "n": 500,
+    "n_flagged": 61,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 12.2,
+     "ci": [
+      9.4,
+      15.0
+     ]
+    },
+    "excess_flagged": {
+     "est": 35.2,
+     "ci": [
+      22.0,
+      48.4
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.7,
+     "ci": [
+      0.6,
+      3.0
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 33.5,
+     "ci": [
+      20.3,
+      46.7
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 74.1,
+     "ci": [
+      56.1,
+      90.0
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 78.6,
+     "ci": [
+      65.1,
+      90.3
+     ]
+    }
+   },
+   "large@DeepInfra, 3 samples": {
+    "n": 500,
+    "n_flagged": 43,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 8.6,
+     "ci": [
+      6.2,
+      11.2
+     ]
+    },
+    "excess_flagged": {
+     "est": 43.0,
+     "ci": [
+      26.1,
+      59.2
+     ]
+    },
+    "excess_unflagged": {
+     "est": 2.3,
+     "ci": [
+      1.0,
+      3.8
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 40.7,
+     "ci": [
+      23.8,
+      56.9
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 63.8,
+     "ci": [
+      44.2,
+      82.0
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 66.7,
+     "ci": [
+      51.4,
+      80.6
+     ]
+    }
+   },
+   "large@DeepInfra, two temperature-0 runs": {
+    "n": 500,
+    "n_flagged": 11,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 2.2,
+     "ci": [
+      1.0,
+      3.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 0.0,
+     "ci": [
+      -23.5,
+      25.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 5.9,
+     "ci": [
+      3.9,
+      8.1
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": -5.9,
+     "ci": [
+      -29.8,
+      17.9
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 0.0,
+     "ci": [
+      -10.0,
+      8.3
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 19.0,
+     "ci": [
+      7.9,
+      31.8
+     ]
+    }
+   },
+   "large@Parasail, 10 samples": {
+    "n": 500,
+    "n_flagged": 59,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 11.8,
+     "ci": [
+      9.0,
+      14.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 38.1,
+     "ci": [
+      25.0,
+      51.6
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.5,
+     "ci": [
+      0.4,
+      2.8
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 36.7,
+     "ci": [
+      23.1,
+      50.1
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 77.6,
+     "ci": [
+      60.0,
+      93.0
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 83.3,
+     "ci": [
+      71.1,
+      93.9
+     ]
+    }
+   },
+   "large@Parasail, 5 samples": {
+    "n": 500,
+    "n_flagged": 49,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 9.8,
+     "ci": [
+      7.2,
+      12.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 38.8,
+     "ci": [
+      23.3,
+      53.9
+     ]
+    },
+    "excess_unflagged": {
+     "est": 2.2,
+     "ci": [
+      0.9,
+      3.7
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 36.6,
+     "ci": [
+      21.2,
+      51.8
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 65.5,
+     "ci": [
+      46.0,
+      83.3
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 73.8,
+     "ci": [
+      59.6,
+      86.7
+     ]
+    }
+   },
+   "large@Parasail, 3 samples": {
+    "n": 500,
+    "n_flagged": 40,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 8.0,
+     "ci": [
+      5.8,
+      10.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 37.5,
+     "ci": [
+      20.6,
+      54.2
+     ]
+    },
+    "excess_unflagged": {
+     "est": 3.0,
+     "ci": [
+      1.5,
+      4.7
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 34.5,
+     "ci": [
+      17.4,
+      51.2
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 51.7,
+     "ci": [
+      31.6,
+      71.2
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 61.9,
+     "ci": [
+      46.9,
+      76.5
+     ]
+    }
+   },
+   "large@Parasail, two temperature-0 runs": {
+    "n": 500,
+    "n_flagged": 15,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 3.0,
+     "ci": [
+      1.6,
+      4.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 6.7,
+     "ci": [
+      -14.3,
+      27.3
+     ]
+    },
+    "excess_unflagged": {
+     "est": 5.8,
+     "ci": [
+      3.7,
+      8.0
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 0.9,
+     "ci": [
+      -20.4,
+      21.7
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 3.4,
+     "ci": [
+      -8.0,
+      13.8
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 26.2,
+     "ci": [
+      13.3,
+      40.0
+     ]
+    }
+   },
+   "both hosts, 10 samples each": {
+    "n": 500,
+    "n_flagged": 77,
+    "n_changed_answers": 42,
+    "flagged_share": {
+     "est": 15.4,
+     "ci": [
+      12.2,
+      18.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 35.7,
+     "ci": [
+      24.4,
+      47.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 0.4,
+     "ci": [
+      -0.2,
+      1.2
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 35.4,
+     "ci": [
+      24.0,
+      46.7
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 94.8,
+     "ci": [
+      83.6,
+      103.8
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 95.2,
+     "ci": [
+      87.5,
+      100.0
+     ]
+    }
+   }
+  },
+  "large@DeepInfra vs Parasail, textvqa": {
+   "large@DeepInfra, 10 samples": {
+    "n": 492,
+    "n_flagged": 59,
+    "n_changed_answers": 38,
+    "flagged_share": {
+     "est": 12.0,
+     "ci": [
+      9.1,
+      14.8
+     ]
+    },
+    "excess_flagged": {
+     "est": 37.3,
+     "ci": [
+      23.4,
+      51.4
+     ]
+    },
+    "excess_unflagged": {
+     "est": 2.1,
+     "ci": [
+      0.9,
+      3.4
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 35.2,
+     "ci": [
+      21.2,
+      49.3
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 71.0,
+     "ci": [
+      53.4,
+      85.7
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 71.1,
+     "ci": [
+      55.9,
+      85.2
+     ]
+    }
+   },
+   "large@DeepInfra, 5 samples": {
+    "n": 492,
+    "n_flagged": 48,
+    "n_changed_answers": 38,
+    "flagged_share": {
+     "est": 9.8,
+     "ci": [
+      7.1,
+      12.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 42.7,
+     "ci": [
+      27.1,
+      58.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 2.4,
+     "ci": [
+      1.0,
+      3.8
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 40.3,
+     "ci": [
+      24.8,
+      55.8
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 66.1,
+     "ci": [
+      47.6,
+      82.6
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 65.8,
+     "ci": [
+      50.0,
+      80.6
+     ]
+    }
+   },
+   "large@DeepInfra, 3 samples": {
+    "n": 492,
+    "n_flagged": 39,
+    "n_changed_answers": 38,
+    "flagged_share": {
+     "est": 7.9,
+     "ci": [
+      5.7,
+      10.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 47.4,
+     "ci": [
+      30.9,
+      63.6
+     ]
+    },
+    "excess_unflagged": {
+     "est": 2.8,
+     "ci": [
+      1.2,
+      4.4
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 44.7,
+     "ci": [
+      27.9,
+      60.9
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 59.7,
+     "ci": [
+      41.5,
+      78.2
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 57.9,
+     "ci": [
+      42.1,
+      73.7
+     ]
+    }
+   },
+   "large@DeepInfra, two temperature-0 runs": {
+    "n": 500,
+    "n_flagged": 4,
+    "n_changed_answers": 38,
+    "flagged_share": {
+     "est": 0.8,
+     "ci": [
+      0.2,
+      1.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 37.5,
+     "ci": [
+      0.0,
+      50.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 5.8,
+     "ci": [
+      3.7,
+      8.1
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 31.7,
+     "ci": [
+      -4.9,
+      45.7
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 4.9,
+     "ci": [
+      0.0,
+      11.9
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 10.5,
+     "ci": [
+      2.3,
+      21.4
+     ]
+    }
+   }
+  },
+  "mid@DeepInfra vs SiliconFlow, chartqa": {
+   "mid@DeepInfra, 10 samples": {
+    "n": 500,
+    "n_flagged": 97,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 19.4,
+     "ci": [
+      16.0,
+      22.8
+     ]
+    },
+    "excess_flagged": {
+     "est": 28.9,
+     "ci": [
+      19.2,
+      38.4
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.1,
+     "ci": [
+      0.1,
+      2.3
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 27.7,
+     "ci": [
+      18.1,
+      37.4
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 86.2,
+     "ci": [
+      72.2,
+      98.9
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 90.2,
+     "ci": [
+      82.2,
+      96.8
+     ]
+    }
+   },
+   "mid@DeepInfra, 5 samples": {
+    "n": 500,
+    "n_flagged": 86,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 17.2,
+     "ci": [
+      14.0,
+      20.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 27.9,
+     "ci": [
+      17.7,
+      38.2
+     ]
+    },
+    "excess_unflagged": {
+     "est": 2.1,
+     "ci": [
+      0.7,
+      3.6
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 25.9,
+     "ci": [
+      15.4,
+      36.0
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 73.8,
+     "ci": [
+      56.7,
+      89.7
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 80.3,
+     "ci": [
+      70.0,
+      89.8
+     ]
+    }
+   },
+   "mid@DeepInfra, 3 samples": {
+    "n": 500,
+    "n_flagged": 71,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 14.2,
+     "ci": [
+      11.2,
+      17.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 24.6,
+     "ci": [
+      12.8,
+      36.2
+     ]
+    },
+    "excess_unflagged": {
+     "est": 3.5,
+     "ci": [
+      1.8,
+      5.3
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 21.2,
+     "ci": [
+      9.2,
+      33.0
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 53.8,
+     "ci": [
+      34.3,
+      72.0
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 67.2,
+     "ci": [
+      55.2,
+      78.8
+     ]
+    }
+   },
+   "mid@DeepInfra, two temperature-0 runs": {
+    "n": 500,
+    "n_flagged": 17,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 3.4,
+     "ci": [
+      2.0,
+      5.2
+     ]
+    },
+    "excess_flagged": {
+     "est": 14.7,
+     "ci": [
+      -12.5,
+      37.5
+     ]
+    },
+    "excess_unflagged": {
+     "est": 6.2,
+     "ci": [
+      4.0,
+      8.6
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 8.5,
+     "ci": [
+      -18.4,
+      31.7
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 7.7,
+     "ci": [
+      -7.1,
+      20.3
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 23.0,
+     "ci": [
+      12.8,
+      34.0
+     ]
+    }
+   },
+   "mid@SiliconFlow, 10 samples": {
+    "n": 500,
+    "n_flagged": 111,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 22.2,
+     "ci": [
+      18.6,
+      25.8
+     ]
+    },
+    "excess_flagged": {
+     "est": 24.8,
+     "ci": [
+      15.9,
+      33.8
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.3,
+     "ci": [
+      0.4,
+      2.5
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 23.5,
+     "ci": [
+      14.5,
+      32.5
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 84.6,
+     "ci": [
+      71.1,
+      95.4
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 90.2,
+     "ci": [
+      82.1,
+      96.8
+     ]
+    }
+   },
+   "mid@SiliconFlow, 5 samples": {
+    "n": 500,
+    "n_flagged": 96,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 19.2,
+     "ci": [
+      15.8,
+      22.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 28.1,
+     "ci": [
+      18.2,
+      38.1
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.4,
+     "ci": [
+      0.4,
+      2.6
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 26.8,
+     "ci": [
+      16.7,
+      36.9
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 83.1,
+     "ci": [
+      68.1,
+      95.8
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 88.5,
+     "ci": [
+      80.0,
+      96.2
+     ]
+    }
+   },
+   "mid@SiliconFlow, 3 samples": {
+    "n": 500,
+    "n_flagged": 89,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 17.8,
+     "ci": [
+      14.4,
+      21.2
+     ]
+    },
+    "excess_flagged": {
+     "est": 28.7,
+     "ci": [
+      18.3,
+      38.9
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.7,
+     "ci": [
+      0.5,
+      3.1
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 26.9,
+     "ci": [
+      16.5,
+      37.4
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 78.5,
+     "ci": [
+      62.1,
+      93.5
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 85.2,
+     "ci": [
+      75.5,
+      93.6
+     ]
+    }
+   },
+   "mid@SiliconFlow, two temperature-0 runs": {
+    "n": 500,
+    "n_flagged": 40,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 8.0,
+     "ci": [
+      5.8,
+      10.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 10.0,
+     "ci": [
+      -6.1,
+      25.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 6.2,
+     "ci": [
+      4.2,
+      8.4
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 3.8,
+     "ci": [
+      -12.3,
+      19.4
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 12.3,
+     "ci": [
+      -9.5,
+      28.8
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 44.3,
+     "ci": [
+      31.9,
+      56.7
+     ]
+    }
+   },
+   "both hosts, 10 samples each": {
+    "n": 500,
+    "n_flagged": 119,
+    "n_changed_answers": 61,
+    "flagged_share": {
+     "est": 23.8,
+     "ci": [
+      20.2,
+      27.6
+     ]
+    },
+    "excess_flagged": {
+     "est": 26.9,
+     "ci": [
+      18.2,
+      35.8
+     ]
+    },
+    "excess_unflagged": {
+     "est": 0.1,
+     "ci": [
+      0.0,
+      0.4
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 26.8,
+     "ci": [
+      18.1,
+      35.6
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 98.5,
+     "ci": [
+      94.5,
+      100.0
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 98.4,
+     "ci": [
+      94.4,
+      100.0
+     ]
+    }
+   }
+  },
+  "mid@DeepInfra vs SiliconFlow, textvqa": {
+   "mid@DeepInfra, 10 samples": {
+    "n": 492,
+    "n_flagged": 78,
+    "n_changed_answers": 35,
+    "flagged_share": {
+     "est": 15.9,
+     "ci": [
+      12.8,
+      19.1
+     ]
+    },
+    "excess_flagged": {
+     "est": 24.4,
+     "ci": [
+      15.1,
+      34.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.1,
+     "ci": [
+      -0.1,
+      2.5
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 23.3,
+     "ci": [
+      13.9,
+      33.0
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 80.9,
+     "ci": [
+      60.4,
+      102.9
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 77.1,
+     "ci": [
+      61.9,
+      90.2
+     ]
+    }
+   },
+   "mid@DeepInfra, 5 samples": {
+    "n": 492,
+    "n_flagged": 70,
+    "n_changed_answers": 35,
+    "flagged_share": {
+     "est": 14.2,
+     "ci": [
+      11.2,
+      17.5
+     ]
+    },
+    "excess_flagged": {
+     "est": 24.3,
+     "ci": [
+      14.4,
+      34.7
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.5,
+     "ci": [
+      0.2,
+      3.1
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 22.7,
+     "ci": [
+      12.9,
+      33.2
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 72.3,
+     "ci": [
+      51.2,
+      95.5
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 71.4,
+     "ci": [
+      55.6,
+      85.7
+     ]
+    }
+   },
+   "mid@DeepInfra, 3 samples": {
+    "n": 492,
+    "n_flagged": 61,
+    "n_changed_answers": 35,
+    "flagged_share": {
+     "est": 12.4,
+     "ci": [
+      9.6,
+      15.4
+     ]
+    },
+    "excess_flagged": {
+     "est": 26.2,
+     "ci": [
+      15.1,
+      37.7
+     ]
+    },
+    "excess_unflagged": {
+     "est": 1.7,
+     "ci": [
+      0.4,
+      3.3
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": 24.5,
+     "ci": [
+      13.3,
+      36.1
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 68.1,
+     "ci": [
+      46.7,
+      90.9
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 65.7,
+     "ci": [
+      50.0,
+      81.0
+     ]
+    }
+   },
+   "mid@DeepInfra, two temperature-0 runs": {
+    "n": 500,
+    "n_flagged": 5,
+    "n_changed_answers": 35,
+    "flagged_share": {
+     "est": 1.0,
+     "ci": [
+      0.2,
+      2.0
+     ]
+    },
+    "excess_flagged": {
+     "est": 0.0,
+     "ci": [
+      -50.0,
+      50.0
+     ]
+    },
+    "excess_unflagged": {
+     "est": 4.7,
+     "ci": [
+      2.9,
+      6.8
+     ]
+    },
+    "flagged_minus_unflagged": {
+     "est": -4.7,
+     "ci": [
+      -54.5,
+      45.1
+     ]
+    },
+    "share_of_total_excess": {
+     "est": 0.0,
+     "ci": [
+      -10.2,
+      8.6
+     ]
+    },
+    "share_of_changed_answers": {
+     "est": 8.6,
+     "ci": [
+      0.0,
+      19.1
+     ]
+    }
+   }
+  }
+ }
+}
