@@ -282,3 +282,15 @@ def test_judge_second_try_covers_only_empty_or_cut_off_replies():
     new = [{**bad[0], "text": "DIFFERENT", "error": None}, {**bad[1], "text": "", "error": "empty completion"}]
     merged = ju.merge_retry(rows, new)
     assert len(merged) == len(rows) and sum(r["text"] == "DIFFERENT" for r in merged) == 1 and sum(bool(r["error"]) for r in merged) == 1
+
+
+def test_judge_sensitivity_checks():
+    items = {i: {"benchmark": "textvqa", "task": "vqa", "answers": ["z"]} for i in "abcd"}
+    rep = lambda **k: {i: {"text": t, "parsed": t.lower()} for i, t in k.items()}  # noqa: E731
+    p0, p1 = rep(a="cat", b="dog", c="x", d="one"), rep(a="cat", b="dog", c="x", d="two")
+    q0 = rep(a="fox", b="hen", c="x", d="one")
+    lab = {("a", "cat", "fox"): ("different", None), ("b", "dog", "hen"): ("different", "different"), ("d", "one", "two"): ("same", None)}
+    get = lambda **k: {i: v["meaning"] for i, v in ju.per_item(items, lab, p0, p1, q0, q0, **k).items()}  # noqa: E731
+    assert get() == {"a": 0, "b": 1, "c": 0, "d": 0}                            # planned: no label = not different
+    assert get(complete_only=True) == {"b": 1, "c": 0}                         # a missing repeat label also drops the item
+    assert get(judges=(0,)) == get(judges=(0,), complete_only=True) == {"a": 1, "b": 1, "c": 0, "d": 0}

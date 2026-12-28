@@ -94,14 +94,22 @@ def agreement(labels: list[tuple]) -> dict[str, Any]:
     return {"n": n, "agree": po, "kappa": (po - pe) / (1 - pe) if pe < 1 else None, "different_share": [pa, pb], "unread": len(labels) - n}
 
 
-def per_item(items: dict[str, dict[str, Any]], labels: dict[tuple, tuple], p0, p1, q0, q1) -> dict[str, dict[str, Any]]:
-    """Excess by meaning (a pair differs only if both judges say so) and by the main study's rule."""
+def per_item(items: dict[str, dict[str, Any]], labels: dict[tuple, tuple], p0, p1, q0, q1,
+             judges: tuple[int, ...] = (0, 1), complete_only: bool = False) -> dict[str, dict[str, Any]]:
+    """Excess by meaning (a pair differs only if both judges say so) and by the main study's rule.
+
+    Sensitivity checks: `judges` picks whose labels count (positions in the label tuple);
+    `complete_only` leaves out items where one of the three comparisons lacks a readable label."""
     def means(i, a, b):
         k = text_key(i, a[i], b[i])
-        return int(k is not None and labels[k] == ("different", "different"))
+        return int(k is not None and all(labels[k][j] == "different" for j in judges))
+
+    def complete(i):
+        ks = (text_key(i, a[i], b[i]) for a, b in ((p0, q0), (p0, p1), (q0, q1)))
+        return all(k is None or all(labels[k][j] is not None for j in judges) for k in ks)
     out = {}
     for i, it in items.items():
-        if it["benchmark"] in BENCHES and all(i in x for x in (p0, p1, q0, q1)):
+        if it["benchmark"] in BENCHES and all(i in x for x in (p0, p1, q0, q1)) and (not complete_only or complete(i)):
             f = lambda d: d(p0, q0) - (d(p0, p1) + d(q0, q1)) / 2  # noqa: E731
             out[i] = {"meaning": f(lambda a, b: means(i, a, b)), "rule": f(lambda a, b: int(not _agree(it, a[i], b[i]))),
                       "scored_different": not _agree(it, p0[i], q0[i]), "judged_different": bool(means(i, p0, q0))}

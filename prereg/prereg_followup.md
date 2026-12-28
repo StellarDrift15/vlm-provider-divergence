@@ -373,3 +373,15 @@ longer answers, default routing and a repeat after several weeks are not planned
     prompt, judge and other settings are unchanged. The new reply replaces the old one. A pair still without a readable
     label counts as not different, as planned.
   - This was decided and written before any judge label was tabulated or compared with the scoring.
+- **2026-12-27: 151 Mistral labels in M are still missing after the second try, so two sensitivity checks are added.**
+  Of the 237 replies asked for again, 86 came back complete and 151 were empty (OCRBench 77, TextVQA 60, ChartQA 14).
+  Mistral has a readable label for 1,199 of 1,350 text pairs and GPT-6.1 Terra for all 1,350. The pairs without one tend
+  to have longer answers. There is no third try.
+  - The planned analysis stays the main result for M: a pair without a readable label counts as not different, so it may
+    undercount differences in meaning.
+  - Check 1 uses only items where both judges gave a readable label for every comparison the item needs (between the
+    providers, and each provider with its own repeat). It leaves out more items with long or differing answers, so it is
+    not a random subset. The excess by the main rule is reported on the same items.
+  - Check 2 uses GPT-6.1 Terra's labels alone.
+  - M stays exploratory. Both checks were decided and written before any judge label was tabulated or compared with the
+    scoring.

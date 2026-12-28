@@ -317,7 +317,7 @@ python pilot_experiments/11_judge.py --config configs/followup.toml analyze     
 | follow-up L1 + L2 | ~$2 | $1.01 | 2026-12-26 |
 | follow-up J (U1 + U2) | ~$4.30 | $3.52 | 2026-12-26/27 |
 | follow-up M, first run | ~$1 | $0.87 on saved replies; up to $1.35 more for 233 empty ones | 2026-12-27 |
-| follow-up M, second try | ~$0.40 (cap $1.10) | | |
+| follow-up M, second try (151 of 237 still empty) | ~$0.40 (cap $1.10) | $0.21 on the 86 good replies; at most $0.88 with the empty ones | 2026-12-27 |
 | **total so far** | ≤ $40 | $11.00 | 2026-12-25 |
 
 ## 7. Quick reference

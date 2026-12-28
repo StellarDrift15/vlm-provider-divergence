@@ -98,6 +98,21 @@ for p, q in provider_pairs:
     out["pairs"][f"{p} vs {q.split('@')[1]}"] = r
     f = lambda x: f"{100 * x['excess']:+.1f} [{100 * x['ci_lo']:+.1f}, {100 * x['ci_hi']:+.1f}]"  # noqa: E731
     md.append(f"| {p} vs {q.split('@')[1]} | {f(r['rule'])} | {f(r['meaning'])} | {sum(hit)} of {len(hit)} |")
+# Sensitivity checks added before any label was looked at (Deviations 2026-12-27, second entry)
+terra = [j["endpoint"].startswith("terra@") for j in judge.endpoints(cfg, args.mock)].index(True)
+checks = {"items_with_all_labels": ("Only items where both judges gave a readable label for every comparison", {"complete_only": True}),
+          "terra_alone": ("GPT-6.1 Terra alone, which labelled every pair", {"judges": (terra,)})}
+out["sensitivity"] = {}
+for c, (title, kw) in checks.items():
+    out["sensitivity"][c] = {}
+    md += ["", f"Sensitivity check: {title}.", "", "| pair | items | excess by the main rule | excess by meaning | scored disagreements called different |", "|---|---|---|---|---|"]
+    for p, q in provider_pairs:
+        d = judge.per_item(items, labels, a1[p], a2[p], a1[q], a2[q], **kw)
+        r = {k: stats.excess_test([v[k] for v in d.values()], *boot) for k in ("rule", "meaning")}
+        hit = [v["judged_different"] for v in d.values() if v["scored_different"]]
+        r["scored_different"], r["judged_different_of_those"] = len(hit), sum(hit)
+        out["sensitivity"][c][f"{p} vs {q.split('@')[1]}"] = r
+        md.append(f"| {p} vs {q.split('@')[1]} | {len(d)} | {f(r['rule'])} | {f(r['meaning'])} | {sum(hit)} of {len(hit)} |")
 if (paths["results"] / "N.json").exists():
     n = json.loads((paths["results"] / "N.json").read_text())["rows"]
     n = [r for r in n if r["author"] != "cannot tell"]

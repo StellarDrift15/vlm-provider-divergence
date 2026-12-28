@@ -1,0 +1,16 @@
+{
+  "stage": "run_M_retry",
+  "mock": false,
+  "utc_time": "2026-12-27T07:37:43+00:00",
+  "git_commit": "788f2c355e263e13662fb704797670f43925cc7b-dirty",
+  "config_file": "configs/followup.toml",
+  "config_sha256": "745c1769bf9da5908fa908de04c2b147604f9a59966abd8d77c19a2f69f91ff5",
+  "prompt_manifest_digest": "f578ddb2c4568ddc",
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "requests": 237,
+  "new_calls": 237,
+  "errors": 151,
+  "spent_usd_this_stage": 0.8774,
+  "stopped_early": null
+}
